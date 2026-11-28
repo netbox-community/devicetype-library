@@ -10,7 +10,9 @@ console-ports:
     type: rj-45
 power-ports:
   - name: PSU1
+    type: iec-60320-c20
   - name: PSU2
+    type: iec-60320-c20
 interfaces:
   - name: mgmt
     type: 1000base-t
