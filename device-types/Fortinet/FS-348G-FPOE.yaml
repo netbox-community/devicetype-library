@@ -8,6 +8,9 @@ is_full_depth: true
 console-ports:
   - name: CONSOLE
     type: rj-45
+power-ports:
+  - name: PSU1
+  - name: PSU2
 interfaces:
   - name: mgmt
     type: 1000base-t
