@@ -1,6 +1,6 @@
 # Port-UI Layout Enrichment Commands
 
-Quick reference for running the decoupled enrichment pipeline in `scripts/portui/`. Run all commands from the repository root (`/home/seth/src/devicetype-library`).
+Quick reference for running the decoupled enrichment pipeline in `scripts/portui/`. Run all commands from the repository root (`devicetype-library`).
 
 ## 1. Scan & Group Target Switch Models (`scan_models.py`)
 
