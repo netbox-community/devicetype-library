@@ -44,3 +44,35 @@ interfaces:
     description: 1G SFP and RJ-45 combo uplink
   - name: Vlan1
     type: virtual
+panel-layout:
+  front:
+  - block: 0
+    height: 1
+    inverse: false
+    count: 1
+    type: console
+    start: con0
+  - block: 1
+    height: 1
+    inverse: false
+    count: 8
+    type: cu
+    start: GigabitEthernet1/0/1
+  - block: 2
+    height: 1
+    inverse: false
+    count: 2
+    type: cu
+    start: GigabitEthernet1/0/9
+  - block: 2
+    height: 1
+    inverse: false
+    count: 2
+    type: sfp
+    start: GigabitEthernet1/0/9
+  rear:
+  - block: 0
+    height: 1
+    count: 1
+    type: ac
+    start: PSU1

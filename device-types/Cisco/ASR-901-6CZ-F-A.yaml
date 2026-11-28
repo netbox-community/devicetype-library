@@ -64,3 +64,67 @@ interfaces:
   - name: ToD
     type: other
     description: Time of Day (ToD) interface
+panel-layout:
+  front:
+    - block: 0
+      height: 1
+      inverse: false
+      count: 1
+      type: console
+      start: Console
+    - block: 1
+      height: 1
+      inverse: false
+      count: 1
+      type: cu
+      start: GigabitEthernet0
+    - block: 2
+      height: 2
+      inverse: false
+      count: 4
+      type: cu
+      start: GigabitEthernet0/0
+    - block: 3
+      height: 2
+      inverse: false
+      count: 4
+      type: sfp
+      start: GigabitEthernet0/4
+    - block: 4
+      height: 2
+      inverse: false
+      count: 4
+      type: sfp
+      start: GigabitEthernet0/8
+    - block: 4
+      height: 2
+      inverse: false
+      count: 4
+      type: cu
+      start: GigabitEthernet0/8
+    - block: 5
+      height: 2
+      inverse: false
+      count: 2
+      type: sfpp
+      start: TenGigabitEthernet0/0
+    - block: 6
+      height: 1
+      inverse: false
+      count: 1
+      type: other
+      start: BITS
+    - block: 7
+      height: 1
+      inverse: false
+      count: 1
+      type: other
+      start: SyncE
+    - block: 8
+      height: 1
+      inverse: false
+      count: 1
+      type: other
+      start: ToD
+  rear: []
+

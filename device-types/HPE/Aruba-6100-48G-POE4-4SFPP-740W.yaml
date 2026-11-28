@@ -218,3 +218,24 @@ interfaces:
     type: 10gbase-x-sfpp
   - name: 1/1/52
     type: 10gbase-x-sfpp
+panel-layout:
+  front:
+    - block: 0
+      height: 2
+      inverse: false
+      count: 4
+      type: sfpp
+      start: 1/1/49
+    - block: 1
+      height: 2
+      inverse: false
+      count: 48
+      type: cu
+      start: 1/1/1
+  rear:
+    - block: 0
+      height: 1
+      count: 1
+      type: ac
+      start: ps1
+

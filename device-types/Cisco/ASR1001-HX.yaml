@@ -57,3 +57,31 @@ console-ports:
     type: rj-45
   - name: usb
     type: usb-mini-a
+panel-layout:
+  front:
+    - block: 0
+      height: 1
+      inverse: false
+      count: 1
+      type: console
+      start: con 0
+    - block: 1
+      height: 1
+      inverse: false
+      count: 1
+      type: cu
+      start: GigabitEthernet0
+    - block: 2
+      height: 2
+      inverse: true
+      count: 8
+      type: sfp
+      start: GigabitEthernet0/0/0
+    - block: 3
+      height: 2
+      inverse: true
+      count: 8
+      type: sfpp
+      start: TenGigabitEthernet0/1/0
+  rear: []
+

@@ -46,3 +46,25 @@ interfaces:
     type: 10gbase-x-sfpp
   - name: TenGigE0/0/2/3
     type: 10gbase-x-sfpp
+panel-layout:
+  front:
+    - block: 0
+      height: 1
+      inverse: false
+      count: 1
+      type: console
+      start: con 0
+    - block: 1
+      height: 2
+      inverse: true
+      count: 2
+      type: cu
+      start: MgmtEth0/RSP0/CPU0/0
+    - block: 2
+      height: 2
+      inverse: true
+      count: 4
+      type: sfpp
+      start: TenGigE0/0/2/0
+  rear: []
+

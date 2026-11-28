@@ -74,3 +74,19 @@ module-bays:
   - name: PS1
     label: Power Supply 1
     position: '1'
+panel-layout:
+  front:
+    - block: 0
+      height: 2
+      inverse: true
+      count: 24
+      type: sfp
+      start: GigabitEthernet0/0/0
+    - block: 1
+      height: 2
+      inverse: true
+      count: 4
+      type: sfpp
+      start: TenGigabitEthernet0/0/24
+  rear: []
+

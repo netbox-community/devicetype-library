@@ -45,3 +45,25 @@ interfaces:
   - name: GigabitEthernet0
     type: 1000base-t
     mgmt_only: true
+panel-layout:
+  front:
+    - block: 0
+      height: 1
+      inverse: false
+      count: 1
+      type: console
+      start: Con 0
+    - block: 1
+      height: 1
+      inverse: false
+      count: 1
+      type: cu
+      start: GigabitEthernet0
+    - block: 2
+      height: 2
+      inverse: true
+      count: 6
+      type: cu
+      start: GigabitEthernet0/0/0
+  rear: []
+

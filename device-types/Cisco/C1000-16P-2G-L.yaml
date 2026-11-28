@@ -86,3 +86,34 @@ interfaces:
     type: 1000base-x-sfp
   - name: Vlan1
     type: virtual
+panel-layout:
+  front:
+  - block: 0
+    height: 1
+    inverse: false
+    count: 1
+    type: console
+    start: USB con0
+  - block: 1
+    height: 2
+    inverse: false
+    count: 16
+    type: cu
+    start: GigabitEthernet1/0/1
+  - block: 2
+    height: 2
+    inverse: false
+    count: 2
+    type: sfp
+    start: GigabitEthernet1/0/17
+  rear:
+  - block: 0
+    height: 1
+    count: 1
+    type: console
+    start: con0
+  - block: 1
+    height: 1
+    count: 1
+    type: ac
+    start: PSU1

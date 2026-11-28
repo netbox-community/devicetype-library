@@ -47,3 +47,25 @@ interfaces:
     type: 10gbase-x-sfpp
   - name: TenGigabitEthernet0/0/11
     type: 10gbase-x-sfpp
+panel-layout:
+  front:
+    - block: 0
+      height: 1
+      inverse: false
+      count: 2
+      type: dc
+      start: PSU0
+    - block: 1
+      height: 1
+      inverse: false
+      count: 1
+      type: cu
+      start: GigabitEthernet0
+    - block: 2
+      height: 2
+      inverse: true
+      count: 12
+      type: sfpp
+      start: TenGigabitEthernet0/0/0
+  rear: []
+

@@ -83,3 +83,49 @@ interfaces:
     type: 25gbase-x-sfp28
   - name: TenGigE0/0/0/47
     type: 25gbase-x-sfp28
+panel-layout:
+  front:
+    - block: 0
+      height: 2
+      inverse: false
+      count: 8
+      type: sfp28
+      start: TenGigE0/0/0/0
+    - block: 1
+      height: 2
+      inverse: false
+      count: 1
+      type: qsfp28
+      start: HundredGigE0/0/0/10
+    - block: 2
+      height: 2
+      inverse: false
+      count: 1
+      type: qsfp-dd
+      start: HundredGigE0/0/0/11
+    - block: 3
+      height: 2
+      inverse: false
+      count: 4
+      type: sfpp
+      start: TenGigE0/0/0/22
+    - block: 4
+      height: 2
+      inverse: false
+      count: 1
+      type: qsfp28
+      start: HundredGigE0/0/0/36
+    - block: 5
+      height: 2
+      inverse: false
+      count: 1
+      type: qsfp-dd
+      start: HundredGigE0/0/0/37
+    - block: 6
+      height: 2
+      inverse: false
+      count: 8
+      type: sfp28
+      start: TenGigE0/0/0/40
+  rear: []
+
