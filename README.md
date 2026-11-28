@@ -416,3 +416,7 @@ There are two ways this repo focuses on keeping quality device-type definitions:
     - To uninstall the pre-commit script: `pre-commit uninstall`
   - Learn more about [pre-commit](https://pre-commit.com/)
 - **GitHub Actions** - Automatically run before a PR can be merged. Repeats yamllint & validates against NetBox Device-Type Schema, note that if this fails then the PR cannot be merged.
+
+## Quick Reference
+
+See the [command-list.md](command-list.md) for a concise list of commands to run the PortUI enrichment scripts.
