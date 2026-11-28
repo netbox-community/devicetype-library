@@ -374,6 +374,75 @@
         "name"
       ],
       "additionalProperties": false
+    },
+    "layout-block": {
+      "type": "object",
+      "properties": {
+        "block": {
+          "type": ["integer", "string"]
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "inverse": {
+          "type": "boolean"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "type": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "start": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "numbering_pattern": {
+          "type": "string",
+          "enum": [
+            "column_alternating",
+            "row_sequential"
+          ]
+        },
+        "module_bay": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "block",
+        "height",
+        "count",
+        "type",
+        "start"
+      ],
+      "additionalProperties": false
+    },
+    "panel-layout": {
+      "type": "object",
+      "properties": {
+        "front": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:devicetype-library:components#/definitions/layout-block"
+          }
+        },
+        "rear": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:devicetype-library:components#/definitions/layout-block"
+          }
+        }
+      },
+      "additionalProperties": false
     }
   }
 }
