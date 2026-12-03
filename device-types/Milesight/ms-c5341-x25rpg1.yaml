@@ -1,0 +1,27 @@
+---
+manufacturer: Milesight
+model: MS-C5341-X25RPG1
+slug: milesight-ms-c5341-x25rpg1
+part_number: MS-C5341-X25RPG1
+u_height: 0
+is_full_depth: false
+airflow: passive
+weight: 4600
+weight_unit: g
+interfaces:
+  - name: eth0
+    type: 100base-tx
+    poe_mode: pd
+    poe_type: type2-ieee802.3at
+    description: PoE Class 4, max 26.2 W
+power-ports:
+  - name: DC IN
+    type: dc-terminal
+    maximum_draw: 26
+    description: 24V DC
+module-bays:
+  - name: microSD
+    position: microSD
+    description: up to 1024 GB
+comments: >
+  [Milesight MS-C5341-X25RPG1 product page](https://www.milesight.com/security/product/25x30x-ai-speed-dome)
