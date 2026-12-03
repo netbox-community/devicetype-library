@@ -18,6 +18,9 @@
         "airflow": {
             "$ref": "urn:devicetype-library:generated-schema#/definitions/airflow"
         },
+        "cooling_method": {
+            "$ref": "urn:devicetype-library:reusable#/definitions/cooling-method"
+        },
         "weight": {
             "$ref": "urn:devicetype-library:reusable#/definitions/weight"
         },
@@ -84,6 +87,15 @@
         },
         "comments": {
             "type": "string"
+        },
+        "module_bay_types": {
+            "type": "array",
+            "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+            },
+            "uniqueItems": true
         },
         "profile": {
             "type": "string",
