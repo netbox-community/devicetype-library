@@ -6,6 +6,7 @@ import decimal
 import glob
 import json
 import os
+import re
 import tempfile
 import psutil
 from urllib.request import urlopen
@@ -152,6 +153,180 @@ def _decimal_file_handler(uri):
     with urlopen(uri) as url:
         result = json.loads(url.read().decode("utf-8"), parse_float=decimal.Decimal)
     return result
+
+def _load_layout_type_sets():
+    """Load canonical NetBox component type enums from generated_schema.json."""
+    with open(f"{SCHEMAS_BASEPATH}generated_schema.json") as schema_file:
+        defs = json.load(schema_file)["definitions"]
+    logical_if_types = {"virtual", "bridge", "lag", "channel"}
+    return {
+        "logical_interfaces": logical_if_types,
+        "interfaces": set(defs["interface"]["properties"]["type"]["enum"]) - logical_if_types,
+        "console": set(defs["console-port"]["properties"]["type"]["enum"]),
+        "power_ports": set(defs["power-port"]["properties"]["type"]["enum"]),
+        "power_outlets": set(defs["power-outlet"]["properties"]["type"]["enum"]),
+        "patch_ports": set(defs["front-port"]["properties"]["type"]["enum"]),
+    }
+
+LAYOUT_TYPE_SETS = _load_layout_type_sets()
+
+def _expand_layout_block_names(start, count):
+    """Expand a panel-layout block's start identifier across `count` sequential ports."""
+    match = re.search(r"^(.*?)(\d+)$", start)
+    if not match:
+        return [start] if count == 1 else [f"{start}_{i}" for i in range(count)]
+
+    prefix, start_num_str = match.groups()
+    start_num = int(start_num_str)
+    width = len(start_num_str) if start_num_str.startswith("0") and len(start_num_str) > 1 else 0
+    return [
+        f"{prefix}{start_num + i:0{width}d}" if width > 0 else f"{prefix}{start_num + i}"
+        for i in range(count)
+    ]
+
+def _record_layout_interface(file_path, side, block_id, block_type, name, seen_interfaces, covered_interfaces):
+    """Verify an interface is not duplicated across blocks and record coverage."""
+    if name in seen_interfaces:
+        entries = seen_interfaces[name]
+        # Combo ports share the same (side, block) with distinct media types.
+        if any(prev_side != side or prev_block != block_id or prev_type == block_type for prev_side, prev_block, prev_type in entries):
+            prev_side, prev_block, prev_type = entries[0]
+            pytest.fail(
+                f"{file_path}: panel-layout.{side} block '{block_id}' duplicates interface '{name}' "
+                f"(already mapped in {prev_side} block '{prev_block}' as '{prev_type}').",
+                pytrace=False,
+            )
+        entries.append((side, block_id, block_type))
+    else:
+        seen_interfaces[name] = [(side, block_id, block_type)]
+    covered_interfaces.add(name)
+
+def _validate_panel_layout(file_path, definition):
+    """Cross-validate optional `panel-layout` blocks against defined device/module components."""
+    panel_layout = definition.get("panel-layout")
+    if not panel_layout:
+        return
+
+    def _by_name(key):
+        return {
+            item["name"]: item for item in (definition.get(key) or [])
+            if isinstance(item, dict) and "name" in item
+        }
+
+    component_maps = {
+        "interfaces": _by_name("interfaces"),
+        "console": {**_by_name("console-ports"), **_by_name("console-server-ports")},
+        "power_ports": _by_name("power-ports"),
+        "power_outlets": _by_name("power-outlets"),
+        "patch_ports": {**_by_name("front-ports"), **_by_name("rear-ports")},
+        "module_bays": _by_name("module-bays"),
+        "device_bays": _by_name("device-bays"),
+    }
+
+    seen_interfaces = {}
+    covered_interfaces = set()
+
+    for side in ("front", "rear"):
+        for block in panel_layout.get(side) or []:
+            block_id = block["block"]
+            block_type = block["type"]
+            module_bay = block.get("module_bay")
+
+            if block_type in LAYOUT_TYPE_SETS["logical_interfaces"]:
+                pytest.fail(
+                    f"{file_path}: panel-layout.{side} block '{block_id}' cannot use logical interface type '{block_type}'.",
+                    pytrace=False,
+                )
+
+            if module_bay and module_bay not in component_maps["module_bays"]:
+                pytest.fail(
+                    f"{file_path}: panel-layout.{side} block '{block_id}' references "
+                    f"module_bay '{module_bay}', but no such module-bay exists. "
+                    f"Defined module-bays: {sorted(component_maps['module_bays'])}",
+                    pytrace=False,
+                )
+
+            names = _expand_layout_block_names(block["start"], block["count"])
+
+            if block_type == "module-bay":
+                for name in names:
+                    if name not in component_maps["module_bays"]:
+                        pytest.fail(
+                            f"{file_path}: panel-layout.{side} module-bay block '{block_id}' references "
+                            f"'{name}', which is not defined in module-bays.",
+                            pytrace=False,
+                        )
+                continue
+
+            if block_type == "device-bay":
+                for name in names:
+                    if name not in component_maps["device_bays"]:
+                        pytest.fail(
+                            f"{file_path}: panel-layout.{side} device-bay block '{block_id}' references "
+                            f"'{name}', which is not defined in device-bays.",
+                            pytrace=False,
+                        )
+                continue
+
+            if module_bay:
+                for name in names:
+                    if name in component_maps["interfaces"]:
+                        _record_layout_interface(file_path, side, block_id, block_type, name, seen_interfaces, covered_interfaces)
+                continue
+
+            candidate_categories = [
+                cat for cat in ("interfaces", "console", "power_ports", "power_outlets", "patch_ports")
+                if block_type in LAYOUT_TYPE_SETS[cat]
+            ]
+
+            for name in names:
+                matches = [
+                    (cat, component_maps[cat][name])
+                    for cat in candidate_categories
+                    if name in component_maps[cat]
+                ]
+                if not matches:
+                    pytest.fail(
+                        f"{file_path}: panel-layout.{side} block '{block_id}' (type '{block_type}') references "
+                        f"'{name}', which is not defined in {candidate_categories}.",
+                        pytrace=False,
+                    )
+
+                exact_match = any(comp.get("type") == block_type for _, comp in matches)
+                matched_iface = any(cat == "interfaces" for cat, _ in matches)
+                if matched_iface:
+                    _record_layout_interface(file_path, side, block_id, block_type, name, seen_interfaces, covered_interfaces)
+                if not exact_match and not matched_iface:
+                    actual_types = [comp.get("type") for _, comp in matches]
+                    pytest.fail(
+                        f"{file_path}: panel-layout.{side} block '{block_id}' has type '{block_type}', "
+                        f"but '{name}' is defined as {actual_types}.",
+                        pytrace=False,
+                    )
+
+    # Verify non-combo interface types match, and combo groups include the NetBox interface type.
+    for name, entries in seen_interfaces.items():
+        if name not in component_maps["interfaces"]:
+            continue
+        actual_type = component_maps["interfaces"][name].get("type")
+        if actual_type and not any(entry_type == actual_type for _, _, entry_type in entries):
+            mapped_types = [entry_type for _, _, entry_type in entries]
+            pytest.fail(
+                f"{file_path}: panel-layout maps interface '{name}' as {mapped_types}, "
+                f"which does not match its defined interface type '{actual_type}'.",
+                pytrace=False,
+            )
+
+    physical_interfaces = {
+        name for name, item in component_maps["interfaces"].items()
+        if item.get("type") not in LAYOUT_TYPE_SETS["logical_interfaces"]
+    }
+    missing_interfaces = sorted(physical_interfaces - covered_interfaces)
+    if missing_interfaces:
+        pytest.fail(
+            f"{file_path}: panel-layout omits physical interface(s): {missing_interfaces}",
+            pytrace=False,
+        )
 
 def test_environment():
     """
@@ -385,6 +560,8 @@ def test_definitions(file_path, schema, change_type):
                         pytrace=False,
                     )
                 stanza_front_port_positions.add(fkey)
+
+        _validate_panel_layout(file_path, definition)
 
     # Verify the slug is valid, only if the definition type is a Device
     if this_device.isDevice:

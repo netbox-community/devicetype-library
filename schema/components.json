@@ -374,6 +374,100 @@
         "name"
       ],
       "additionalProperties": false
+    },
+    "layout-block": {
+      "type": "object",
+      "properties": {
+        "block": {
+          "type": ["integer", "string"]
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "inverse": {
+          "type": "boolean"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "type": {
+          "anyOf": [
+            {
+              "$ref": "urn:devicetype-library:generated-schema#/definitions/interface/properties/type"
+            },
+            {
+              "$ref": "urn:devicetype-library:generated-schema#/definitions/console-port/properties/type"
+            },
+            {
+              "$ref": "urn:devicetype-library:generated-schema#/definitions/power-port/properties/type"
+            },
+            {
+              "$ref": "urn:devicetype-library:generated-schema#/definitions/power-outlet/properties/type"
+            },
+            {
+              "$ref": "urn:devicetype-library:generated-schema#/definitions/front-port/properties/type"
+            },
+            {
+              "type": "string",
+              "enum": [
+                "module-bay",
+                "device-bay"
+              ]
+            }
+          ]
+        },
+        "start": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "numbering_pattern": {
+          "type": "string",
+          "enum": [
+            "column_alternating",
+            "row_sequential"
+          ]
+        },
+        "module_bay": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "block",
+        "height",
+        "count",
+        "type",
+        "start"
+      ],
+      "additionalProperties": false
+    },
+    "panel-layout": {
+      "type": "object",
+      "properties": {
+        "front": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:devicetype-library:components#/definitions/layout-block"
+          }
+        },
+        "rear": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:devicetype-library:components#/definitions/layout-block"
+          }
+        }
+      },
+      "additionalProperties": false
     }
   }
 }
