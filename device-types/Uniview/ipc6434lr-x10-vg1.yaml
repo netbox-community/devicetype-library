@@ -1,0 +1,27 @@
+---
+manufacturer: Uniview
+model: IPC6434LR-X10-VG1
+slug: uniview-ipc6434lr-x10-vg1
+part_number: IPC6434LR-X10-VG1
+u_height: 0
+is_full_depth: false
+airflow: passive
+weight: 2300
+weight_unit: g
+interfaces:
+  - name: eth0
+    type: 100base-tx
+    poe_mode: pd
+    poe_type: type2-ieee802.3at
+    description: max 23 W
+power-ports:
+  - name: DC IN
+    type: dc-terminal
+    maximum_draw: 23
+    description: 12V DC
+module-bays:
+  - name: microSD
+    position: microSD
+    description: up to 512 GB
+comments: >
+  [Uniview IPC6434LR-X10-VG1 product page](https://global.uniview.com/us/Products/PTZ_Cameras/Easy_Series/Easy_Series/IPC6434LR-X10-VG1)

@@ -1,0 +1,27 @@
+---
+manufacturer: Uniview
+model: IPC3628LE-ADF40K-WP2
+slug: uniview-ipc3628le-adf40k-wp2
+part_number: IPC3628LE-ADF40K-WP2
+u_height: 0
+is_full_depth: false
+airflow: passive
+weight: 440
+weight_unit: g
+interfaces:
+  - name: eth0
+    type: 100base-tx
+    poe_mode: pd
+    poe_type: type1-ieee802.3af
+    description: max 3 W
+power-ports:
+  - name: DC IN
+    type: dc-terminal
+    maximum_draw: 3
+    description: 12V DC
+module-bays:
+  - name: microSD
+    position: microSD
+    description: up to 512 GB
+comments: >
+  [Uniview IPC3628LE-ADF40K-WP2 product page](https://global.uniview.com/Products/Network_Cameras/Owlview_Series/Owlview/IPC3628LE-ADF28K-WP2)
