@@ -1,0 +1,63 @@
+---
+manufacturer: Cisco
+model: C9350-12Y
+part_number: C9350-12Y
+slug: cisco-c9350-12y
+airflow: front-to-rear
+weight: 6.6
+weight_unit: kg
+u_height: 1
+is_full_depth: true
+comments: '[Cisco Catalyst 9350 Series Switches Data Sheet](https://www.cisco.com/site/us/en/products/collateral/networking/switches/c9350-series-smart-switches/c9350-series-smart-switches-ds.html)'
+console-ports:
+  - name: con 0
+    type: rj-45
+  - name: usb
+    type: usb-c
+interfaces:
+  - name: TwentyFiveGigE1/0/1
+    type: 25gbase-x-sfp28
+  - name: TwentyFiveGigE1/0/2
+    type: 25gbase-x-sfp28
+  - name: TwentyFiveGigE1/0/3
+    type: 25gbase-x-sfp28
+  - name: TwentyFiveGigE1/0/4
+    type: 25gbase-x-sfp28
+  - name: TwentyFiveGigE1/0/5
+    type: 25gbase-x-sfp28
+  - name: TwentyFiveGigE1/0/6
+    type: 25gbase-x-sfp28
+  - name: TwentyFiveGigE1/0/7
+    type: 25gbase-x-sfp28
+  - name: TwentyFiveGigE1/0/8
+    type: 25gbase-x-sfp28
+  - name: TwentyFiveGigE1/0/9
+    type: 25gbase-x-sfp28
+  - name: TwentyFiveGigE1/0/10
+    type: 25gbase-x-sfp28
+  - name: TwentyFiveGigE1/0/11
+    type: 25gbase-x-sfp28
+  - name: TwentyFiveGigE1/0/12
+    type: 25gbase-x-sfp28
+  - name: StackPort1/1
+    type: cisco-stackwise-1t
+  - name: StackPort1/2
+    type: cisco-stackwise-1t
+  - name: GigabitEthernet0/0
+    type: 1000base-t
+    mgmt_only: true
+module-bays:
+  - name: Network Module
+    position: '1'
+  - name: PS-A
+    position: A
+  - name: PS-B
+    position: B
+  - name: PS-C
+    position: C
+  - name: FAN 1
+    position: '1'
+  - name: FAN 2
+    position: '2'
+  - name: FAN 3
+    position: '3'
