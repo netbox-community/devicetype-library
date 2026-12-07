@@ -381,7 +381,7 @@ Module bays represent a space or slot within a device in which a field-replaceab
 
 A module bay type provides a way of specifying compatibility between module bays and module types.  There are two varieties:
 
-- **Industry-standard slots ("generic")** (transceiver cages, CPU sockets, DIMM slots, drive bays, M.2, PCIe) have no `manufacturer`, . Put them in the `module-bay-types/` root folder, and name the file after the slug, for example `module-bay-types/sfp-plus.yaml` with slug `sfp-plus`.  Examples:
+- **Industry-standard slots ("generic")** Transceiver cages, CPU sockets, DIMM slots, drive bays, M.2, PCIe) have no `manufacturer`. Put them in the `module-bay-types/` root folder, and name the file after the slug, for example `module-bay-types/sfp-plus.yaml` with slug `sfp-plus`.  Examples:
   - QSFP28
   - M.2 2280 M-key
   - LGA 4677
@@ -389,7 +389,7 @@ A module bay type provides a way of specifying compatibility between module bays
 - **Proprietary slots** that only one manufacturer's modules fit, such as a vendor's power supply or line card slot, set `manufacturer`. Put them in `module-bay-types/<Manufacturer>/` and name the file after the bay type's name.  Examples:
   - Juniper/MX304-PSU
 
-A bay type is matched by name, either among the device's or module's own manufacturer's bay types or among those with no manufacturer. Compatibility with more than one bay type should be designated with multiple bay types: `module_bay_types: [SFP, SFP+]` or `module_bay_types: [PCIe x8, PCIe x4, PCIe x1]`
+A bay type is matched by name, either among the device's or module's own manufacturer's bay types or among those with no manufacturer. Compatibility with more than one bay type should be designated with multiple bay types **on the module bay**: `module_bay_types: [SFP, SFP+]` or `module_bay_types: [PCIe x8, PCIe x4, PCIe x1]`.  Transceivers, SSDs, and PCIe cards should mostly only have one module bay type.
 
 ### Device Bays
 
