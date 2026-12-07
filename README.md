@@ -375,6 +375,16 @@ Module bays represent a space or slot within a device in which a field-replaceab
 - `name`: Name
 - `label`: Label
 - `position`: The alphanumeric position in which this module bay is situated within the parent device. When creating module components, the string `{module}` in the component name will be replaced with the module bay's `position`. See the [NetBox Documentation](https://docs.netbox.dev/en/stable/models/dcim/moduletype/#automatic-component-renaming) for more details.
+- `module_bay_types`: The names of the module bay types this bay accepts (Array)
+
+#### Module Bay Types
+
+A module bay type names a kind of slot, such as `SFP+` or `DDR5 RDIMM 288-pin`. Module bays and module types both list the bay types they fit, which shows which modules can go in which bays. Each bay type is defined once in `module-bay-types/`:
+
+- **Industry-standard slots** (transceiver cages, CPU sockets, DIMM slots, drive bays, M.2, PCIe) have no `manufacturer`. Put them in the `module-bay-types/` root folder, and name the file after the slug, for example `module-bay-types/sfp-plus.yaml` with slug `sfp-plus`.
+- **Proprietary slots** that only one manufacturer's modules fit, such as a vendor's power supply or line card slot, set `manufacturer`. Put them in `module-bay-types/<Manufacturer>/` and name the file after the bay type's name.
+
+A bay type is matched by name, either among the device's or module's own manufacturer's bay types or among those with no manufacturer. Use an existing standard bay type before adding a new one.
 
 ### Device Bays
 
