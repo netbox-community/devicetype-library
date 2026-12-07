@@ -19,9 +19,9 @@ interfaces:
     mgmt_only: true
     description: Dedicated IPMI port
   - name: Gig-E 1
-    type: 1gbase-t
+    type: 1000base-t
   - name: Gig-E 2
-    type: 1gbase-t
+    type: 1000base-t
 module-bays:
   - name: PSU1
     position: '1'
