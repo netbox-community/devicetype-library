@@ -379,12 +379,17 @@ Module bays represent a space or slot within a device in which a field-replaceab
 
 #### Module Bay Types
 
-A module bay type names a kind of slot, such as `SFP+` or `DDR5 RDIMM 288-pin`. Module bays and module types both list the bay types they fit, which shows which modules can go in which bays. Each bay type is defined once in `module-bay-types/`:
+A module bay type provides a way of specifying compatibility between module bays and module types.  There are two varieties:
 
-- **Industry-standard slots** (transceiver cages, CPU sockets, DIMM slots, drive bays, M.2, PCIe) have no `manufacturer`. Put them in the `module-bay-types/` root folder, and name the file after the slug, for example `module-bay-types/sfp-plus.yaml` with slug `sfp-plus`.
-- **Proprietary slots** that only one manufacturer's modules fit, such as a vendor's power supply or line card slot, set `manufacturer`. Put them in `module-bay-types/<Manufacturer>/` and name the file after the bay type's name.
+- **Industry-standard slots ("generic")** (transceiver cages, CPU sockets, DIMM slots, drive bays, M.2, PCIe) have no `manufacturer`, . Put them in the `module-bay-types/` root folder, and name the file after the slug, for example `module-bay-types/sfp-plus.yaml` with slug `sfp-plus`.  Examples:
+  - QSFP28
+  - M.2 2280 M-key
+  - LGA 4677
+  - AM5
+- **Proprietary slots** that only one manufacturer's modules fit, such as a vendor's power supply or line card slot, set `manufacturer`. Put them in `module-bay-types/<Manufacturer>/` and name the file after the bay type's name.  Examples:
+  - Juniper/MX304-PSU
 
-A bay type is matched by name, either among the device's or module's own manufacturer's bay types or among those with no manufacturer. Use an existing standard bay type before adding a new one.
+A bay type is matched by name, either among the device's or module's own manufacturer's bay types or among those with no manufacturer. Compatibility with more than one bay type should be designated with multiple bay types: `module_bay_types: [SFP, SFP+]` or `module_bay_types: [PCIe x8, PCIe x4, PCIe x1]`
 
 ### Device Bays
 
