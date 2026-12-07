@@ -1,0 +1,27 @@
+---
+manufacturer: Infinova
+model: V6822-T02
+slug: infinova-v6822-t02
+part_number: V6822-T02
+u_height: 0
+is_full_depth: false
+airflow: passive
+weight: 800
+weight_unit: g
+interfaces:
+  - name: eth0
+    type: 100base-tx
+    poe_mode: pd
+    poe_type: type1-ieee802.3af
+    description: PoE Class 2, max 4 W
+power-ports:
+  - name: DC IN
+    type: dc-terminal
+    maximum_draw: 4
+    description: 12V DC
+module-bays:
+  - name: microSD
+    position: microSD
+    description: up to 32 GB
+comments: >
+  [Infinova V6822-T02 product page](https://www.infinova.com/DownloadPdf/V6822-T0%20Datasheet%20en-201507.pdf)
