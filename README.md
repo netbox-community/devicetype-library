@@ -381,7 +381,7 @@ Module bays represent a space or slot within a device in which a field-replaceab
 
 A module bay type provides a way of specifying compatibility between module bays and module types.  There are two varieties:
 
-- **Industry-standard slots ("generic")** Transceiver cages, CPU sockets, DIMM slots, drive bays, M.2, PCIe) have no `manufacturer`. Put them in the `module-bay-types/` root folder, and name the file after the slug, for example `module-bay-types/sfp-plus.yaml` with slug `sfp-plus`.  Examples:
+- **Industry-standard slots ("generic")** Transceiver cages, CPU sockets, DIMM slots, drive bays, M.2, and PCIe slots have no `manufacturer`. Put them in the `module-bay-types/` root folder, and name the file after the slug, for example `module-bay-types/sfp-plus.yaml` with slug `sfp-plus`.  Examples:
   - QSFP28
   - M.2 2280 M-key
   - LGA 4677
