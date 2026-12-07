@@ -31,7 +31,11 @@ def _get_definition_files():
         assert schema, f"Schema definition for {path} is empty!"
 
         # Map each definition file to its schema as a tuple (file, schema)
-        for file in sorted(glob.glob(f"{path}/*/*", recursive=True)):
+        files = glob.glob(f"{path}/*/*", recursive=True)
+        if path == 'module-bay-types':
+            # Bay types with no manufacturer live at the folder root
+            files += glob.glob(f"{path}/*.y*ml")
+        for file in sorted(files):
             file_list.append((file, schema, 'skip'))
 
     return file_list
@@ -200,11 +204,14 @@ SCHEMA_REGISTRY = _generate_schema_registry()
 
 KNOWN_MODULE_BAY_TYPES = set()
 MODULE_BAY_TYPE_SLUGS = {}
-for bay_type_file in glob.glob('module-bay-types/*/*.y*ml'):
+# Bay types at the module-bay-types root have no manufacturer: industry-standard
+# slots such as SFP+ or DDR5 RDIMM that any manufacturer's devices can use.
+for bay_type_file in glob.glob('module-bay-types/*.y*ml') + glob.glob('module-bay-types/*/*.y*ml'):
     with open(bay_type_file) as f:
         bay_type = yaml.safe_load(f)
-    KNOWN_MODULE_BAY_TYPES.add((bay_type['manufacturer'], bay_type['name']))
-    MODULE_BAY_TYPE_SLUGS.setdefault(bay_type['slug'], []).append(bay_type_file)
+    KNOWN_MODULE_BAY_TYPES.add((bay_type.get('manufacturer'), bay_type['name']))
+    # NetBox scopes slugs per manufacturer; no manufacturer is its own scope
+    MODULE_BAY_TYPE_SLUGS.setdefault((bay_type.get('manufacturer'), bay_type['slug']), []).append(bay_type_file)
 
 @pytest.mark.parametrize(('file_path', 'schema', 'change_type'), definition_files)
 def test_definitions(file_path, schema, change_type):
@@ -265,8 +272,8 @@ def test_definitions(file_path, schema, change_type):
         for bay in definition.get("module-bays", []) or []:
             bay_type_refs += bay.get("module_bay_types", [])
         for ref in bay_type_refs:
-            if not {(definition['manufacturer'], ref), ('Generic', ref)} & KNOWN_MODULE_BAY_TYPES:
-                pytest.fail(f"{file_path}: module bay type '{ref}' is not defined for {definition['manufacturer']} or Generic", False)
+            if not {(definition['manufacturer'], ref), (None, ref)} & KNOWN_MODULE_BAY_TYPES:
+                pytest.fail(f"{file_path}: module bay type '{ref}' is not defined for {definition['manufacturer']} or with no manufacturer", False)
 
         rear_ports = definition.get("rear-ports", []) or []
         front_ports = definition.get("front-ports", []) or []
@@ -390,8 +397,8 @@ def test_definitions(file_path, schema, change_type):
     if this_device.isDevice:
         assert this_device.verify_slug(KNOWN_SLUGS), pytest.fail(this_device.failureMessage, False)
 
-    if isinstance(this_device, ModuleBayType) and len(MODULE_BAY_TYPE_SLUGS[this_device.slug]) > 1:
-        duplicates = ", ".join(sorted(MODULE_BAY_TYPE_SLUGS[this_device.slug]))
+    if isinstance(this_device, ModuleBayType) and len(MODULE_BAY_TYPE_SLUGS[(this_device.manufacturer, this_device.slug)]) > 1:
+        duplicates = ", ".join(sorted(MODULE_BAY_TYPE_SLUGS[(this_device.manufacturer, this_device.slug)]))
         pytest.fail(f'{file_path} has a duplicate slug "{this_device.slug}": {duplicates}', False)
 
     # Verify the filename is valid. Must either be the model or part_number.
