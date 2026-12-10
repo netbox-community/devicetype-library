@@ -5,10 +5,9 @@ slug: apple-mac-mini-2018
 part_number: A1993
 u_height: 0
 is_full_depth: false
-airflow: passive
 weight: 2.9
 weight_unit: lb
-comments: '[Mac Mini 2018 (Macmini8,1) | hardware specs](https://support.apple.com/en-us/111912)'
+comments: '[Mac Mini 2018 (Macmini8,1) | hardware specs](https://support.apple.com/en-us/111912) and [2018 recycler guide](https://images.apple.com/recycling/recycler-guides/pdf/products/desktops/Mac_Mini_2018_Recycler_Guide_English.pdf)'
 power-ports:
   - name: Power
     type: iec-60320-c8
@@ -18,3 +17,10 @@ interfaces:
     type: 1000base-t
   - name: wireless
     type: ieee802.11ac
+module-bays:
+  - name: SO-DIMM 1
+    position: '1'
+    description: 2666 MT/s DDR4 SO-DIMM
+  - name: SO-DIMM 2
+    position: '2'
+    description: 2666 MT/s DDR4 SO-DIMM
