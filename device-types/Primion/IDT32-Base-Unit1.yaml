@@ -11,6 +11,16 @@ weight_unit: kg
 console-ports:
   - name: RS-232
     type: rj-45
+  - name: Ctrl (RS-485)
+    type: other
+  - name: COM Ch. 1 (RS-485)
+    type: other
+  - name: COM Ch. 2 (RS-485)
+    type: other
+  - name: COM Ch. 3 (RS-485)
+    type: other
+  - name: COM Ch. 4 (RS-485)
+    type: other
 power-ports:
   - name: SV12/12
     type: dc-terminal
@@ -18,13 +28,3 @@ power-ports:
 interfaces:
   - name: Ethernet
     type: 100base-tx
-  - name: Ctrl (RS-485)
-    type: other
-  - name: COM Ch. 1 (RS-485)
-    type: other
-  - name: COM Ch. 2 (RS-485)
-    type: other
-  - name: COM CH. 3 (RS-485)
-    type: other
-  - name: COM Ch. 4 (RS-485)
-    type: other
