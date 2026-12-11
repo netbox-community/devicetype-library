@@ -16,12 +16,15 @@ interfaces:
     poe_mode: pd
     poe_type: type2-ieee802.3at
   - name: lan1
+    label: '1'
     type: 1000base-t
     poe_mode: pse
     poe_type: type1-ieee802.3af
   - name: lan2
+    label: '2'
     type: 1000base-t
   - name: lan3
+    label: '3'
     type: 1000base-t
   - name: wlan0
     type: ieee802.11ax
@@ -37,10 +40,12 @@ rear-ports:
   - name: Passthrough (rear)
     type: 8p8c
     positions: 1
+    description: Non-managed passthrough, wired 1 to 1 to the front jack
 front-ports:
   - name: Passthrough
     type: 8p8c
     positions: 1
+    description: Non-managed passthrough, wired 1 to 1 to the rear jack
 port-mappings:
   - front_port: Passthrough
     front_port_position: 1
