@@ -1,0 +1,51 @@
+---
+manufacturer: Ubiquiti
+model: UISP Console
+slug: ubiquiti-uisp-console
+part_number: UISP-Console
+u_height: 0
+is_full_depth: false
+weight: 1.5
+weight_unit: kg
+comments: '[UISP Console](https://store.ui.com/us/en/products/uisp-console)'
+power-ports:
+  - name: DC
+    type: dc-terminal
+    maximum_draw: 30
+  - name: Power TransPort
+    type: dc-terminal
+    maximum_draw: 30
+interfaces:
+  - name: eth0
+    type: 1000base-t
+    label: '1'
+  - name: eth1
+    type: 1000base-t
+    label: '2'
+  - name: eth2
+    type: 1000base-t
+    label: '3'
+  - name: eth3
+    type: 1000base-t
+    label: '4'
+  - name: eth4
+    type: 1000base-t
+    label: '5'
+  - name: eth5
+    type: 1000base-t
+    label: '6'
+  - name: eth6
+    type: 1000base-t
+    label: '7'
+  - name: eth7
+    type: 1000base-t
+    label: '8'
+  - name: eth8
+    type: 1000base-t
+    label: '9'
+  - name: eth9
+    type: 10gbase-x-sfpp
+    label: '10'
+  - name: eth10
+    type: 10gbase-x-sfpp
+    label: '11'

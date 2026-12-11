@@ -1,0 +1,67 @@
+---
+manufacturer: Ubiquiti
+model: UISP Switch
+slug: ubiquiti-uisp-s
+part_number: UISP-S
+u_height: 0
+is_full_depth: false
+weight: 610
+weight_unit: g
+comments: '[UISP Switch](https://store.ui.com/us/en/products/uisp-s)'
+power-ports:
+  - name: DC
+    type: dc-terminal
+    maximum_draw: 118
+    allocated_draw: 8
+interfaces:
+  - name: port1
+    type: 1000base-t
+    label: '1'
+    poe_mode: pse
+    poe_type: passive-24v-4pair
+    description: 27V passive PoE, 2-pair or 4-pair
+  - name: port2
+    type: 1000base-t
+    label: '2'
+    poe_mode: pse
+    poe_type: passive-24v-4pair
+    description: 27V passive PoE, 2-pair or 4-pair
+  - name: port3
+    type: 1000base-t
+    label: '3'
+    poe_mode: pse
+    poe_type: passive-24v-4pair
+    description: 27V passive PoE, 2-pair or 4-pair
+  - name: port4
+    type: 1000base-t
+    label: '4'
+    poe_mode: pse
+    poe_type: passive-24v-4pair
+    description: 27V passive PoE, 2-pair or 4-pair
+  - name: port5
+    type: 1000base-t
+    label: '5'
+    poe_mode: pse
+    poe_type: passive-24v-4pair
+    description: 27V passive PoE, 2-pair or 4-pair
+  - name: port6
+    type: 1000base-t
+    label: '6'
+    poe_mode: pse
+    poe_type: passive-24v-4pair
+    description: 27V passive PoE, 2-pair or 4-pair
+  - name: port7
+    type: 1000base-t
+    label: '7'
+    poe_mode: pse
+    poe_type: passive-24v-4pair
+    description: 27V passive PoE, 2-pair or 4-pair
+  - name: port8
+    type: 1000base-t
+    label: '8'
+    poe_mode: pse
+    poe_type: passive-24v-4pair
+    description: 27V passive PoE, 2-pair or 4-pair
+  - name: port9
+    type: 1000base-x-sfp
+    label: '9'
