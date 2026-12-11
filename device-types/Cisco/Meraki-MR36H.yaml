@@ -3,11 +3,13 @@ manufacturer: Cisco
 model: Meraki MR36H
 slug: cisco-meraki-mr36h
 part_number: MR36H-HW
-u_height: 0
+u_height: 0.0
 is_full_depth: false
+airflow: passive
 weight: 492
 weight_unit: g
-comments: '- Datasheet: [https://documentation.meraki.com/MR/MR_Overview_and_Specifications/MR36H_Datasheet](https://documentation.meraki.com/MR/MR_Overview_and_Specifications/MR36H_Datasheet)'
+comments: "- Datasheet: [https://documentation.meraki.com/MR/MR_Overview_and_Specifications/MR36H_Datasheet](https://documentation.meraki.com/MR/MR_Overview_and_Specifications/MR36H_Datasheet)\r\
+  \n- Installation Guide: [https://documentation.meraki.com/Wireless/Install_and_Get_Started/Installation_Guides/MR36H_Installation_Guide](https://documentation.meraki.com/Wireless/Install_and_Get_Started/Installation_Guides/MR36H_Installation_Guide)"
 interfaces:
   - name: main
     type: 1000base-t
@@ -25,6 +27,12 @@ interfaces:
     type: ieee802.11ax
   - name: wlan1
     type: ieee802.11ax
+  - name: wlan2
+    type: other-wireless
+    description: WIDS/WIPS
+  - name: wlan3
+    type: ieee802.15.1
+    description: Bluetooth Scanning and Beaconing
 rear-ports:
   - name: Passthrough (rear)
     type: 8p8c
