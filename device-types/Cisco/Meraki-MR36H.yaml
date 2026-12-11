@@ -1,0 +1,40 @@
+---
+manufacturer: Cisco
+model: Meraki MR36H
+slug: cisco-meraki-mr36h
+part_number: MR36H-HW
+u_height: 0
+is_full_depth: false
+weight: 492
+weight_unit: g
+comments: '- Datasheet: [https://documentation.meraki.com/MR/MR_Overview_and_Specifications/MR36H_Datasheet](https://documentation.meraki.com/MR/MR_Overview_and_Specifications/MR36H_Datasheet)'
+interfaces:
+  - name: main
+    type: 1000base-t
+    poe_mode: pd
+    poe_type: type2-ieee802.3at
+  - name: lan1
+    type: 1000base-t
+    poe_mode: pse
+    poe_type: type1-ieee802.3af
+  - name: lan2
+    type: 1000base-t
+  - name: lan3
+    type: 1000base-t
+  - name: wlan0
+    type: ieee802.11ax
+  - name: wlan1
+    type: ieee802.11ax
+rear-ports:
+  - name: Passthrough (rear)
+    type: 8p8c
+    positions: 1
+front-ports:
+  - name: Passthrough
+    type: 8p8c
+    positions: 1
+port-mappings:
+  - front_port: Passthrough
+    front_port_position: 1
+    rear_port: Passthrough (rear)
+    rear_port_position: 1

@@ -1,0 +1,37 @@
+---
+manufacturer: Teltonika
+model: RUTX50
+slug: teltonika-rutx50
+u_height: 0
+is_full_depth: false
+weight: 532
+weight_unit: g
+comments: '[RUTX50 Wiki](https://wiki.teltonika-networks.com/view/RUTX50), [Powering Options](https://wiki.teltonika-networks.com/view/RUTX50_Powering_Options),
+  [Power Consumption](https://wiki.teltonika-networks.com/view/RUTX50_Power_Consumption)'
+power-ports:
+  - name: PS0
+    type: dc-terminal
+    maximum_draw: 18
+interfaces:
+  - name: lan1
+    type: 1000base-t
+    description: Passive PoE input 9-50 VDC
+  - name: lan2
+    type: 1000base-t
+  - name: lan3
+    type: 1000base-t
+  - name: lan4
+    type: 1000base-t
+  - name: wan
+    type: 1000base-t
+  - name: mob1s1a1
+    type: 5g
+  - name: mob1s2a1
+    type: 5g
+  - name: wlan0
+    type: ieee802.11n
+  - name: wlan1
+    type: ieee802.11ac
+  - name: gnss_0
+    type: other
+    description: GNSS
