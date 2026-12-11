@@ -1,0 +1,17 @@
+---
+manufacturer: Ubiquiti
+model: IsoStation 5AC
+slug: ubiquiti-is-5ac
+part_number: IS-5AC
+u_height: 0
+is_full_depth: false
+weight: 408
+weight_unit: g
+comments: '[airMAX IsoStation 5AC](https://store.ui.com/us/en/products/is-5ac)'
+interfaces:
+  - name: eth0
+    type: 1000base-t
+    poe_mode: pd
+    poe_type: passive-24v-2pair
+  - name: wlan0
+    type: ieee802.11ac
