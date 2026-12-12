@@ -1,0 +1,20 @@
+---
+manufacturer: AXIS
+model: V5938
+slug: axis-v5938
+part_number: V5938
+u_height: 0
+is_full_depth: false
+airflow: passive
+weight: 1500
+weight_unit: g
+interfaces:
+  - name: eth0
+    type: 1000base-t
+power-ports:
+  - name: DC IN
+    type: dc-terminal
+    maximum_draw: 20
+    description: 12V DC
+comments: >
+  [AXIS V5938 product page](https://www.axis.com/products/axis-v5938)
