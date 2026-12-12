@@ -1,0 +1,23 @@
+---
+manufacturer: Geutebrueck
+model: G-Cam/HFD-1430
+slug: geutebrueck-g-cam-hfd-1430
+part_number: G-Cam/HFD-1430
+u_height: 0
+is_full_depth: false
+airflow: passive
+weight: 760
+weight_unit: g
+interfaces:
+  - name: eth0
+    type: 1000base-t
+    poe_mode: pd
+    poe_type: type1-ieee802.3af
+    description: PoE Class 0, max 17.55 W
+power-ports:
+  - name: DC IN
+    type: dc-terminal
+    maximum_draw: 18
+    description: 12V DC
+comments: >
+  [Geutebrueck G-Cam/HFD-1430 product page](https://shop.geutebrueck.com/us_en/pdfdatasheet/5817/g-cam-hfd-1430)
