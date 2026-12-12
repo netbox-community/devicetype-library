@@ -1,0 +1,86 @@
+---
+manufacturer: Supermicro
+model: MBD-X10DRT-PIBF
+slug: supermicro-mbd-x10drt-pibf
+u_height: 0
+is_full_depth: false
+comments: '[Specifications](https://www.supermicro.com/en/products/motherboard/X10DRT-PIBF) and [board manual](https://www.supermicro.com/manuals/motherboard/C600/MNL-1542.pdf)'
+subdevice_role: child
+part_number: MBD-X10DRT-PIBF
+interfaces:
+  - name: LAN1
+    type: 1000base-t
+  - name: LAN2
+    type: 1000base-t
+  - name: QSFP
+    type: infiniband-fdr-4x
+  - name: IPMI
+    type: 1000base-t
+    mgmt_only: true
+module-bays:
+  - name: CPU1
+    position: CPU1
+    description: LGA2011-3 (Socket R3)
+  - name: CPU2
+    position: CPU2
+    description: LGA2011-3 (Socket R3)
+  - name: P1-DIMMA1
+    position: P1-DIMMA1
+    description: DDR4 DIMM, CPU1 channel A
+  - name: P1-DIMMA2
+    position: P1-DIMMA2
+    description: DDR4 DIMM, CPU1 channel A
+  - name: P1-DIMMB1
+    position: P1-DIMMB1
+    description: DDR4 DIMM, CPU1 channel B
+  - name: P1-DIMMB2
+    position: P1-DIMMB2
+    description: DDR4 DIMM, CPU1 channel B
+  - name: P1-DIMMC1
+    position: P1-DIMMC1
+    description: DDR4 DIMM, CPU1 channel C
+  - name: P1-DIMMC2
+    position: P1-DIMMC2
+    description: DDR4 DIMM, CPU1 channel C
+  - name: P1-DIMMD1
+    position: P1-DIMMD1
+    description: DDR4 DIMM, CPU1 channel D
+  - name: P1-DIMMD2
+    position: P1-DIMMD2
+    description: DDR4 DIMM, CPU1 channel D
+  - name: P2-DIMME1
+    position: P2-DIMME1
+    description: DDR4 DIMM, CPU2 channel E
+  - name: P2-DIMME2
+    position: P2-DIMME2
+    description: DDR4 DIMM, CPU2 channel E
+  - name: P2-DIMMF1
+    position: P2-DIMMF1
+    description: DDR4 DIMM, CPU2 channel F
+  - name: P2-DIMMF2
+    position: P2-DIMMF2
+    description: DDR4 DIMM, CPU2 channel F
+  - name: P2-DIMMG1
+    position: P2-DIMMG1
+    description: DDR4 DIMM, CPU2 channel G
+  - name: P2-DIMMG2
+    position: P2-DIMMG2
+    description: DDR4 DIMM, CPU2 channel G
+  - name: P2-DIMMH1
+    position: P2-DIMMH1
+    description: DDR4 DIMM, CPU2 channel H
+  - name: P2-DIMMH2
+    position: P2-DIMMH2
+    description: DDR4 DIMM, CPU2 channel H
+  - name: SLOT1
+    position: SLOT1
+    description: CPU2 PCIe 3.0 x16
+  - name: SLOT2
+    position: SLOT2
+    description: CPU2 PCIe 3.0 x8
+  - name: SXB1
+    position: SXB1
+    description: CPU2 PCIe 3.0 x16 / S-SATA 0-2 proprietary connector
+  - name: SXB2
+    position: SXB2
+    description: CPU1 PCIe 3.0 x8 / I-SATA 0-5 proprietary connector
