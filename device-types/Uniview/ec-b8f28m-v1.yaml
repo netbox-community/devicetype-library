@@ -1,0 +1,27 @@
+---
+manufacturer: Uniview
+model: EC-B8F28M-V1
+slug: uniview-ec-b8f28m-v1
+part_number: EC-B8F28M-V1
+u_height: 0
+is_full_depth: false
+airflow: passive
+weight: 380
+weight_unit: g
+interfaces:
+  - name: eth0
+    type: 100base-tx
+    poe_mode: pd
+    poe_type: type1-ieee802.3af
+    description: max 3.6 W
+power-ports:
+  - name: DC IN
+    type: dc-terminal
+    maximum_draw: 4
+    description: 12V DC
+module-bays:
+  - name: microSD
+    position: microSD
+    description: up to 512 GB
+comments: >
+  [Uniview EC-B8F28M-V1 product page](https://global.uniview.com/us/Products/Network_Cameras/Eco_Camera/IR/EC-B8F28M-V1)
