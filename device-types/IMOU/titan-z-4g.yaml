@@ -1,0 +1,24 @@
+---
+manufacturer: IMOU
+model: Titan Z 4G
+slug: imou-titan-z-4g
+part_number: Titan Z 4G
+u_height: 0
+is_full_depth: false
+airflow: passive
+weight: 800
+weight_unit: g
+interfaces:
+  - name: eth0
+    type: 100base-tx
+power-ports:
+  - name: DC IN
+    type: dc-terminal
+    maximum_draw: 12
+    description: 12V DC
+module-bays:
+  - name: microSD
+    position: microSD
+    description: up to 512 GB
+comments: >
+  [IMOU Titan Z 4G product page](https://www.imou.com/en/product/detail/titan-z4g)
