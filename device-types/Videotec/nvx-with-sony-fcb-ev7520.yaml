@@ -1,0 +1,19 @@
+---
+manufacturer: Videotec
+model: NVX with Sony FCB-EV7520
+slug: videotec-nvx-with-sony-fcb-ev7520
+part_number: NVX with Sony FCB-EV7520
+u_height: 0
+is_full_depth: false
+airflow: passive
+weight: 4900
+weight_unit: g
+interfaces:
+  - name: eth0
+    type: 100base-tx
+    poe_mode: pd
+    poe_type: type2-ieee802.3at
+power-ports:
+  - name: DC IN
+    type: dc-terminal
+    description: 24V DC
