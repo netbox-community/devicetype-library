@@ -8,8 +8,8 @@ is_full_depth: false
 airflow: passive
 interfaces:
   - name: eth0
-    type: 100base-tx
+    type: 1000base-t
     poe_mode: pd
-    poe_type: type1-ieee802.3af
+    poe_type: type2-ieee802.3at
 comments: >
   [Cisco Meraki MV63 product page](https://www.cisco.com/c/en/us/products/collateral/security/physical-security/meraki-cameras/mv-cloud-managed-smart-cameras-ds.pdf)
