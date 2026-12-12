@@ -1,0 +1,24 @@
+---
+manufacturer: Kedacom
+model: IPC545-F362-NL5
+slug: kedacom-ipc545-f362-nl5
+part_number: IPC545-F362-NL5
+u_height: 0
+is_full_depth: false
+airflow: passive
+weight: 50000
+weight_unit: g
+interfaces:
+  - name: eth0
+    type: 100base-tx
+power-ports:
+  - name: DC IN
+    type: dc-terminal
+    maximum_draw: 200
+    description: 48V DC
+module-bays:
+  - name: microSD
+    position: microSD
+    description: up to 256 GB
+comments: >
+  [Kedacom IPC545-F362-NL5 product page](https://www.kedacom.com/cn/ytwlsxjhy/41529.jhtml)
