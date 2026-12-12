@@ -1,0 +1,20 @@
+---
+manufacturer: Moxa
+model: VPort 06-2M
+slug: moxa-vport-06-2m
+part_number: VPort 06-2M
+u_height: 0
+is_full_depth: false
+airflow: passive
+weight: 620
+weight_unit: g
+interfaces:
+  - name: eth0
+    type: 100base-tx
+power-ports:
+  - name: DC IN
+    type: dc-terminal
+    maximum_draw: 10
+    description: 24V DC
+comments: >
+  [Moxa VPort 06-2M product page](https://www.moxa.com/en/products/industrial-edge-connectivity/ip-cameras-and-video-servers/ip-cameras/vport-06-2-series)
