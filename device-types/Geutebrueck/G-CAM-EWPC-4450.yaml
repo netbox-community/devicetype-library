@@ -1,0 +1,25 @@
+---
+manufacturer: Geutebrueck
+model: G-Cam/EWPC-4450
+slug: geutebrueck-g-cam-ewpc-4450
+part_number: G-Cam/EWPC-4450
+u_height: 0
+is_full_depth: false
+airflow: passive
+interfaces:
+  - name: eth0
+    type: 100base-tx
+    poe_mode: pd
+    poe_type: type1-ieee802.3af
+    description: PoE Class 0, max 13.7 W
+power-ports:
+  - name: DC IN
+    type: dc-terminal
+    maximum_draw: 14
+    description: 12V DC
+module-bays:
+  - name: microSD
+    position: microSD
+    description: up to 128 GB
+comments: >
+  [Geutebrueck G-Cam/EWPC-4450 product page](https://shop.geutebrueck.com/us_en/pdfdatasheet/1776/g-cam-ewpc-4450)
