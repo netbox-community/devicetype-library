@@ -1,0 +1,19 @@
+---
+manufacturer: Cisco
+model: Meraki MV93
+slug: cisco-meraki-mv93
+part_number: MV93-HW
+u_height: 0.0
+is_full_depth: false
+weight: 1050
+weight_unit: g
+comments: '- Datasheet: [https://www.cisco.com/c/dam/en/us/products/collateral/about/mv93-datasheet.pdf](https://www.cisco.com/c/dam/en/us/products/collateral/about/mv93-datasheet.pdf)'
+interfaces:
+  - name: main
+    type: 1000base-t
+    poe_mode: pd
+    poe_type: type2-ieee802.3at
+  - name: wlan0
+    type: ieee802.11n
+  - name: wlan1
+    type: ieee802.11ac
