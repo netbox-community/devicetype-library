@@ -15,8 +15,11 @@ comments: |
   Banks B1 (inlet end) to B6 (top). Breaker labels: B1 L1-N, B2 L2-N, B3 L3-N, B4 L1-N, B5 L2-N, B6 L3-N.
   Bank pairs B1/B2, B3/B4 and B5/B6 share one C13 block each. B1, B3 and B5 have their C19 pair
   below the block, B2, B4 and B6 above it. The controller sits between B2 and B3.
+  Within a shared C13 block the odd bank is the left column, the even bank the right column (rear view),
+  in different colors. Bank names B1, B3 and B5 are printed on the housing next to the outlets.
   Outlets carry no printed numbers. Numbering used here: bank by bank from B1, bottom to top within each bank,
   B1 = 1-7, B2 = 8-14, B3 = 15-21, B4 = 22-28, B5 = 29-35, B6 = 36-42.
+  Labels B<bank>-<position>, position counted from the bottom within the bank, e.g. Outlet 10 = B2-3.
   Aggregate input monitoring only. Hot-swappable controller with ETH0 (Ethernet/PDU In, primary),
   ETH1 (PDU Out, daisy chain), RJ45 serial console, USB and two sensor ports (Sensor-1, Sensor-2).
   Sources: Panduit G6 iPDU specification sheet, Panduit G6 PDU user manual v1.5 (FW 5.x), on-site photos
@@ -44,170 +47,212 @@ power-ports:
 
 power-outlets:
   - name: Outlet 1
+    label: B1-1
     type: iec-60320-c19
     power_port: IEC 60309 Inlet
     feed_leg: A
   - name: Outlet 2
+    label: B1-2
     type: iec-60320-c19
     power_port: IEC 60309 Inlet
     feed_leg: A
   - name: Outlet 3
+    label: B1-3
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
     feed_leg: A
   - name: Outlet 4
+    label: B1-4
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
     feed_leg: A
   - name: Outlet 5
+    label: B1-5
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
     feed_leg: A
   - name: Outlet 6
+    label: B1-6
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
     feed_leg: A
   - name: Outlet 7
+    label: B1-7
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
     feed_leg: A
   - name: Outlet 8
+    label: B2-1
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
     feed_leg: B
   - name: Outlet 9
+    label: B2-2
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
     feed_leg: B
   - name: Outlet 10
+    label: B2-3
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
     feed_leg: B
   - name: Outlet 11
+    label: B2-4
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
     feed_leg: B
   - name: Outlet 12
+    label: B2-5
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
     feed_leg: B
   - name: Outlet 13
+    label: B2-6
     type: iec-60320-c19
     power_port: IEC 60309 Inlet
     feed_leg: B
   - name: Outlet 14
+    label: B2-7
     type: iec-60320-c19
     power_port: IEC 60309 Inlet
     feed_leg: B
   - name: Outlet 15
+    label: B3-1
     type: iec-60320-c19
     power_port: IEC 60309 Inlet
     feed_leg: C
   - name: Outlet 16
+    label: B3-2
     type: iec-60320-c19
     power_port: IEC 60309 Inlet
     feed_leg: C
   - name: Outlet 17
+    label: B3-3
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
     feed_leg: C
   - name: Outlet 18
+    label: B3-4
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
     feed_leg: C
   - name: Outlet 19
+    label: B3-5
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
     feed_leg: C
   - name: Outlet 20
+    label: B3-6
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
     feed_leg: C
   - name: Outlet 21
+    label: B3-7
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
     feed_leg: C
   - name: Outlet 22
+    label: B4-1
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
     feed_leg: A
   - name: Outlet 23
+    label: B4-2
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
     feed_leg: A
   - name: Outlet 24
+    label: B4-3
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
     feed_leg: A
   - name: Outlet 25
+    label: B4-4
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
     feed_leg: A
   - name: Outlet 26
+    label: B4-5
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
     feed_leg: A
   - name: Outlet 27
+    label: B4-6
     type: iec-60320-c19
     power_port: IEC 60309 Inlet
     feed_leg: A
   - name: Outlet 28
+    label: B4-7
     type: iec-60320-c19
     power_port: IEC 60309 Inlet
     feed_leg: A
   - name: Outlet 29
+    label: B5-1
     type: iec-60320-c19
     power_port: IEC 60309 Inlet
     feed_leg: B
   - name: Outlet 30
+    label: B5-2
     type: iec-60320-c19
     power_port: IEC 60309 Inlet
     feed_leg: B
   - name: Outlet 31
+    label: B5-3
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
     feed_leg: B
   - name: Outlet 32
+    label: B5-4
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
     feed_leg: B
   - name: Outlet 33
+    label: B5-5
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
     feed_leg: B
   - name: Outlet 34
+    label: B5-6
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
     feed_leg: B
   - name: Outlet 35
+    label: B5-7
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
     feed_leg: B
   - name: Outlet 36
+    label: B6-1
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
     feed_leg: C
   - name: Outlet 37
+    label: B6-2
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
     feed_leg: C
   - name: Outlet 38
+    label: B6-3
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
     feed_leg: C
   - name: Outlet 39
+    label: B6-4
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
     feed_leg: C
   - name: Outlet 40
+    label: B6-5
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
     feed_leg: C
   - name: Outlet 41
+    label: B6-6
     type: iec-60320-c19
     power_port: IEC 60309 Inlet
     feed_leg: C
   - name: Outlet 42
+    label: B6-7
     type: iec-60320-c19
     power_port: IEC 60309 Inlet
     feed_leg: C
