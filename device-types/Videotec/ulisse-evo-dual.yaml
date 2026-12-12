@@ -1,0 +1,21 @@
+---
+manufacturer: Videotec
+model: ULISSE EVO DUAL
+slug: videotec-ulisse-evo-dual
+part_number: ULISSE EVO DUAL
+u_height: 0
+is_full_depth: false
+airflow: passive
+weight: 7400
+weight_unit: g
+interfaces:
+  - name: eth0
+    type: 100base-tx
+    poe_mode: pd
+    poe_type: type3-ieee802.3bt
+    description: max 59 W
+power-ports:
+  - name: DC IN
+    type: dc-terminal
+    maximum_draw: 59
+    description: 24V DC
