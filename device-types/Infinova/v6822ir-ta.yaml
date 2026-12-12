@@ -1,0 +1,26 @@
+---
+manufacturer: Infinova
+model: V6822IR-TA
+slug: infinova-v6822ir-ta
+part_number: V6822IR-TA
+u_height: 0
+is_full_depth: false
+airflow: passive
+weight: 850
+weight_unit: g
+interfaces:
+  - name: eth0
+    type: 100base-tx
+    poe_mode: pd
+    poe_type: type1-ieee802.3af
+    description: PoE Class 3
+power-ports:
+  - name: DC IN
+    type: dc-terminal
+    description: 12V DC
+module-bays:
+  - name: microSD
+    position: microSD
+    description: up to 32 GB
+comments: >
+  [Infinova V6822IR-TA product page](https://www.infinova.com/product/network-cameras/fixed-minidome-cameras/v6822ir-ta/12/9)
