@@ -1,0 +1,25 @@
+---
+manufacturer: Cisco
+model: Meraki MG52
+slug: cisco-meraki-mg52
+part_number: MG52-HW
+u_height: 0
+is_full_depth: false
+weight: 0.56
+weight_unit: kg
+comments: '[MG52/52E Technical Specifications](https://documentation.meraki.com/SASE_and_SD-WAN/Cellular/Product_Information/Overviews_and_Datasheets/MG52%2F%2F52E_Technical_Specifications)'
+power-ports:
+  - name: DC
+    type: dc-terminal
+    maximum_draw: 16
+interfaces:
+  - name: Port 1
+    type: 2.5gbase-t
+    poe_mode: pd
+    poe_type: type2-ieee802.3at
+  - name: Port 2
+    type: 2.5gbase-t
+    poe_mode: pd
+    poe_type: type2-ieee802.3at
+  - name: Cellular
+    type: 5g
