@@ -1,0 +1,25 @@
+---
+manufacturer: Geutebrueck
+model: G-Cam/EBC-3140
+slug: geutebrueck-g-cam-ebc-3140
+part_number: G-Cam/EBC-3140
+u_height: 0
+is_full_depth: false
+airflow: passive
+interfaces:
+  - name: eth0
+    type: 1000base-t
+    poe_mode: pd
+    poe_type: type1-ieee802.3af
+    description: max 3.6 W
+power-ports:
+  - name: DC IN
+    type: dc-terminal
+    maximum_draw: 4
+    description: 12V DC
+module-bays:
+  - name: microSD
+    position: microSD
+    description: up to 32 GB
+comments: >
+  [Geutebrueck G-Cam/EBC-3140 product page](https://shop.geutebrueck.com/us_en/pdfdatasheet/111/g-cam-ebc-3140)
