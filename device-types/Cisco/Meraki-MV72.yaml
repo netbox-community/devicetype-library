@@ -1,0 +1,22 @@
+---
+manufacturer: Cisco
+model: Meraki MV72
+slug: cisco-meraki-mv72
+part_number: MV72-HW
+u_height: 0.0
+is_full_depth: false
+weight: 1247
+weight_unit: g
+comments: '- Datasheet: [https://www.cisco.com/c/dam/en/us/products/collateral/about/mv72-datasheet.pdf](https://www.cisco.com/c/dam/en/us/products/collateral/about/mv72-datasheet.pdf)'
+interfaces:
+  - name: main
+    type: 1000base-t
+    poe_mode: pd
+    poe_type: type2-ieee802.3at
+  - name: wlan0
+    type: ieee802.11n
+  - name: wlan1
+    type: ieee802.11ac
+  - name: wlan2
+    type: ieee802.15.1
+    description: Bluetooth Low Energy
