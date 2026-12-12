@@ -1,0 +1,27 @@
+---
+manufacturer: Infinova
+model: VT221-A50B-A0
+slug: infinova-vt221-a50b-a0
+part_number: VT221-A50B-A0
+u_height: 0
+is_full_depth: false
+airflow: passive
+weight: 1100
+weight_unit: g
+interfaces:
+  - name: eth0
+    type: 100base-tx
+    poe_mode: pd
+    poe_type: type1-ieee802.3af
+    description: max 9 W
+power-ports:
+  - name: DC IN
+    type: dc-terminal
+    maximum_draw: 9
+    description: 12V DC
+module-bays:
+  - name: microSD
+    position: microSD
+    description: up to 128 GB
+comments: >
+  [Infinova VT221-A50B-A0 product page](https://www.infinova.com/DownloadPdf/VT221-A50B-A0-Datasheet-en-201912.pdf)
