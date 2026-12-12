@@ -1,0 +1,27 @@
+---
+manufacturer: Infinova
+model: VT211-A20B-B0
+slug: infinova-vt211-a20b-b0
+part_number: VT211-A20B-B0
+u_height: 0
+is_full_depth: false
+airflow: passive
+weight: 1700
+weight_unit: g
+interfaces:
+  - name: eth0
+    type: 100base-tx
+    poe_mode: pd
+    poe_type: type1-ieee802.3af
+    description: max 13 W
+power-ports:
+  - name: DC IN
+    type: dc-terminal
+    maximum_draw: 13
+    description: 12V DC
+module-bays:
+  - name: microSD
+    position: microSD
+    description: up to 128 GB
+comments: >
+  [Infinova VT211-A20B-B0 product page](https://www.infinova.com/DownloadPdf/VT211-A20B-B0-datasheet-en-201710.pdf)
