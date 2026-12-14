@@ -7,10 +7,8 @@ weight: 1.0
 weight_unit: lb
 airflow: front-to-rear
 attribute_data:
-  wattage: 600
+  power_w: 600
   hot_swappable: true
-  input_current: AC
-  input_voltage: 120
 power-ports:
   - name: PSU{module}
     type: iec-60320-c14

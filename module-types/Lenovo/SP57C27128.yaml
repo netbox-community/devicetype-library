@@ -6,10 +6,9 @@ profile: Power supply
 comments: ThinkSystem 3200W 230V/115V Titanium CRPS Premium Hot-Swap Power Supply
 airflow: front-to-rear
 attribute_data:
-  wattage: 3200
+  power_w: 3200
   hot_swappable: true
-  input_current: AC
-  input_voltage: 230
+  input_voltage_range: [100-127 VAC, 200-240 VAC]
 power-ports:
   - name: '{module}'
     type: iec-60320-c20
