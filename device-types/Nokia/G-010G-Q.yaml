@@ -1,0 +1,23 @@
+---
+manufacturer: Nokia
+model: G-010G-Q
+slug: nokia-g-010g-q
+part_number: 3FE47211EBAA
+u_height: 0
+is_full_depth: false
+airflow: passive
+weight: 0.1
+weight_unit: kg
+front_image: true
+rear_image: true
+comments: '[Nokia ONT G-010G-Q Quick Reference Guide](https://www.nokia.com/asset/210702/), [Nokia 7368 ISAM ONT G-010G-Q Data Sheet](https://www.tauron.pl/-/media/offer-documents/telekomunikacja/ont/nokia_7368_datasheet.ashx)'
+power-ports:
+  - name: PWR
+    type: dc-terminal
+    maximum_draw: 4
+    allocated_draw: 3
+interfaces:
+  - name: OPTICAL
+    type: gpon
+  - name: GE
+    type: 1000base-t
