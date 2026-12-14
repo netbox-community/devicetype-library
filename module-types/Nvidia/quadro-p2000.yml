@@ -1,7 +1,14 @@
 ---
-profile: Expansion card
+profile: Accelerator
 manufacturer: Nvidia
 model: Quadro P2000
+module_bay_types: [PCIe x16]
 attribute_data:
-  connector_type: PCIe Gen 3 x16
+  cooling: active
+  slots_occupied: 1
+  pcie_generation: 3
+  pcie_lanes: 16
+  memory_size_gb: 5
+  memory_type: GDDR5
+  tdp_w: 75
 comments: '[Nvidia Quadro P2000](https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/productspage/quadro/quadro-desktop/quadro-pascal-p2000-data-sheet-us-nvidia-704443-r2-web.pdf)'
