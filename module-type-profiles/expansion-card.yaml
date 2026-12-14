@@ -2,8 +2,8 @@
 name: Expansion card
 description: General-purpose expansion and adapter cards (PCIe and similar).
 comments: >
-  Deliberately minimal. Accelerators have a dedicated profile; use this one
-  for other cards.
+  Deliberately minimal. Accelerators and network adapters have dedicated
+  profiles; use this one for other cards.
 schema:
   type: object
   additionalProperties: false

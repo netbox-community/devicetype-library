@@ -41,6 +41,7 @@ is caught. Each profile's file lists its attributes, with a title and a descript
 | Expansion card | [expansion-card.yaml](expansion-card.yaml) | Expansion card |
 | Fan | [fan.yaml](fan.yaml) | Fan |
 | Memory | [memory.yaml](memory.yaml) | Memory |
+| Network adapter | [network-adapter.yaml](network-adapter.yaml) | None (NICs, Fibre Channel HBAs, InfiniBand HCAs and DPUs) |
 | Power supply | [power-supply.yaml](power-supply.yaml) | Power supply |
 | Storage drive | [storage-drive.yaml](storage-drive.yaml) | Hard disk (renamed: most drives are SSDs) |
 | Transceiver | [transceiver.yaml](transceiver.yaml) | Transceiver |
@@ -101,3 +102,7 @@ The reasons behind the shape of these profiles, so that later changes can weigh 
   (forwarding tables, buffers) describe the whole system, not the module. Bay types say what fits where.
 - **Renamed only where the name misleads.** Six profiles keep NetBox's names so they can replace the shipped ones.
   `Storage drive` and `Accelerator` are renamed because "Hard disk" and "GPU" no longer cover what they classify.
+- **Specialized cards get their own profile.** `Network adapter` is new: network cards are common, and their class (NIC,
+  Fibre Channel HBA, InfiniBand HCA, DPU) cannot be told from their interfaces. `Expansion card` stays minimal and covers
+  the remaining add-in cards. A Fibre Channel HBA is `fc-hba` so it is not confused with a SAS HBA, which is a storage
+  controller.
