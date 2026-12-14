@@ -1,0 +1,10 @@
+---
+manufacturer: Cisco
+model: UCS XE9305 2400W DC Power Supply
+part_number: UCSXE-PSU-2400WDC
+comments: >-
+  2400 W DC PSU for UCS XE9305. Input -48 to -72 VDC, max input 2700 VA at -48 VDC.
+power-ports:
+  - name: PSU{module}
+    type: dc-terminal
+    maximum_draw: 2700

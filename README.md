@@ -63,6 +63,14 @@ The following fields may **optionally** be declared:
     - `passive`
     - `mixed`
   - :test_tube: Example: `airflow: side-to-rear`
+- `cooling_method`: A declaration of how the device is cooled, as introduced in NetBox 4.7. (**Default: None**)
+  - Type: String
+  - Options:
+    - `air`
+    - `liquid`
+    - `hybrid`
+    - `immersion`
+  - :test_tube: Example: `cooling_method: liquid`
 - `front_image`: Indicates that this device has a front elevation image within the [elevation-images](elevation-images/) folder. (**Default: None**)
   - NOTE: The elevation images folder requires the same folder name as this device. The file name must also adhere to <VALUE_IN_SLUG>.front.<acceptable_format>
   - Type: Boolean
@@ -192,6 +200,14 @@ The following fields may **optionally** be declared:
     - `passive`
     - `mixed`
   - :test_tube: Example: `airflow: side-to-rear`
+- `cooling_method`: A declaration of how the module is cooled, as introduced in NetBox 4.7. (**Default: None**)
+  - Type: String
+  - Options:
+    - `air`
+    - `liquid`
+    - `hybrid`
+    - `immersion`
+  - :test_tube: Example: `cooling_method: liquid`
 - `comments`: A string field which allows for comments to be added to the device. (**Default: None**)
   - Type: String
   - :test_tube: Example: `comments: This is a comment that will appear on all NetBox devices of this type`
