@@ -6,6 +6,7 @@ import decimal
 import glob
 import json
 import os
+import re
 import tempfile
 import psutil
 from urllib.request import urlopen
@@ -35,6 +36,9 @@ def _get_definition_files():
         if path == 'module-bay-types':
             # Bay types with no manufacturer live at the folder root
             files += glob.glob(f"{path}/*.y*ml")
+        elif path == 'module-type-profiles':
+            # Profiles are flat, one file per profile
+            files = glob.glob(f"{path}/*.y*ml")
         for file in sorted(files):
             file_list.append((file, schema, 'skip'))
 
@@ -53,6 +57,18 @@ def _generate_schema_registry():
             registry = resource @ registry
 
     return registry
+
+def _in_schema_dir(file_path, path):
+    """
+    True if file_path lives under the given schema directory. Matching on the
+    path prefix, not a substring, keeps files such as
+    module-type-profiles/README.md from matching other directories, and the
+    exists checks in the caller skip deleted or renamed-away paths.
+    """
+    if not file_path:
+        return False
+    return file_path.startswith(path.rstrip(os.path.sep) + os.path.sep)
+
 
 def _get_diff_from_upstream():
     file_list = []
@@ -87,11 +103,11 @@ def _get_diff_from_upstream():
                 # index.diff (new path on a_path), so pick the side that exists on disk.
                 if 'R' in file.change_type:
                     existing = file.b_path if os.path.exists(file.b_path) else file.a_path
-                    if path in existing:
+                    if _in_schema_dir(existing, path) and os.path.exists(existing):
                         file_list.append((existing, schema, file.change_type))
-                elif path in file.a_path:
+                elif _in_schema_dir(file.a_path, path) and os.path.exists(file.a_path):
                     file_list.append((file.a_path, schema, file.change_type))
-                elif path in file.b_path:
+                elif _in_schema_dir(file.b_path, path) and os.path.exists(file.b_path):
                     file_list.append((file.b_path, schema, file.change_type))
 
     return file_list
@@ -213,6 +229,14 @@ for bay_type_file in glob.glob('module-bay-types/*.y*ml') + glob.glob('module-ba
     # NetBox scopes slugs per manufacturer; no manufacturer is its own scope
     MODULE_BAY_TYPE_SLUGS.setdefault((bay_type.get('manufacturer'), bay_type['slug']), []).append(bay_type_file)
 
+# Module type profiles live in module-type-profiles/. A module type's
+# attribute_data is validated against the JSON Schema of the profile it names.
+MODULE_TYPE_PROFILES = {}
+for profile_file in glob.glob('module-type-profiles/*.y*ml'):
+    with open(profile_file) as f:
+        profile = yaml.safe_load(f)
+    MODULE_TYPE_PROFILES[profile['name']] = profile['schema']
+
 @pytest.mark.parametrize(('file_path', 'schema', 'change_type'), definition_files)
 def test_definitions(file_path, schema, change_type):
     """
@@ -248,6 +272,15 @@ def test_definitions(file_path, schema, change_type):
         # Schema validation failure. Ensure you are following the proper format.
         pytest.fail(f"{file_path} failed validation: {e}", False)
 
+    # A profile is fully checked by its schema; it only needs a filename that
+    # is its slugified name.
+    if file_path.startswith("module-type-profiles" + os.path.sep):
+        filename = os.path.basename(file_path).rsplit('.', 1)[0]
+        expected = re.sub(r'[^a-z0-9]+', '-', definition['name'].lower()).strip('-')
+        if filename != expected:
+            pytest.fail(f'{file_path} file name is invalid. Must be the slugified name "{expected}"', False)
+        return
+
     # Identify if the definition is for a Device or Module
     if "device-types" in file_path:
         # A device
@@ -264,6 +297,22 @@ def test_definitions(file_path, schema, change_type):
     else:
         # A module
         this_device = ModuleType(definition, file_path, change_type)
+
+    # A module type's profile must exist, and its attribute_data must match
+    # that profile's schema
+    if "module-types" in file_path:
+        profile = definition.get("profile")
+        attribute_data = definition.get("attribute_data")
+        if profile is not None:
+            if profile not in MODULE_TYPE_PROFILES:
+                pytest.fail(f"{file_path}: profile '{profile}' is not defined in module-type-profiles/", False)
+            if attribute_data is not None:
+                try:
+                    Draft202012Validator(MODULE_TYPE_PROFILES[profile]).validate(attribute_data)
+                except ValidationError as e:
+                    pytest.fail(f"{file_path}: attribute_data does not match profile '{profile}': {e.message}", False)
+        elif attribute_data is not None:
+            pytest.fail(f"{file_path}: attribute_data is set without a profile", False)
 
     # Validate that front-ports reference existing rear-ports
     if any(x in file_path for x in ("device-types", "module-types")):

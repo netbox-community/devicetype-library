@@ -1,0 +1,30 @@
+---
+name: Memory
+description: Field-replaceable memory modules.
+comments: >
+  Memory type and form factor are absent: the module bay type encodes them
+  (for example DDR4-RDIMM).
+schema:
+  type: object
+  additionalProperties: false
+  required:
+    - size_gb
+  properties:
+    size_gb:
+      type: number
+      title: Capacity (GB)
+      minimum: 0.001
+    speed_mts:
+      type: integer
+      title: Data rate (MT/s)
+      minimum: 1
+    rank:
+      type: integer
+      title: Ranks
+      minimum: 1
+    ecc:
+      type: boolean
+      title: ECC
+      description: >
+        Side-band ECC (an ECC DIMM with extra data bits). DDR5's on-die ECC is
+        present on every DDR5 module and does not count.

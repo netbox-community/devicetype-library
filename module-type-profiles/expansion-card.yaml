@@ -1,0 +1,37 @@
+---
+name: Expansion card
+description: General-purpose expansion and adapter cards (PCIe and similar).
+comments: >
+  Deliberately minimal. Accelerators have a dedicated profile; use this one
+  for other cards.
+schema:
+  type: object
+  additionalProperties: false
+  properties:
+    device_class:
+      type: string
+      title: Device class
+      enum:
+        - storage-controller
+        - audio
+        - usb
+        - serial
+        - fpga
+        - other
+      description: >
+        storage-controller covers SATA and SAS controllers, SAS HBAs and RAID
+        controllers.
+    pcie_generation:
+      type: integer
+      title: PCIe generation
+      minimum: 1
+    pcie_lanes:
+      type: integer
+      title: PCIe lane width
+      enum:
+        - 1
+        - 2
+        - 4
+        - 8
+        - 16
+        - 32

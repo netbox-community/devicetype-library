@@ -5,6 +5,7 @@ SCHEMAS = (
     ('module-types', 'moduletype.json'),
     ('rack-types', 'racktype.json'),
     ('module-bay-types', 'modulebaytype.json'),
+    ('module-type-profiles', 'moduletypeprofile.json'),
 )
 SCHEMAS_BASEPATH = f"{os.getcwd()}/schema/"
 
