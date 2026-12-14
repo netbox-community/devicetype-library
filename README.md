@@ -124,63 +124,18 @@ Each definition **must** include at minimum the following fields:
 
 The following fields may **optionally** be declared:
 
-- `profile`: A declaration of the module profile for the device, only the default Netbox Module Profiles are supported. (**Default: None**)
+- `profile`: The name of one of the library's [module type profiles](module-type-profiles/README.md), such as `CPU`, `Power supply` or `Transceiver`. Leave it unset when no profile fits. (**Default: None**)
   - Type: String
-  - Options:
-    - `CPU`
-    - `Fan`
-    - `GPU`
-    - `Hard disk`
-    - `Memory`
-    - `Power supply`
-    - `Expansion card`
-    - `Transceiver`
-- `attribute_data`: This is for the data associated with the module profile.
+- `attribute_data`: The module's attributes for its `profile`. They must match that profile's schema in `module-type-profiles/`. Only record what the datasheet states. (**Default: None**)
   - Type: Object
-  - Options:
-    - For: `profile: CPU`
-      - `architecture` Type: string
-      - `cores` Type: integer
-      - `speed` Type: number
-    - For: `profile: Fan`
-      - `rpm` Type: integer
-    - For: `profile: GPU`
-      - `gpu` Type: string
-      - `interface` Type: string (Options: `PCIe 4.0`, `PCIe 4.0 x8`, `PCIe 4.0 x16`, `PCIe 5.0 x16`)
-      - `memory` Type: integer **Required**
-    - For: `profile: Hard disk`
-      - `size` Type: integer
-      - `speed` Type: integer
-      - `disk_type` Type: string (Options: `HD`, `SSD`, `NVME`) **Required**
-    - For: `profile: Memory`
-      - `class` Type: string (Options: `DDR3`, `DDR4`, `DDR5`) **Required**
-      - `data_rate` Type: integer
-      - `ecc` Type: boolean
-      - `size` Type: integer **Required**
-    - For: `profile: Power supply`
-      - `wattage` Type: integer
-      - `hot_swappable` Type: boolean **Required**
-      - `input_current` Type: string (Options: `AC`, `DC`) **Required**
-      - `input_voltage` Type: number **Required**
-    - For: `profile: Expansion card`
-      - `bandwidth` Type: integer
-      - `connector_type` Type: string
-    - For: `profile: Transceiver`
-      - `form_factor` Type: string
-      - `media` Type: string
-      - `phy` Type: string
-      - `data_rate` Type: string
-      - `reach` Type: number
-      - `connector_type` Type: string
   - :test_tube: Example:
 
     ```yaml
     profile: Power supply
-    attribute_date:
-      wattage: 550
+    attribute_data:
+      power_w: 550
       hot_swappable: true
-      input_current: AC
-      input_voltage: 240
+      input_voltage_range: ["100-240 VAC"]
     ```
 
 - `part_number`: An alternative representation of the model number (e.g. a SKU). (**Default: None**)

@@ -67,6 +67,9 @@ def _in_schema_dir(file_path, path):
     """
     if not file_path:
         return False
+    if file_path == os.path.join('module-type-profiles', 'README.md'):
+        # Documentation for the profiles, not a definition
+        return False
     return file_path.startswith(path.rstrip(os.path.sep) + os.path.sep)
 
 
