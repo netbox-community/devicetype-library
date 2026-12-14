@@ -5,13 +5,10 @@ model: BladeSystem c-Class 10Gb SFP+ SR Transceiver
 part_number: 455883-B21
 weight: 10.0
 weight_unit: g
+module_bay_types: [SFP+]
 attribute_data:
-  phy: 10GBASE-SR
-  media: MMF
-  reach: 300.0
-  data_rate: 10G
-  form_factor: SFP+
-  connector_type: LC/LC
+  reach_m: 300
+  wavelengths_nm: [850]
 comments: '[HPE QuickSpecs](https://hpe.com/psnow/doc/c05130285)'
 interfaces:
   - name: '{module}'
