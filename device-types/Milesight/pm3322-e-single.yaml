@@ -1,0 +1,23 @@
+---
+manufacturer: Milesight
+model: PM3322-E/Single
+slug: milesight-pm3322-e-single
+part_number: PM3322-E/Single
+u_height: 0
+is_full_depth: false
+airflow: passive
+weight: 500
+weight_unit: g
+interfaces:
+  - name: eth0
+    type: 100base-tx
+    poe_mode: pd
+    poe_type: type1-ieee802.3af
+    description: max 6.95 W
+power-ports:
+  - name: DC IN
+    type: dc-terminal
+    maximum_draw: 7
+    description: 12V DC
+comments: >
+  [Milesight PM3322-E/Single product page](https://www.milesight.com/security/product/indoor-parking-guidance-camera)

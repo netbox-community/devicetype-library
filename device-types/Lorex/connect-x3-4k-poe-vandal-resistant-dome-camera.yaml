@@ -1,0 +1,25 @@
+---
+manufacturer: Lorex
+model: Connect X3 4K PoE Vandal-Resistant Dome Camera
+slug: lorex-connect-x3-4k-poe-vandal-resistant-dome-camera
+part_number: Connect X3 4K PoE Vandal-Resistant Dome Camera
+u_height: 0
+is_full_depth: false
+airflow: passive
+weight: 420
+weight_unit: g
+interfaces:
+  - name: eth0
+    type: 100base-tx
+    poe_mode: pd
+    poe_type: type1-ieee802.3af
+power-ports:
+  - name: DC IN
+    type: dc-terminal
+    description: 12V DC
+module-bays:
+  - name: microSD
+    position: microSD
+    description: up to 1024 GB
+comments: >
+  [Lorex Connect X3 4K PoE Vandal-Resistant Dome Camera product page](https://www.lorex.com/products/lorex-connect-x3-4k-poe-vandal-resistant-dome-camera)

@@ -1,0 +1,171 @@
+---
+manufacturer: Nexthop AI
+model: NH-5010-F
+slug: nexthop-ai-nh-5010-f
+part_number: NH-5010-F
+u_height: 2
+is_full_depth: true
+airflow: front-to-rear
+weight: 22.59
+weight_unit: kg
+comments: >
+  The Nexthop AI NH-5010-F is a 2RU, 25.6 Tbps deep-buffer (Broadcom Qumran 3D) switch with 32 x 400GbE QSFP-DD (up to 16 x 800GbE), 32 x 400GbE QSFP112
+  and
+  2 x 100GbE QSFP28 ports.
+  Power supplies: PSU-AC-3K211B-C20-F (3200 W, IEC C20), 1+1 redundant. Fans: FAN-8121-F, 3+1 redundant.
+  [NH-5010 Datasheet](https://nexthop.ai/downloads/hardware/2511/NH-5010-Product-Datasheet-D003.pdf)
+
+console-ports:
+  - name: Console
+    type: rj-45
+
+module-bays:
+  - name: PSU1
+    position: '1'
+  - name: PSU2
+    position: '2'
+  - name: Fan1
+    position: '1'
+  - name: Fan2
+    position: '2'
+  - name: Fan3
+    position: '3'
+  - name: Fan4
+    position: '4'
+
+interfaces:
+  - name: eth0
+    type: 1000base-t
+    mgmt_only: true
+  - name: Ethernet0
+    type: 400gbase-x-qsfpdd
+  - name: Ethernet4
+    type: 400gbase-x-qsfpdd
+  - name: Ethernet8
+    type: 400gbase-x-qsfpdd
+  - name: Ethernet12
+    type: 400gbase-x-qsfpdd
+  - name: Ethernet16
+    type: 400gbase-x-qsfpdd
+  - name: Ethernet20
+    type: 400gbase-x-qsfpdd
+  - name: Ethernet24
+    type: 400gbase-x-qsfpdd
+  - name: Ethernet28
+    type: 400gbase-x-qsfpdd
+  - name: Ethernet32
+    type: 400gbase-x-qsfpdd
+  - name: Ethernet36
+    type: 400gbase-x-qsfpdd
+  - name: Ethernet40
+    type: 400gbase-x-qsfpdd
+  - name: Ethernet44
+    type: 400gbase-x-qsfpdd
+  - name: Ethernet48
+    type: 400gbase-x-qsfpdd
+  - name: Ethernet52
+    type: 400gbase-x-qsfpdd
+  - name: Ethernet56
+    type: 400gbase-x-qsfpdd
+  - name: Ethernet60
+    type: 400gbase-x-qsfpdd
+  - name: Ethernet64
+    type: 400gbase-x-qsfpdd
+  - name: Ethernet68
+    type: 400gbase-x-qsfpdd
+  - name: Ethernet72
+    type: 400gbase-x-qsfpdd
+  - name: Ethernet76
+    type: 400gbase-x-qsfpdd
+  - name: Ethernet80
+    type: 400gbase-x-qsfpdd
+  - name: Ethernet84
+    type: 400gbase-x-qsfpdd
+  - name: Ethernet88
+    type: 400gbase-x-qsfpdd
+  - name: Ethernet92
+    type: 400gbase-x-qsfpdd
+  - name: Ethernet96
+    type: 400gbase-x-qsfpdd
+  - name: Ethernet100
+    type: 400gbase-x-qsfpdd
+  - name: Ethernet104
+    type: 400gbase-x-qsfpdd
+  - name: Ethernet108
+    type: 400gbase-x-qsfpdd
+  - name: Ethernet112
+    type: 400gbase-x-qsfpdd
+  - name: Ethernet116
+    type: 400gbase-x-qsfpdd
+  - name: Ethernet120
+    type: 400gbase-x-qsfpdd
+  - name: Ethernet124
+    type: 400gbase-x-qsfpdd
+  - name: Ethernet128
+    type: 400gbase-x-qsfp112
+  - name: Ethernet132
+    type: 400gbase-x-qsfp112
+  - name: Ethernet136
+    type: 400gbase-x-qsfp112
+  - name: Ethernet140
+    type: 400gbase-x-qsfp112
+  - name: Ethernet144
+    type: 400gbase-x-qsfp112
+  - name: Ethernet148
+    type: 400gbase-x-qsfp112
+  - name: Ethernet152
+    type: 400gbase-x-qsfp112
+  - name: Ethernet156
+    type: 400gbase-x-qsfp112
+  - name: Ethernet160
+    type: 400gbase-x-qsfp112
+  - name: Ethernet164
+    type: 400gbase-x-qsfp112
+  - name: Ethernet168
+    type: 400gbase-x-qsfp112
+  - name: Ethernet172
+    type: 400gbase-x-qsfp112
+  - name: Ethernet176
+    type: 400gbase-x-qsfp112
+  - name: Ethernet180
+    type: 400gbase-x-qsfp112
+  - name: Ethernet184
+    type: 400gbase-x-qsfp112
+  - name: Ethernet188
+    type: 400gbase-x-qsfp112
+  - name: Ethernet192
+    type: 400gbase-x-qsfp112
+  - name: Ethernet196
+    type: 400gbase-x-qsfp112
+  - name: Ethernet200
+    type: 400gbase-x-qsfp112
+  - name: Ethernet204
+    type: 400gbase-x-qsfp112
+  - name: Ethernet208
+    type: 400gbase-x-qsfp112
+  - name: Ethernet212
+    type: 400gbase-x-qsfp112
+  - name: Ethernet216
+    type: 400gbase-x-qsfp112
+  - name: Ethernet220
+    type: 400gbase-x-qsfp112
+  - name: Ethernet224
+    type: 400gbase-x-qsfp112
+  - name: Ethernet228
+    type: 400gbase-x-qsfp112
+  - name: Ethernet232
+    type: 400gbase-x-qsfp112
+  - name: Ethernet236
+    type: 400gbase-x-qsfp112
+  - name: Ethernet240
+    type: 400gbase-x-qsfp112
+  - name: Ethernet244
+    type: 400gbase-x-qsfp112
+  - name: Ethernet248
+    type: 400gbase-x-qsfp112
+  - name: Ethernet252
+    type: 400gbase-x-qsfp112
+  - name: Ethernet256
+    type: 100gbase-x-qsfp28
+  - name: Ethernet260
+    type: 100gbase-x-qsfp28
