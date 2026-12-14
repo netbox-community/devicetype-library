@@ -1,0 +1,43 @@
+---
+manufacturer: Cisco
+model: UCS XE130c M8 32
+slug: cisco-ucs-xe130c-m8-32
+part_number: UCSXE-130C-M8-32
+u_height: 0
+is_full_depth: false
+subdevice_role: child
+comments: >-
+  Cisco Unified Edge compute node for the UCS XE9305 chassis. 1RU, half-width sled,
+  takes one chassis slot. One Intel Xeon 6 SoC (P-cores), 32 cores at 2.0 GHz.
+  8 DIMM slots, DDR5-6400 RDIMM, up to 768 GB. 2x internal M.2 boot SSD (RAID 1).
+  Front: up to 4x E3.S NVMe (Storage-Optimized) or 3x E3.S plus 1 PCIe Gen5 HHHL
+  peripheral slot (IO-Optimized), 1x PCIe Gen5 HHHL GPU slot (75 W), KVM connector, USB-C.
+  Rear: 2x 25G mid-plane links, one to each eCMC. Powered and cooled by the chassis,
+  max 425 W. Managed through Cisco Intersight (IMM); no dedicated BMC port.
+  Data sheet: https://www.cisco.com/site/us/en/products/collateral/computing/unified-edge/ucs-xe130c-m8-compute-node-ds.html
+interfaces:
+  - name: Uplink eCMC1
+    type: 25gbase-kr
+  - name: Uplink eCMC2
+    type: 25gbase-kr
+  - name: Host 1
+    type: 10gbase-t
+  - name: Host 2
+    type: 10gbase-t
+module-bays:
+  - name: Drive 1
+    position: '1'
+  - name: Drive 2
+    position: '2'
+  - name: Drive 3
+    position: '3'
+  - name: Drive 4
+    position: '4'
+  - name: M.2 1
+    position: '1'
+  - name: M.2 2
+    position: '2'
+  - name: PCIe GPU
+    position: '1'
+  - name: PCIe Peripheral
+    position: '2'
