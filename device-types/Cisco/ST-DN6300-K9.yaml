@@ -8,7 +8,7 @@ is_full_depth: true
 airflow: front-to-rear
 weight: 28
 weight_unit: kg
-comments: Cisco Secure Network Analytics Data Store, Data Node 6300 (platform UCSC-C245-M6SX). [Spec Sheet](https://www.cisco.com/c/dam/en/us/td/docs/security/stealthwatch/M6/hw/DN_6300_Spec_Sheet_DV_1_2.pdf)
+comments: Cisco Secure Network Analytics Data Store, Data Node 6300 (platform UCSC-C245-M6SX). [Spec Sheet](https://www.cisco.com/c/dam/en/us/td/docs/security/stealthwatch/M6/hw/DN_6300_Spec_Sheet_DV_1_2.pdf) Two hot-swappable redundant AC power supplies (module type UCSC-PSU1-1050W, 1050 W, C14) (Cisco SNA order number ST-M6-PWR-AC-1050); the power ports are provided by the PSU modules.
 console-ports:
   - name: Console
     type: rj-45
@@ -28,10 +28,10 @@ interfaces:
   - name: CIMC
     type: 1000base-t
     mgmt_only: true
-power-ports:
+module-bays:
   - name: PSU1
-    type: iec-60320-c14
-    maximum_draw: 1050
+    position: PSU1
+    label: PSU 1
   - name: PSU2
-    type: iec-60320-c14
-    maximum_draw: 1050
+    position: PSU2
+    label: PSU 2
