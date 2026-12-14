@@ -58,21 +58,6 @@ def _generate_schema_registry():
 
     return registry
 
-def _in_schema_dir(file_path, path):
-    """
-    True if file_path lives under the given schema directory. Matching on the
-    path prefix, not a substring, keeps files such as
-    module-type-profiles/README.md from matching other directories, and the
-    exists checks in the caller skip deleted or renamed-away paths.
-    """
-    if not file_path:
-        return False
-    if file_path == os.path.join('module-type-profiles', 'README.md'):
-        # Documentation for the profiles, not a definition
-        return False
-    return file_path.startswith(path.rstrip(os.path.sep) + os.path.sep)
-
-
 def _get_diff_from_upstream():
     file_list = []
 
@@ -106,11 +91,11 @@ def _get_diff_from_upstream():
                 # index.diff (new path on a_path), so pick the side that exists on disk.
                 if 'R' in file.change_type:
                     existing = file.b_path if os.path.exists(file.b_path) else file.a_path
-                    if _in_schema_dir(existing, path) and os.path.exists(existing):
+                    if path in existing:
                         file_list.append((existing, schema, file.change_type))
-                elif _in_schema_dir(file.a_path, path) and os.path.exists(file.a_path):
+                elif path in file.a_path:
                     file_list.append((file.a_path, schema, file.change_type))
-                elif _in_schema_dir(file.b_path, path) and os.path.exists(file.b_path):
+                elif path in file.b_path:
                     file_list.append((file.b_path, schema, file.change_type))
 
     return file_list
