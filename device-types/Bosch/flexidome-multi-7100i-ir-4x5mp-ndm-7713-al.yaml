@@ -1,0 +1,25 @@
+---
+manufacturer: Bosch
+model: FLEXIDOME multi 7100i IR 4x5MP (NDM-7713-AL)
+slug: bosch-flexidome-multi-7100i-ir-4x5mp-ndm-7713-al
+part_number: FLEXIDOME multi 7100i IR 4x5MP (NDM-7713-AL)
+u_height: 0
+is_full_depth: false
+airflow: passive
+weight: 3500
+weight_unit: g
+interfaces:
+  - name: eth0
+    type: 1000base-t
+    poe_mode: pd
+    poe_type: type3-ieee802.3bt
+    description: PoE Class 5, max 40 W
+power-ports:
+  - name: DC IN
+    type: dc-terminal
+    maximum_draw: 40
+    description: 24V DC
+module-bays:
+  - name: microSD
+    position: microSD
+    description: up to 2000 GB

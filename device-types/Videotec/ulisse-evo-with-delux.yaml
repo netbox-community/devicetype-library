@@ -1,0 +1,21 @@
+---
+manufacturer: Videotec
+model: ULISSE EVO with DELUX
+slug: videotec-ulisse-evo-with-delux
+part_number: ULISSE EVO with DELUX
+u_height: 0
+is_full_depth: false
+airflow: passive
+weight: 7100
+weight_unit: g
+interfaces:
+  - name: eth0
+    type: 100base-tx
+    poe_mode: pd
+    poe_type: type3-ieee802.3bt
+    description: max 70 W
+power-ports:
+  - name: DC IN
+    type: dc-terminal
+    maximum_draw: 70
+    description: 24V DC
