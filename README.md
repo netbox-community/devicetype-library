@@ -63,6 +63,14 @@ The following fields may **optionally** be declared:
     - `passive`
     - `mixed`
   - :test_tube: Example: `airflow: side-to-rear`
+- `cooling_method`: A declaration of how the device is cooled, as introduced in NetBox 4.7. (**Default: None**)
+  - Type: String
+  - Options:
+    - `air`
+    - `liquid`
+    - `hybrid`
+    - `immersion`
+  - :test_tube: Example: `cooling_method: liquid`
 - `front_image`: Indicates that this device has a front elevation image within the [elevation-images](elevation-images/) folder. (**Default: None**)
   - NOTE: The elevation images folder requires the same folder name as this device. The file name must also adhere to <VALUE_IN_SLUG>.front.<acceptable_format>
   - Type: Boolean
@@ -192,6 +200,14 @@ The following fields may **optionally** be declared:
     - `passive`
     - `mixed`
   - :test_tube: Example: `airflow: side-to-rear`
+- `cooling_method`: A declaration of how the module is cooled, as introduced in NetBox 4.7. (**Default: None**)
+  - Type: String
+  - Options:
+    - `air`
+    - `liquid`
+    - `hybrid`
+    - `immersion`
+  - :test_tube: Example: `cooling_method: liquid`
 - `comments`: A string field which allows for comments to be added to the device. (**Default: None**)
   - Type: String
   - :test_tube: Example: `comments: This is a comment that will appear on all NetBox devices of this type`
@@ -262,7 +278,7 @@ to be added.
 - [rear-ports](#rear-ports "Availible in NetBox 2.5 and later")
 - [module-bays](#module-bays "Availible in NetBox 3.2 and later")
 - [device-bays](#device-bays "Availible in all versions of NetBox")
-- [inventory-items](#inventory-items "Availible in NetBox 3.2 and later (As of 4.3 this has been depricated)")
+- [inventory-items](#inventory-items "Availible in NetBox 3.2 and later (As of 4.3 this has been deprecated)")
 
 The available fields for each type of component are listed below.
 
@@ -412,7 +428,7 @@ There are two ways this repo focuses on keeping quality device-type definitions:
       - To install the pre-commit script: `pre-commit install`
   - Usage & Useful `pre-commit` Commands
     - After staging your files with `git`, to run the pre-commit script on changed files: `pre-commit run`
-    - To run the pre-commit script on all files: `pre-commit run -all`
+    - To run the pre-commit script on all files: `pre-commit run --all-files`
     - To uninstall the pre-commit script: `pre-commit uninstall`
   - Learn more about [pre-commit](https://pre-commit.com/)
 - **GitHub Actions** - Automatically run before a PR can be merged. Repeats yamllint & validates against NetBox Device-Type Schema, note that if this fails then the PR cannot be merged.
