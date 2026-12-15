@@ -1,0 +1,23 @@
+---
+manufacturer: Infinova
+model: V1772N-30T2Y
+slug: infinova-v1772n-30t2y
+part_number: V1772N-30T2Y
+u_height: 0
+is_full_depth: false
+airflow: passive
+weight: 4460
+weight_unit: g
+interfaces:
+  - name: eth0
+    type: 100base-tx
+    poe_mode: pd
+    poe_type: type3-ieee802.3bt
+    description: max 35 W
+power-ports:
+  - name: DC IN
+    type: dc-terminal
+    maximum_draw: 35
+    description: 24V DC
+comments: >
+  [Infinova V1772N-30T2Y product page](https://www.infinova.com/Downloadpdf/V1772N-T-datasheet-en-201804.pdf)
