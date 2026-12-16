@@ -1,0 +1,25 @@
+---
+manufacturer: EmpireTech
+model: DB02F
+slug: empiretech-db02f
+part_number: DB02F
+u_height: 0
+is_full_depth: false
+airflow: passive
+interfaces:
+  - name: eth0
+    type: 100base-tx
+    poe_mode: pd
+    poe_type: type1-ieee802.3af
+    description: max 5 W
+power-ports:
+  - name: DC IN
+    type: dc-terminal
+    maximum_draw: 5
+    description: 48V DC
+module-bays:
+  - name: microSD
+    position: microSD
+    description: up to 256 GB
+comments: >
+  [EmpireTech DB02F product page](https://empiretech01.com/products/empiretech-db02f-vto2202f-p-s3-1-2-9-2-mp-cmos-2-wire-ip-villa-door-station)

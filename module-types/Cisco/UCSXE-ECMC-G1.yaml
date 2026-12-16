@@ -1,0 +1,30 @@
+---
+manufacturer: Cisco
+model: UCS XE Edge Chassis Management Controller
+part_number: UCSXE-ECMC-G1
+comments: >-
+  eCMC for the UCS XE9305. Embedded 25 Gbps switch (300 Gbps switching bandwidth).
+  Front panel: 1x 1/10G RJ45 management (chassis mgmt and KVM), 2x 1/10/25G SFP uplinks,
+  USB-C serial console, USB-C for local file transfer / external storage.
+  Rear: 5x 25G mid-plane ports, one to each node slot. Max draw 20 W.
+interfaces:
+  - name: eCMC{module} Mgmt
+    type: 10gbase-t
+    mgmt_only: true
+  - name: eCMC{module} Uplink 1
+    type: 25gbase-x-sfp28
+  - name: eCMC{module} Uplink 2
+    type: 25gbase-x-sfp28
+  - name: eCMC{module} Slot 1
+    type: 25gbase-kr
+  - name: eCMC{module} Slot 2
+    type: 25gbase-kr
+  - name: eCMC{module} Slot 3
+    type: 25gbase-kr
+  - name: eCMC{module} Slot 4
+    type: 25gbase-kr
+  - name: eCMC{module} Slot 5
+    type: 25gbase-kr
+console-ports:
+  - name: eCMC{module} Console
+    type: usb-c
