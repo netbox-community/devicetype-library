@@ -1,0 +1,38 @@
+---
+manufacturer: Stratus
+model: ztC Endurance xxx0
+slug: stratus-ztc-endurance-xxx0
+comments: '[System Specifications](https://ztcendurancedoc.stratus.com/E/1.1.0.0/en-us_html/Content/Help/P03_SupDoc/C11_SysRef/R_SysSpecs.htm)'
+front_image: true
+rear_image: true
+u_height: 2
+airflow: front-to-rear
+weight: 71
+weight_unit: lb
+is_full_depth: false
+module-bays:
+  - name: Power-supply unit (PSU) A
+    position: PSU/A
+  - name: Power-supply unit (PSU) B
+    position: PSU/B
+  - name: Compute module A
+    position: Compute/A
+  - name: Compute module B
+    position: Compute/B
+  - name: Storage module A
+    position: Storage/A
+  - name: Storage module B
+    position: Storage/B
+  - name: I/O module A
+    position: IO/A
+  - name: I/O module B
+    position: IO/B
+interfaces:
+  - name: embedded-A
+    description: Child of Management IO/A
+    type: virtual
+    mgmt_only: true
+  - name: embedded-B
+    description: Child of Management IO/B
+    type: virtual
+    mgmt_only: true
