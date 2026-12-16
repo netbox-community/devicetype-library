@@ -4,11 +4,11 @@ model: C9200-NM-4G
 part_number: C9200-NM-4G
 comments: '[Cisco Catalyst 9200 Series Switches Data Sheet](https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9200-series-switches/nb-06-cat9200-ser-data-sheet-cte-en.html)'
 interfaces:
-  - name: GigabitEthernet1/{module}/1
+  - name: GigabitEthernet{vc_position:1}/{module}/1
     type: 1000base-x-sfp
-  - name: GigabitEthernet1/{module}/2
+  - name: GigabitEthernet{vc_position:1}/{module}/2
     type: 1000base-x-sfp
-  - name: GigabitEthernet1/{module}/3
+  - name: GigabitEthernet{vc_position:1}/{module}/3
     type: 1000base-x-sfp
-  - name: GigabitEthernet1/{module}/4
+  - name: GigabitEthernet{vc_position:1}/{module}/4
     type: 1000base-x-sfp

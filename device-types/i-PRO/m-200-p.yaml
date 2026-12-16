@@ -1,0 +1,27 @@
+---
+manufacturer: i-PRO
+model: M-200-P
+slug: i-pro-m-200-p
+part_number: M-200-P
+u_height: 0
+is_full_depth: false
+airflow: passive
+weight: 5300
+weight_unit: g
+interfaces:
+  - name: eth0
+    type: 100base-tx
+    poe_mode: pd
+    poe_type: type3-ieee802.3bt
+    description: max 48 W
+power-ports:
+  - name: DC IN
+    type: dc-terminal
+    maximum_draw: 48
+    description: 24V DC
+module-bays:
+  - name: microSD
+    position: microSD
+    description: up to 256 GB
+comments: >
+  [i-PRO M-200-P product page](https://i-pro.com/products_and_solutions/en/surveillance/products/m-200-p)
