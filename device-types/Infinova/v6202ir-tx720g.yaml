@@ -1,0 +1,27 @@
+---
+manufacturer: Infinova
+model: V6202IR-TX720G
+slug: infinova-v6202ir-tx720g
+part_number: V6202IR-TX720G
+u_height: 0
+is_full_depth: false
+airflow: passive
+weight: 940
+weight_unit: g
+interfaces:
+  - name: eth0
+    type: 1000base-t
+    poe_mode: pd
+    poe_type: type1-ieee802.3af
+    description: max 6.05 W
+power-ports:
+  - name: DC IN
+    type: dc-terminal
+    maximum_draw: 6
+    description: 12V DC
+module-bays:
+  - name: microSD
+    position: microSD
+    description: up to 128 GB
+comments: >
+  [Infinova V6202IR-TX720G product page](https://www.infinova.com/product/product/encoders-and-decoders/V6202IR-TX720G/3/8)

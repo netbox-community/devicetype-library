@@ -1,0 +1,9 @@
+---
+manufacturer: Nexthop AI
+model: PSU-AC-3K211B-C20-F
+part_number: PSU-AC-3K211B-C20-F
+# airflow: front-to-rear
+power-ports:
+  - name: '{module}'
+    type: iec-60320-c20
+    maximum_draw: 3333
