@@ -1,0 +1,23 @@
+---
+manufacturer: Anpviz
+model: IPC-D2680WDS-4X
+slug: anpviz-ipc-d2680wds-4x
+part_number: IPC-D2680WDS-4X
+u_height: 0
+is_full_depth: false
+airflow: passive
+interfaces:
+  - name: eth0
+    type: 100base-tx
+    poe_mode: pd
+    poe_type: type1-ieee802.3af
+power-ports:
+  - name: DC IN
+    type: dc-terminal
+    description: 12V DC
+module-bays:
+  - name: microSD
+    position: microSD
+    description: up to 512 GB
+comments: >
+  [Anpviz IPC-D2680WDS-4X product page](https://anpviz.com/pages/catalog-download)
