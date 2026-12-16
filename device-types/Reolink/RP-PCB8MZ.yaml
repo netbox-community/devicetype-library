@@ -1,0 +1,27 @@
+---
+manufacturer: Reolink
+model: RP-PCB8MZ
+slug: reolink-rp-pcb8mz
+part_number: RP-PCB8MZ
+u_height: 0
+is_full_depth: false
+airflow: passive
+weight: 776
+weight_unit: g
+interfaces:
+  - name: eth0
+    type: 100base-tx
+    poe_mode: pd
+    poe_type: type1-ieee802.3af
+    description: max 15 W
+power-ports:
+  - name: DC IN
+    type: dc-terminal
+    maximum_draw: 15
+    description: 12V DC
+module-bays:
+  - name: microSD
+    position: microSD
+    description: up to 512 GB
+comments: >
+  [Reolink RP-PCB8MZ product page](https://reolink.com/us/product/rp-pcb8mz)

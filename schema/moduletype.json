@@ -18,6 +18,9 @@
         "airflow": {
             "$ref": "urn:devicetype-library:generated-schema#/definitions/airflow"
         },
+        "cooling_method": {
+            "$ref": "urn:devicetype-library:reusable#/definitions/cooling-method"
+        },
         "weight": {
             "$ref": "urn:devicetype-library:reusable#/definitions/weight"
         },
@@ -85,9 +88,18 @@
         "comments": {
             "type": "string"
         },
+        "module_bay_types": {
+            "type": "array",
+            "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+            },
+            "uniqueItems": true
+        },
         "profile": {
             "type": "string",
-            "enum": ["CPU", "Fan", "GPU", "Hard disk", "Memory", "Power supply", "Expansion card"]
+            "enum": ["CPU", "Fan", "GPU", "Hard disk", "Memory", "Power supply", "Expansion card", "Transceiver"]
         },
         "attribute_data": {
             "type": "object"
@@ -159,6 +171,18 @@
 		    "bandwidth": { "type": "integer", "minimum": 0 },
 		    "connector_type": { "type": "string" }
 		}
+	    },
+	    "transceiver_attributes": {
+		"type": "object",
+		"additionalProperties": false,
+		"properties": {
+		    "form_factor": { "type": "string" },
+		    "media": { "type": "string" },
+		    "phy": { "type": "string" },
+		    "data_rate": { "type": "string" },
+		    "reach": { "type": "number", "minimum": 0 },
+		    "connector_type": { "type": "string" }
+		}
 	    }
 	},
     "if": { "required": ["profile"] },
@@ -204,6 +228,12 @@
       "properties": {
         "profile": { "const": "Expansion card" },
         "attribute_data": { "$ref": "#/$defs/expansion_attributes" }
+      }
+    },
+    {
+      "properties": {
+        "profile": { "const": "Transceiver" },
+        "attribute_data": { "$ref": "#/$defs/transceiver_attributes" }
       }
     }
     ]
