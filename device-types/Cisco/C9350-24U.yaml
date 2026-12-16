@@ -15,105 +15,105 @@ console-ports:
   - name: usb
     type: usb-c
 interfaces:
-  - name: GigabitEthernet1/0/1
+  - name: GigabitEthernet{vc_position:1}/0/1
     type: 1000base-t
     poe_mode: pse
     poe_type: type3-ieee802.3bt
-  - name: GigabitEthernet1/0/2
+  - name: GigabitEthernet{vc_position:1}/0/2
     type: 1000base-t
     poe_mode: pse
     poe_type: type3-ieee802.3bt
-  - name: GigabitEthernet1/0/3
+  - name: GigabitEthernet{vc_position:1}/0/3
     type: 1000base-t
     poe_mode: pse
     poe_type: type3-ieee802.3bt
-  - name: GigabitEthernet1/0/4
+  - name: GigabitEthernet{vc_position:1}/0/4
     type: 1000base-t
     poe_mode: pse
     poe_type: type3-ieee802.3bt
-  - name: GigabitEthernet1/0/5
+  - name: GigabitEthernet{vc_position:1}/0/5
     type: 1000base-t
     poe_mode: pse
     poe_type: type3-ieee802.3bt
-  - name: GigabitEthernet1/0/6
+  - name: GigabitEthernet{vc_position:1}/0/6
     type: 1000base-t
     poe_mode: pse
     poe_type: type3-ieee802.3bt
-  - name: GigabitEthernet1/0/7
+  - name: GigabitEthernet{vc_position:1}/0/7
     type: 1000base-t
     poe_mode: pse
     poe_type: type3-ieee802.3bt
-  - name: GigabitEthernet1/0/8
+  - name: GigabitEthernet{vc_position:1}/0/8
     type: 1000base-t
     poe_mode: pse
     poe_type: type3-ieee802.3bt
-  - name: GigabitEthernet1/0/9
+  - name: GigabitEthernet{vc_position:1}/0/9
     type: 1000base-t
     poe_mode: pse
     poe_type: type3-ieee802.3bt
-  - name: GigabitEthernet1/0/10
+  - name: GigabitEthernet{vc_position:1}/0/10
     type: 1000base-t
     poe_mode: pse
     poe_type: type3-ieee802.3bt
-  - name: GigabitEthernet1/0/11
+  - name: GigabitEthernet{vc_position:1}/0/11
     type: 1000base-t
     poe_mode: pse
     poe_type: type3-ieee802.3bt
-  - name: GigabitEthernet1/0/12
+  - name: GigabitEthernet{vc_position:1}/0/12
     type: 1000base-t
     poe_mode: pse
     poe_type: type3-ieee802.3bt
-  - name: GigabitEthernet1/0/13
+  - name: GigabitEthernet{vc_position:1}/0/13
     type: 1000base-t
     poe_mode: pse
     poe_type: type3-ieee802.3bt
-  - name: GigabitEthernet1/0/14
+  - name: GigabitEthernet{vc_position:1}/0/14
     type: 1000base-t
     poe_mode: pse
     poe_type: type3-ieee802.3bt
-  - name: GigabitEthernet1/0/15
+  - name: GigabitEthernet{vc_position:1}/0/15
     type: 1000base-t
     poe_mode: pse
     poe_type: type3-ieee802.3bt
-  - name: GigabitEthernet1/0/16
+  - name: GigabitEthernet{vc_position:1}/0/16
     type: 1000base-t
     poe_mode: pse
     poe_type: type3-ieee802.3bt
-  - name: GigabitEthernet1/0/17
+  - name: GigabitEthernet{vc_position:1}/0/17
     type: 1000base-t
     poe_mode: pse
     poe_type: type3-ieee802.3bt
-  - name: GigabitEthernet1/0/18
+  - name: GigabitEthernet{vc_position:1}/0/18
     type: 1000base-t
     poe_mode: pse
     poe_type: type3-ieee802.3bt
-  - name: GigabitEthernet1/0/19
+  - name: GigabitEthernet{vc_position:1}/0/19
     type: 1000base-t
     poe_mode: pse
     poe_type: type3-ieee802.3bt
-  - name: GigabitEthernet1/0/20
+  - name: GigabitEthernet{vc_position:1}/0/20
     type: 1000base-t
     poe_mode: pse
     poe_type: type3-ieee802.3bt
-  - name: GigabitEthernet1/0/21
+  - name: GigabitEthernet{vc_position:1}/0/21
     type: 1000base-t
     poe_mode: pse
     poe_type: type3-ieee802.3bt
-  - name: GigabitEthernet1/0/22
+  - name: GigabitEthernet{vc_position:1}/0/22
     type: 1000base-t
     poe_mode: pse
     poe_type: type3-ieee802.3bt
-  - name: GigabitEthernet1/0/23
+  - name: GigabitEthernet{vc_position:1}/0/23
     type: 1000base-t
     poe_mode: pse
     poe_type: type3-ieee802.3bt
-  - name: GigabitEthernet1/0/24
+  - name: GigabitEthernet{vc_position:1}/0/24
     type: 1000base-t
     poe_mode: pse
     poe_type: type3-ieee802.3bt
-  - name: StackPort1/1
+  - name: StackPort{vc_position:1}/1
     type: cisco-stackwise-1t
-  - name: StackPort1/2
+  - name: StackPort{vc_position:1}/2
     type: cisco-stackwise-1t
   - name: GigabitEthernet0/0
     type: 1000base-t
