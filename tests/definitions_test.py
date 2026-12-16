@@ -32,13 +32,14 @@ def _get_definition_files():
         assert schema, f"Schema definition for {path} is empty!"
 
         # Map each definition file to its schema as a tuple (file, schema)
-        files = glob.glob(f"{path}/*/*", recursive=True)
         if path == 'module-bay-types':
-            # Bay types with no manufacturer live at the folder root
-            files += glob.glob(f"{path}/*.y*ml")
+            # Discover misplaced files at any depth so validation rejects them.
+            files = [f for f in glob.glob(f"{path}/**/*", recursive=True) if os.path.isfile(f)]
         elif path == 'module-type-profiles':
             # Profiles are flat, one file per profile
             files = glob.glob(f"{path}/*.y*ml")
+        else:
+            files = glob.glob(f"{path}/*/*", recursive=True)
         for file in sorted(files):
             file_list.append((file, schema, 'skip'))
 
@@ -208,9 +209,9 @@ SCHEMA_REGISTRY = _generate_schema_registry()
 
 KNOWN_MODULE_BAY_TYPES = set()
 MODULE_BAY_TYPE_SLUGS = {}
-# Bay types at the module-bay-types root have no manufacturer: industry-standard
-# slots such as SFP+ or DDR5 RDIMM that any manufacturer's devices can use.
-for bay_type_file in glob.glob('module-bay-types/*.y*ml') + glob.glob('module-bay-types/*/*.y*ml'):
+# Generic bay types have no manufacturer: industry-standard slots such as
+# SFP+ or DDR5 RDIMM that any manufacturer's devices can use.
+for bay_type_file in glob.glob('module-bay-types/**/*.y*ml', recursive=True):
     with open(bay_type_file) as f:
         bay_type = yaml.safe_load(f)
     KNOWN_MODULE_BAY_TYPES.add((bay_type.get('manufacturer'), bay_type['name']))
@@ -224,6 +225,27 @@ for profile_file in glob.glob('module-type-profiles/*.y*ml'):
     with open(profile_file) as f:
         profile = yaml.safe_load(f)
     MODULE_TYPE_PROFILES[profile['name']] = profile['schema']
+
+@pytest.mark.parametrize(('file_path', 'manufacturer', 'expected'), [
+    ('module-bay-types/Generic/sfp-plus.yaml', None, True),
+    ('module-bay-types/Generic/SFP-PLUS.yaml', None, True),
+    ('module-bay-types/Generic/SFP+.yaml', None, False),
+    ('module-bay-types/Generic/sfp-plus.yaml', 'Generic', False),
+    ('module-bay-types/Generic/sfp-plus.yaml', 'Juniper', False),
+    ('module-bay-types/sfp-plus.yaml', None, False),
+    ('module-bay-types/Juniper/SFP+.yaml', 'Juniper', True),
+    ('module-bay-types/Juniper/sfp-plus.yaml', 'Juniper', False),
+    ('module-bay-types/Juniper/SFP+.yaml', None, False),
+    ('module-bay-types/Juniper/SFP+.yaml', 'Other', False),
+    ('module-bay-types/juniper/SFP+.yaml', 'Juniper', False),
+    ('module-bay-types/Other/Juniper/SFP+.yaml', 'Juniper', False),
+])
+def test_module_bay_type_filename(file_path, manufacturer, expected):
+    definition = {'name': 'SFP+', 'slug': 'sfp-plus'}
+    if manufacturer is not None:
+        definition['manufacturer'] = manufacturer
+    bay_type = ModuleBayType(definition, file_path, 'A')
+    assert verify_filename(bay_type, None) == expected
 
 @pytest.mark.parametrize(('file_path', 'schema', 'change_type'), definition_files)
 def test_definitions(file_path, schema, change_type):
