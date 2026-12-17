@@ -1,0 +1,27 @@
+---
+manufacturer: Stratus
+model: ZEN I/O xxx0
+interfaces:
+  - name: slot {module}/6/1
+    type: 10gbase-t
+    label: 10G PORT 1
+  - name: slot {module}/6/2
+    type: 10gbase-t
+    label: 10G PORT 2
+
+  - name: Management {module}
+    type: 1000base-t
+    label: 1G MGMT
+    mgmt_only: true
+
+module-bays:
+  - name: '{module}/1'
+    position: slot {module}/1
+  - name: '{module}/2'
+    position: slot {module}/2
+  - name: '{module}/3'
+    position: slot {module}/3
+  - name: '{module}/4'
+    position: slot {module}/4
+  - name: '{module}/5'
+    position: slot {module}/5
