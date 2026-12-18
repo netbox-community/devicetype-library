@@ -386,9 +386,9 @@ A module bay type provides a way of specifying compatibility between module bays
   - M.2 2280 M-key
   - LGA 4677
   - AM5
-- **Proprietary slots** that only one manufacturer's modules fit, such as a vendor's power supply or line card slot, set `manufacturer`. Put them in `module-bay-types/<Manufacturer>/` and name the file after the bay type's name.  Examples:
-  - `Juniper/mx304-psu.yaml`
-  - `Extreme Networks/5520-vim.yaml`
+- **Proprietary slots** that only one manufacturer's modules fit, such as a vendor's power supply or line card slot, set `manufacturer`. Put them in `module-bay-types/<Manufacturer>/` and name the file after the bay type's name, with spaces as hyphens, the same way device type files are named after the model.  Examples:
+  - `Juniper/mx304-psu.yaml` for `MX304-PSU`
+  - `Dell/R760-Riser-1.yaml` for `R760 Riser 1`
 
 A bay type is matched by name, either among the device's or module's own manufacturer's bay types or among those with no manufacturer. Compatibility with more than one bay type should be designated with multiple bay types **on the module bay**: `module_bay_types: [SFP, SFP+]` or `module_bay_types: [PCIe x8, PCIe x4, PCIe x1]`.  Transceivers, SSDs, and PCIe cards should mostly only have one module bay type.
 

@@ -221,18 +221,35 @@ for bay_type_file in glob.glob('module-bay-types/**/*.y*ml', recursive=True):
     ('module-bay-types/Generic/sfp-plus.yaml', 'Generic', False),
     ('module-bay-types/Generic/sfp-plus.yaml', 'Juniper', False),
     ('module-bay-types/sfp-plus.yaml', None, False),
-    ('module-bay-types/Juniper/SFP+.yaml', 'Juniper', True),
+    ('module-bay-types/Juniper/SFPP.yaml', 'Juniper', True),
+    ('module-bay-types/Juniper/sfpp.yaml', 'Juniper', True),
+    ('module-bay-types/Juniper/SFP+.yaml', 'Juniper', False),
     ('module-bay-types/Juniper/sfp-plus.yaml', 'Juniper', False),
-    ('module-bay-types/Juniper/SFP+.yaml', None, False),
-    ('module-bay-types/Juniper/SFP+.yaml', 'Other', False),
-    ('module-bay-types/juniper/SFP+.yaml', 'Juniper', False),
-    ('module-bay-types/Other/Juniper/SFP+.yaml', 'Juniper', False),
+    ('module-bay-types/Juniper/SFPP.yaml', None, False),
+    ('module-bay-types/Juniper/SFPP.yaml', 'Other', False),
+    ('module-bay-types/juniper/SFPP.yaml', 'Juniper', False),
+    ('module-bay-types/Other/Juniper/SFPP.yaml', 'Juniper', False),
 ])
 def test_module_bay_type_filename(file_path, manufacturer, expected):
     definition = {'name': 'SFP+', 'slug': 'sfp-plus'}
     if manufacturer is not None:
         definition['manufacturer'] = manufacturer
     bay_type = ModuleBayType(definition, file_path, 'A')
+    assert verify_filename(bay_type, None) == expected
+
+@pytest.mark.parametrize(('name', 'file_name', 'expected'), [
+    ('MX304-PSU', 'mx304-psu.yaml', True),
+    ('MX304-PSU', 'MX304-PSU.yaml', True),
+    ('R760 Riser 1', 'R760-Riser-1.yaml', True),
+    ('R760 Riser 1', 'r760-riser-1.yaml', True),
+    ('R760 Riser 1', 'R760 Riser 1.yaml', False),
+    ('R760 Riser 1', 'R760_Riser_1.yaml', False),
+    ('BigTwin M.2 carrier', 'BigTwin-M-2-carrier.yaml', True),
+    ('BigTwin M.2 carrier', 'BigTwin-M.2-carrier.yaml', False),
+])
+def test_module_bay_type_filename_from_name(name, file_name, expected):
+    definition = {'name': name, 'slug': 'unused', 'manufacturer': 'Juniper'}
+    bay_type = ModuleBayType(definition, f'module-bay-types/Juniper/{file_name}', 'A')
     assert verify_filename(bay_type, None) == expected
 
 @pytest.mark.parametrize(('file_path', 'schema', 'change_type'), definition_files)

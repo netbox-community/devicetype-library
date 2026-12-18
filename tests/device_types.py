@@ -218,11 +218,19 @@ class ModuleBayType:
         self.definition = definition
         self.manufacturer = definition.get('manufacturer')
         self.name = definition.get('name')
+        self._slug_name = self._slugify_name()
         self.slug = definition.get('slug')
         self.change_type = change_type
 
     def get_filepath(self):
         return self.file_path
+
+    def _slugify_name(self):
+        # Same as DeviceType._slugify_model, so bay type filenames follow the device type convention
+        slugified = (self.name or "").casefold().replace(" ", "-").replace("sfp+", "sfpp").replace("poe+", "poep").replace("-+", "-plus").replace("+", "-plus-").replace("_", "-").replace("&", "-and-").replace("!", "").replace("/", "-").replace(",", "").replace("'", "").replace("*", "-").replace("(", "").replace(")", "").replace(";", "").replace(".", "-")
+        if slugified.endswith("-"):
+            slugified = slugified[:-1]
+        return slugified
 
 def validate_component_names(component_names: (set or None)):
     if len(component_names) > 1:
@@ -268,8 +276,8 @@ def verify_filename(device: (DeviceType or ModuleType or RackType or ModuleBayTy
         if folder != device.manufacturer:
             device.failureMessage = f'{device.file_path} must be in the module-bay-types/{device.manufacturer}/ folder'
             return False
-        if not filename == device.name.casefold():
-            device.failureMessage = f'{device.file_path} file name is invalid. Must be the name "{device.name}"'
+        if not filename == device._slug_name:
+            device.failureMessage = f'{device.file_path} file name is invalid. Must be the name with spaces as hyphens "{device._slug_name}"'
             return False
         return True
 
