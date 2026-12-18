@@ -214,42 +214,36 @@ for bay_type_file in glob.glob('module-bay-types/**/*.y*ml', recursive=True):
     # NetBox scopes slugs per manufacturer; no manufacturer is its own scope
     MODULE_BAY_TYPE_SLUGS.setdefault((bay_type.get('manufacturer'), bay_type['slug']), []).append(bay_type_file)
 
-@pytest.mark.parametrize(('file_path', 'manufacturer', 'expected'), [
-    ('module-bay-types/Generic/sfp-plus.yaml', None, True),
-    ('module-bay-types/Generic/SFP-PLUS.yaml', None, True),
-    ('module-bay-types/Generic/SFP+.yaml', None, False),
-    ('module-bay-types/Generic/sfp-plus.yaml', 'Generic', False),
-    ('module-bay-types/Generic/sfp-plus.yaml', 'Juniper', False),
-    ('module-bay-types/sfp-plus.yaml', None, False),
-    ('module-bay-types/Juniper/SFPP.yaml', 'Juniper', True),
-    ('module-bay-types/Juniper/sfpp.yaml', 'Juniper', True),
-    ('module-bay-types/Juniper/SFP+.yaml', 'Juniper', False),
-    ('module-bay-types/Juniper/sfp-plus.yaml', 'Juniper', False),
-    ('module-bay-types/Juniper/SFPP.yaml', None, False),
-    ('module-bay-types/Juniper/SFPP.yaml', 'Other', False),
-    ('module-bay-types/juniper/SFPP.yaml', 'Juniper', False),
-    ('module-bay-types/Other/Juniper/SFPP.yaml', 'Juniper', False),
-])
-def test_module_bay_type_filename(file_path, manufacturer, expected):
-    definition = {'name': 'SFP+', 'slug': 'sfp-plus'}
-    if manufacturer is not None:
-        definition['manufacturer'] = manufacturer
-    bay_type = ModuleBayType(definition, file_path, 'A')
-    assert verify_filename(bay_type, None) == expected
+SFP_PLUS = {'name': 'SFP+', 'slug': 'sfp-plus'}
+MX304_PSU = {'name': 'MX304-PSU', 'slug': 'juniper-mx304-psu', 'manufacturer': 'Juniper'}
+R760_RISER_1 = {'name': 'R760 Riser 1', 'slug': 'dell-r760-riser-1', 'manufacturer': 'Dell'}
+BIGTWIN_M2 = {'name': 'BigTwin M.2 carrier', 'slug': 'supermicro-bigtwin-m-2-carrier', 'manufacturer': 'Supermicro'}
 
-@pytest.mark.parametrize(('name', 'file_name', 'expected'), [
-    ('MX304-PSU', 'mx304-psu.yaml', True),
-    ('MX304-PSU', 'MX304-PSU.yaml', True),
-    ('R760 Riser 1', 'R760-Riser-1.yaml', True),
-    ('R760 Riser 1', 'r760-riser-1.yaml', True),
-    ('R760 Riser 1', 'R760 Riser 1.yaml', False),
-    ('R760 Riser 1', 'R760_Riser_1.yaml', False),
-    ('BigTwin M.2 carrier', 'BigTwin-M-2-carrier.yaml', True),
-    ('BigTwin M.2 carrier', 'BigTwin-M.2-carrier.yaml', False),
+@pytest.mark.parametrize(('file_path', 'definition', 'expected'), [
+    # Generic bay types: no manufacturer, in the Generic folder, file named for the slug
+    ('module-bay-types/Generic/sfp-plus.yaml', SFP_PLUS, True),
+    ('module-bay-types/Generic/SFP-PLUS.yaml', SFP_PLUS, True),
+    ('module-bay-types/Generic/SFP+.yaml', SFP_PLUS, False),
+    ('module-bay-types/sfp-plus.yaml', SFP_PLUS, False),
+    ('module-bay-types/Generic/sfp-plus.yaml', {**SFP_PLUS, 'manufacturer': 'Generic'}, False),
+    ('module-bay-types/Generic/mx304-psu.yaml', MX304_PSU, False),
+    # Manufacturer bay types: in the manufacturer's folder, file named for the name with spaces as hyphens
+    ('module-bay-types/Juniper/MX304-PSU.yaml', MX304_PSU, True),
+    ('module-bay-types/Juniper/mx304-psu.yaml', MX304_PSU, True),
+    ('module-bay-types/Juniper/juniper-mx304-psu.yaml', MX304_PSU, False),
+    ('module-bay-types/Juniper/MX304-PSU.yaml', {**MX304_PSU, 'manufacturer': None}, False),
+    ('module-bay-types/Juniper/MX304-PSU.yaml', {**MX304_PSU, 'manufacturer': 'Other'}, False),
+    ('module-bay-types/juniper/MX304-PSU.yaml', MX304_PSU, False),
+    ('module-bay-types/Other/Juniper/MX304-PSU.yaml', MX304_PSU, False),
+    ('module-bay-types/Dell/R760-Riser-1.yaml', R760_RISER_1, True),
+    ('module-bay-types/Dell/r760-riser-1.yaml', R760_RISER_1, True),
+    ('module-bay-types/Dell/R760 Riser 1.yaml', R760_RISER_1, False),
+    ('module-bay-types/Dell/R760_Riser_1.yaml', R760_RISER_1, False),
+    ('module-bay-types/Supermicro/BigTwin-M-2-carrier.yaml', BIGTWIN_M2, True),
+    ('module-bay-types/Supermicro/BigTwin-M.2-carrier.yaml', BIGTWIN_M2, False),
 ])
-def test_module_bay_type_filename_from_name(name, file_name, expected):
-    definition = {'name': name, 'slug': 'unused', 'manufacturer': 'Juniper'}
-    bay_type = ModuleBayType(definition, f'module-bay-types/Juniper/{file_name}', 'A')
+def test_module_bay_type_filename(file_path, definition, expected):
+    bay_type = ModuleBayType(definition, file_path, 'A')
     assert verify_filename(bay_type, None) == expected
 
 @pytest.mark.parametrize(('file_path', 'schema', 'change_type'), definition_files)
