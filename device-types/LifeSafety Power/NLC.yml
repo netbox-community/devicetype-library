@@ -1,0 +1,24 @@
+---
+manufacturer: LifeSafety Power
+model: NetLink Connect
+part_number: NLC
+slug: lifesafety-power-nlc
+
+subdevice_role: child
+u_height: 0
+is_full_depth: false
+
+weight: 113
+weight_unit: g
+
+airflow: passive
+is_powered: true
+
+power-ports:
+  - name: PSU
+    type: dc-terminal
+interfaces:
+  - name: Network
+    type: 100base-tx
+
+comments: '[Network Connectivity Module](https://www.lifesafetypower.com/en/products/boards---components/network-connectivity-modules)'

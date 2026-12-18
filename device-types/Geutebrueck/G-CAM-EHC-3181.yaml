@@ -1,0 +1,23 @@
+---
+manufacturer: Geutebrueck
+model: G-Cam/EHC-3181
+slug: geutebrueck-g-cam-ehc-3181
+part_number: G-Cam/EHC-3181
+u_height: 0
+is_full_depth: false
+airflow: passive
+weight: 400
+weight_unit: g
+interfaces:
+  - name: eth0
+    type: 1000base-t
+    poe_mode: pd
+    poe_type: type1-ieee802.3af
+    description: max 8.1 W
+power-ports:
+  - name: DC IN
+    type: dc-terminal
+    maximum_draw: 8
+    description: 12V DC
+comments: >
+  [Geutebrueck G-Cam/EHC-3181 product page](https://shop.geutebrueck.com/us_en/pdfdatasheet/689/g-cam-ehc-3181)
