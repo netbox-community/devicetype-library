@@ -1,7 +1,14 @@
 ---
-profile: Expansion card
+profile: Accelerator
 manufacturer: Nvidia
 model: Quadro P400
+module_bay_types: [PCIe x16, PCIe x16 LP]
 attribute_data:
-  connector_type: PCIe Gen 3 x16
+  cooling: active
+  slots_occupied: 1
+  pcie_generation: 3
+  pcie_lanes: 16
+  memory_size_gb: 2
+  memory_type: GDDR5
+  tdp_w: 30
 comments: '[Nvidia Quadro P400](https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/productspage/quadro/quadro-desktop/quadro-pascal-p400-data-sheet-us-nv-704503-r1.pdf)'

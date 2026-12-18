@@ -1,0 +1,66 @@
+---
+name: Transceiver
+description: Pluggable optical and copper transceivers.
+comments: >
+  Form factor and PHY are absent: the module bay type and the module's
+  interface types encode them.
+schema:
+  type: object
+  additionalProperties: false
+  properties:
+    medium:
+      type: string
+      title: Medium
+      description: >
+        Optional: usually implied by the module interface type. Record for
+        DAC and AOC assemblies, whose interface types are generic.
+      enum:
+        - fiber
+        - copper
+        - dac
+        - aoc
+    fiber_mode:
+      type: string
+      title: Fiber mode
+      description: >
+        Optional: usually implied by the module interface type (SR vs LR).
+      enum:
+        - single-mode
+        - multimode
+    reach_m:
+      type: number
+      title: Maximum reach (m)
+      minimum: 0
+      description: >
+        Maximum supported distance in meters, or fixed assembly length for
+        DAC and AOC cables.
+    wavelengths_nm:
+      type: array
+      title: Wavelengths (nm)
+      description: >
+        Optical wavelengths the module uses, each listed once (e.g. 1310 for
+        LR or DR4; four values for CWDM4 or LR4). For BiDi optics, list the
+        transmit wavelength first, then the receive wavelength.
+      minItems: 1
+      items:
+        type: number
+        minimum: 600
+        maximum: 1700
+    connector_type:
+      type: string
+      title: Connector type
+      description: >
+        NetBox front/rear port type slug (e.g. lc, lc-apc, mpo, 8p8c).
+        Optional: usually implied by the module interface type. Record when
+        the PHY allows several connectors (e.g. 100BASE-FX) or the polish
+        matters.
+    data_rate_gbps:
+      type: number
+      title: Data rate (Gbps)
+      minimum: 0.001
+      description: >
+        Nominal module capacity. Optional: usually derivable from the module
+        interface types; record only when not obvious (multi-rate/breakout).
+    dmi:
+      type: boolean
+      title: DMI/DDM support

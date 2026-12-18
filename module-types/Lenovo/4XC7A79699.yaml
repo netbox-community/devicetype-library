@@ -2,7 +2,12 @@
 manufacturer: Lenovo
 model: 4XC7A79699
 part_number: 4XC7A79699
-profile: Expansion card
+module_bay_types: [PCIe x8, PCIe x8 LP]
+profile: Network adapter
+attribute_data:
+  kind: nic
+  pcie_generation: 3
+  pcie_lanes: 8
 description: ThinkSystem Intel X710-T4L 10GBase-T 4-Port PCIe Ethernet Adapter
 comments: '[ThinkSystem Intel X710-T4L 10GBase-T 4-Port PCIe Ethernet Adapter](https://lenovopress.lenovo.com/tips1229-intel-x710-10gbe)'
 interfaces:

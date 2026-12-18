@@ -124,63 +124,18 @@ Each definition **must** include at minimum the following fields:
 
 The following fields may **optionally** be declared:
 
-- `profile`: A declaration of the module profile for the device, only the default Netbox Module Profiles are supported. (**Default: None**)
+- `profile`: The name of one of the library's [module type profiles](#module-type-profiles), such as `CPU`, `Power supply` or `Transceiver`. Leave it unset when no profile fits. (**Default: None**)
   - Type: String
-  - Options:
-    - `CPU`
-    - `Fan`
-    - `GPU`
-    - `Hard disk`
-    - `Memory`
-    - `Power supply`
-    - `Expansion card`
-    - `Transceiver`
-- `attribute_data`: This is for the data associated with the module profile.
+- `attribute_data`: The module's attributes for its `profile`. They must match that profile's schema in `module-type-profiles/`. Only record what the datasheet states. (**Default: None**)
   - Type: Object
-  - Options:
-    - For: `profile: CPU`
-      - `architecture` Type: string
-      - `cores` Type: integer
-      - `speed` Type: number
-    - For: `profile: Fan`
-      - `rpm` Type: integer
-    - For: `profile: GPU`
-      - `gpu` Type: string
-      - `interface` Type: string (Options: `PCIe 4.0`, `PCIe 4.0 x8`, `PCIe 4.0 x16`, `PCIe 5.0 x16`)
-      - `memory` Type: integer **Required**
-    - For: `profile: Hard disk`
-      - `size` Type: integer
-      - `speed` Type: integer
-      - `disk_type` Type: string (Options: `HD`, `SSD`, `NVME`) **Required**
-    - For: `profile: Memory`
-      - `class` Type: string (Options: `DDR3`, `DDR4`, `DDR5`) **Required**
-      - `data_rate` Type: integer
-      - `ecc` Type: boolean
-      - `size` Type: integer **Required**
-    - For: `profile: Power supply`
-      - `wattage` Type: integer
-      - `hot_swappable` Type: boolean **Required**
-      - `input_current` Type: string (Options: `AC`, `DC`) **Required**
-      - `input_voltage` Type: number **Required**
-    - For: `profile: Expansion card`
-      - `bandwidth` Type: integer
-      - `connector_type` Type: string
-    - For: `profile: Transceiver`
-      - `form_factor` Type: string
-      - `media` Type: string
-      - `phy` Type: string
-      - `data_rate` Type: string
-      - `reach` Type: number
-      - `connector_type` Type: string
   - :test_tube: Example:
 
     ```yaml
     profile: Power supply
-    attribute_date:
-      wattage: 550
+    attribute_data:
+      power_w: 550
       hot_swappable: true
-      input_current: AC
-      input_voltage: 240
+      input_voltage_range: ["100-240 VAC"]
     ```
 
 - `part_number`: An alternative representation of the model number (e.g. a SKU). (**Default: None**)
@@ -221,6 +176,67 @@ The following fields may **optionally** be declared:
     - `g`
     - `lb`
     - `oz`
+
+## Module Type Profiles
+
+A module type profile classifies a module and defines the attributes it can carry. NetBox 4.3 added profiles and ships
+eight examples, but those are only examples: NetBox suggests the device type library as the better home for real ones
+([netbox#20070](https://github.com/netbox-community/netbox/issues/20070)) and we aim to develop a canonical set here.
+The library's profiles live in `module-type-profiles/`.
+
+### Using a profile
+
+Set `profile` on a module type to a profile's `name`, and put the attributes under `attribute_data`:
+
+```yaml
+manufacturer: AMD
+model: EPYC 4124P
+module_bay_types: [AM5]
+profile: CPU
+attribute_data:
+  architecture: x86-64
+  core_count: 4
+  thread_count: 8
+  clock_base_mhz: 3800
+  clock_turbo_mhz: 5100
+  tdp_w: 65
+```
+
+The tests check that the profile exists here and that `attribute_data` matches its schema. Unknown keys fail, so a typo
+is caught. Each profile's file lists its attributes, with a title and a description for each.
+
+- Record only what the datasheet states. Leave out anything else rather than guess. Only the attributes a profile marks
+  as `required` must be present.
+- Record an attribute only when nothing else in the definition already carries it. A CPU's socket and a memory module's
+  type come from the bay type, and a transceiver's data rate and PHY come from its interface type.
+- Leaving `profile` unset is normal. A profile exists only where modules have attributes worth comparing, so many
+  modules have none.
+
+### The profiles
+
+| Profile | File | NetBox's shipped profile |
+| --- | --- | --- |
+| Accelerator | [accelerator.yaml](module-type-profiles/accelerator.yaml) | GPU (renamed: also covers NPUs and other AI accelerators) |
+| CPU | [cpu.yaml](module-type-profiles/cpu.yaml) | CPU |
+| Expansion card | [expansion-card.yaml](module-type-profiles/expansion-card.yaml) | Expansion card |
+| Fan | [fan.yaml](module-type-profiles/fan.yaml) | Fan |
+| Memory | [memory.yaml](module-type-profiles/memory.yaml) | Memory |
+| Network adapter | [network-adapter.yaml](module-type-profiles/network-adapter.yaml) | None |
+| Power supply | [power-supply.yaml](module-type-profiles/power-supply.yaml) | Power supply |
+| Storage drive | [storage-drive.yaml](module-type-profiles/storage-drive.yaml) | Hard disk (renamed: most drives are SSDs) |
+| Transceiver | [transceiver.yaml](module-type-profiles/transceiver.yaml) | Transceiver |
+
+### Importing into NetBox
+
+Each file imports as-is through NetBox's module type profile import. Its keys (`name`, `description`, `comments`,
+`schema`) are fields of the import form.
+
+Profile names are unique in NetBox, so importing a profile that has the same name as a shipped one fails with "already
+exists". To replace a shipped profile in place, add `id:` with the existing profile's NetBox ID before importing; NetBox
+then updates that profile instead of creating one. This also renames: importing `Accelerator` with the `id` of `GPU`
+turns `GPU` into `Accelerator` and keeps the modules that use it. IDs differ between NetBox instances, so the files here do not carry one.
+
+NetBox does not check existing modules again when a profile changes.
 
 ## Rack Type Definitions
 
@@ -388,7 +404,6 @@ A module bay type provides a way of specifying compatibility between module bays
   - AM5
 - **Proprietary slots** that only one manufacturer's modules fit, such as a vendor's power supply or line card slot, set `manufacturer`. Put them in `module-bay-types/<Manufacturer>/` and name the file after the bay type's name.  Examples:
   - `Juniper/mx304-psu.yaml`
-  - `Extreme Networks/5520-vim.yaml`
 
 A bay type is matched by name, either among the device's or module's own manufacturer's bay types or among those with no manufacturer. Compatibility with more than one bay type should be designated with multiple bay types **on the module bay**: `module_bay_types: [SFP, SFP+]` or `module_bay_types: [PCIe x8, PCIe x4, PCIe x1]`.  Transceivers, SSDs, and PCIe cards should mostly only have one module bay type.
 

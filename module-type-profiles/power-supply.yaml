@@ -1,0 +1,51 @@
+---
+name: Power supply
+description: Field-replaceable power supply modules.
+schema:
+  type: object
+  additionalProperties: false
+  properties:
+    input_voltage_range:
+      type: array
+      title: Input voltage range
+      description: >
+        Nameplate input range(s). List every range the module accepts (e.g.
+        100-127 VAC plus 200-240 VAC). Optional: omit if the datasheet does
+        not state it.
+      items:
+        type: string
+        enum:
+          - 12 VDC
+          - -48 VDC
+          - -48 to -60 VDC
+          - 36-72 VDC
+          - 40-72 VDC
+          - 88-300 VDC
+          - 190-410 VDC
+          - 100-127 VAC
+          - 100-140 VAC
+          - 100-240 VAC
+          - 200-240 VAC
+          - 85-264 VAC
+          - 90-264 VAC
+          - 180-305 VAC
+    power_w:
+      type: integer
+      title: Output power (W)
+      minimum: 0
+      description: Available output power in watts
+    hot_swappable:
+      type: boolean
+      title: Hot-swappable
+    efficiency_rating:
+      type: string
+      title: Efficiency rating
+      enum:
+        - 80plus-white
+        - 80plus-bronze
+        - 80plus-silver
+        - 80plus-gold
+        - 80plus-platinum
+        - 80plus-titanium
+  required:
+    - power_w

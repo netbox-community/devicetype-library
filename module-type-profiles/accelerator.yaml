@@ -1,0 +1,82 @@
+---
+name: Accelerator
+description: Graphics, compute and AI accelerators (GPU, NPU, ASIC).
+comments: >
+  The slot type comes from the module bay type. Compute figures are dense (no
+  sparsity) so cards compare fairly; do not enter vendor sparse figures.
+schema:
+  type: object
+  additionalProperties: false
+  properties:
+    memory_size_gb:
+      type: number
+      title: On-board memory (GB)
+      minimum: 0.001
+    memory_type:
+      type: string
+      title: Memory type
+      enum:
+        - GDDR5
+        - GDDR5X
+        - GDDR6
+        - GDDR6X
+        - GDDR7
+        - HBM2
+        - HBM2e
+        - HBM3
+        - HBM3e
+        - LPDDR5
+        - LPDDR5X
+        - SRAM
+    memory_bandwidth_gbs:
+      type: integer
+      title: Memory bandwidth (GB/s)
+      minimum: 1
+    fp16_tflops:
+      type: number
+      title: FP16/BF16 compute, dense (TFLOPS)
+      description: Dense tensor/matrix throughput. Vendors often quote sparse figures, which are 2x; do not enter those.
+      minimum: 0.001
+    int8_tops:
+      type: number
+      title: INT8 compute, dense (TOPS)
+      minimum: 0.001
+    interconnect:
+      type: array
+      title: GPU-to-GPU interconnect
+      items:
+        type: string
+        enum:
+          - nvlink
+          - nvlink-bridge
+          - infinity-fabric
+          - ethernet
+    pcie_generation:
+      type: integer
+      title: PCIe generation
+      minimum: 1
+    pcie_lanes:
+      type: integer
+      title: PCIe lane width
+      enum:
+        - 1
+        - 2
+        - 4
+        - 8
+        - 16
+        - 32
+    tdp_w:
+      type: integer
+      title: TDP (W)
+      minimum: 0
+    cooling:
+      type: string
+      title: Cooling design
+      enum:
+        - active
+        - passive
+        - liquid
+    slots_occupied:
+      type: number
+      title: Slots occupied
+      minimum: 1
