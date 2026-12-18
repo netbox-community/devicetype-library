@@ -1,0 +1,39 @@
+---
+manufacturer: ASRock
+model: 970M Pro3
+slug: asrock-970m-pro3
+u_height: 0
+is_full_depth: false
+comments: '[970M Pro3 manual](https://download.asrock.com/Manual/970M%20Pro3.pdf)'
+subdevice_role: child
+interfaces:
+  - name: LAN
+    type: 1000base-t
+module-bays:
+  - name: Socket AM3+
+    position: Socket AM3+
+    description: AMD AM3+ socket
+  - name: DDR3_A1
+    position: DDR3_A1
+    description: DDR3 DIMM, channel A
+  - name: DDR3_A2
+    position: DDR3_A2
+    description: DDR3 DIMM, channel A
+  - name: DDR3_B1
+    position: DDR3_B1
+    description: DDR3 DIMM, channel B
+  - name: DDR3_B2
+    position: DDR3_B2
+    description: DDR3 DIMM, channel B
+  - name: PCIE1
+    position: PCIE1
+    description: PCIe 2.0 x1
+  - name: PCIE2
+    position: PCIE2
+    description: PCIe 2.0 x16
+  - name: PCIE3
+    position: PCIE3
+    description: PCIe 2.0 x16 connector, x4 electrical
+  - name: PCI1
+    position: PCI1
+    description: Legacy PCI slot
