@@ -220,7 +220,12 @@ for bay_type_file in glob.glob('module-bay-types/**/*.y*ml', recursive=True):
     ('BigTwin M.2 carrier', 'bigtwin-m-2-carrier'),
     ('M.2 2280 M-key', 'm-2-2280-m-key'),
     ('SFP+', 'sfp-plus'),
-    ('Foo & Bar', 'foo-and-bar'),
+    # MikroTik model names
+    ('CCR1009-7G-1C-1S+', 'ccr1009-7g-1c-1s-plus'),
+    ('CCR1016-12S-1S+-r2', 'ccr1016-12s-1s-plus-r2'),
+    ('CRS326-4C+20G+2Q+RM', 'crs326-4c-plus-20g-plus-2q-plus-rm'),
+    ('RBLHGR&R11e-LTE6', 'rblhgr-and-r11e-lte6'),
+    ('RB5009/L009 rackmount kit K-79', 'rb5009-l009-rackmount-kit-k-79'),
     ('Card (rev 2)', 'card-rev-2'),
     ('-Model--', 'model'),
 ])

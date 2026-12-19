@@ -388,7 +388,7 @@ A module bay type provides a way of specifying compatibility between module bays
   - AM5
 - **Proprietary slots** that only one manufacturer's modules fit, such as a vendor's power supply or line card slot, set `manufacturer`. Put them in `module-bay-types/<Manufacturer>/`.
 
-The slug and the file name are both made from the bay type's name: lowercase it, spell out `+` as `plus` and `&` as `and`, and replace each run of other characters that aren't letters or digits with one hyphen. A bay type with a manufacturer puts the manufacturer, slugified the same way, in front of its slug. Case in the file name does not matter.
+The slug and the file name are both made from the bay type's name: lowercase it, spell out `+` as `plus` and `&` as `and`, and replace each run of other characters that aren't letters or digits with one hyphen. A bay type with a manufacturer puts the manufacturer, slugified the same way, in front of its slug. Case in the file name should match common usage--not necessarily lower case like the slug.
 
 | Name | Manufacturer | Slug | File |
 | --- | --- | --- | --- |
