@@ -60,17 +60,17 @@ module-bays:
       - DDR4 RDIMM 288-pin
       - DDR4 UDIMM 288-pin
   - name: JMD1
-    position: '1'
+    position: JMD1
     module_bay_types:
       - M.2 2280 B-key
       - M.2 3042 B-key
   - name: JMD2
-    position: '2'
+    position: JMD2
     module_bay_types:
       - M.2 2242 M-key
       - M.2 2280 M-key
   - name: PCIe slot 7
-    position: '7'
+    position: SLOT7
     description: PCIe 3.0 x8, takes the RSC-RR1U-E8 riser
     module_bay_types:
       - PCIe x1
