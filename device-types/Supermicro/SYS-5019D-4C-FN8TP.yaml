@@ -31,10 +31,6 @@ interfaces:
     type: 10gbase-t
   - name: LAN6
     type: 10gbase-t
-  - name: LAN7
-    type: 10gbase-x-sfpp
-  - name: LAN8
-    type: 10gbase-x-sfpp
 module-bays:
   - name: CPU1
     position: CPU1
@@ -104,3 +100,13 @@ module-bays:
     position: '4'
     module_bay_types:
       - 2.5-inch SATA
+  - name: Transceiver bay LAN7
+    position: LAN7
+    module_bay_types:
+      - SFP
+      - SFP+
+  - name: Transceiver bay LAN8
+    position: LAN8
+    module_bay_types:
+      - SFP
+      - SFP+
