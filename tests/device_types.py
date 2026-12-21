@@ -248,6 +248,26 @@ def verify_filename(device: (DeviceType or ModuleType or RackType or ModuleBayTy
 
     # Check if file is ModuleBayType
     if "module-bay-types" in device.file_path:
+        # Generic bay types have no manufacturer and are named for their slug;
+        # all others are in their manufacturer's folder and named for their name.
+        folder = os.path.basename(head)
+        if os.path.basename(os.path.dirname(head)) != "module-bay-types":
+            device.failureMessage = f'{device.file_path} must be directly inside a module-bay-types manufacturer folder or the Generic folder'
+            return False
+        if folder == "Generic":
+            if device.manufacturer is not None:
+                device.failureMessage = f'{device.file_path} is in the Generic folder and must not specify a manufacturer'
+                return False
+            if not filename == device.slug.casefold():
+                device.failureMessage = f'{device.file_path} file name is invalid. Must be the slug "{device.slug}"'
+                return False
+            return True
+        if not device.manufacturer:
+            device.failureMessage = f'{device.file_path} must specify a manufacturer matching its folder, or be in the Generic folder'
+            return False
+        if folder != device.manufacturer:
+            device.failureMessage = f'{device.file_path} must be in the module-bay-types/{device.manufacturer}/ folder'
+            return False
         if not filename == device.name.casefold():
             device.failureMessage = f'{device.file_path} file name is invalid. Must be the name "{device.name}"'
             return False
