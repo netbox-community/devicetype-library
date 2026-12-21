@@ -76,6 +76,8 @@ module-bays:
     position: '7'
     description: PCIe 3.0 x8, takes the RSC-RR1U-E8 riser
     module_bay_types:
+      - PCIe x1
+      - PCIe x4
       - PCIe x8
   - name: SATA bay 1
     position: '1'
