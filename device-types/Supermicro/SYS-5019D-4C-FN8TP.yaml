@@ -1,0 +1,106 @@
+---
+manufacturer: Supermicro
+model: SYS-5019D-4C-FN8TP
+slug: supermicro-sys-5019d-4c-fn8tp
+u_height: 1
+is_full_depth: false
+airflow: front-to-rear
+cooling_method: air
+weight: 3.63
+weight_unit: kg
+front_image: true
+rear_image: true
+comments: X11SDV-4C-TP8F board, Xeon D-2123IT.
+power-ports:
+  - name: PSU
+    type: iec-60320-c14
+    maximum_draw: 200
+interfaces:
+  - name: IPMI
+    type: 1000base-t
+    mgmt_only: true
+  - name: LAN1
+    type: 1000base-t
+  - name: LAN2
+    type: 1000base-t
+  - name: LAN3
+    type: 1000base-t
+  - name: LAN4
+    type: 1000base-t
+  - name: LAN5
+    type: 10gbase-t
+  - name: LAN6
+    type: 10gbase-t
+  - name: LAN7
+    type: 10gbase-x-sfpp
+  - name: LAN8
+    type: 10gbase-x-sfpp
+module-bays:
+  - name: CPU1
+    position: CPU1
+    module_bay_types:
+      - BGA 2518
+  - name: DIMMA1
+    position: DIMMA1
+    module_bay_types:
+      - DDR4 RDIMM 288-pin
+      - DDR4 LRDIMM 288-pin
+  - name: DIMMB1
+    position: DIMMB1
+    module_bay_types:
+      - DDR4 RDIMM 288-pin
+      - DDR4 LRDIMM 288-pin
+  - name: DIMMD1
+    position: DIMMD1
+    module_bay_types:
+      - DDR4 RDIMM 288-pin
+      - DDR4 LRDIMM 288-pin
+  - name: DIMME1
+    position: DIMME1
+    module_bay_types:
+      - DDR4 RDIMM 288-pin
+      - DDR4 LRDIMM 288-pin
+  - name: JMD1
+    position: '1'
+    description: PCIe 3.0 x4 or SATA (S-SATA5)
+    module_bay_types:
+      - M.2 2242 M-key
+      - M.2 2280 M-key
+  - name: JMD2
+    position: '2'
+    description: PCIe 3.0 x2 or SATA (S-SATA4)
+    module_bay_types:
+      - M.2 3042 B-key
+  - name: Mini PCIe
+    position: '1'
+    module_bay_types:
+      - Mini PCIe
+      - mSATA
+  - name: PCIe slot 6
+    position: '6'
+    description: PCIe 3.0 x16, no riser in this chassis
+    module_bay_types:
+      - PCIe x16
+  - name: PCIe slot 7
+    position: '7'
+    description: PCIe 3.0 x8, takes the RSC-RR1U-E8 riser
+    module_bay_types:
+      - PCIe x8
+  - name: SATA bay 1
+    position: '1'
+    description: One 3.5-inch drive takes the space of all four 2.5-inch bays
+    module_bay_types:
+      - 2.5-inch SATA
+      - 3.5-inch SATA
+  - name: SATA bay 2
+    position: '2'
+    module_bay_types:
+      - 2.5-inch SATA
+  - name: SATA bay 3
+    position: '3'
+    module_bay_types:
+      - 2.5-inch SATA
+  - name: SATA bay 4
+    position: '4'
+    module_bay_types:
+      - 2.5-inch SATA
