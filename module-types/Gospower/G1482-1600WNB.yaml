@@ -1,0 +1,18 @@
+---
+profile: Power supply
+manufacturer: Gospower
+model: G1482-1600WNB
+description: Power supply 1600 W, AC 200-240 V, 50-60 Hz, POE Platinum Series
+airflow: front-to-rear
+weight: 940
+weight_unit: g
+attribute_data:
+  wattage: 1600
+  hot_swappable: true
+  input_current: AC
+  input_voltage: 240
+comments: WNA equivalent [Product information](https://www.gospower.com/productinfo160.html).
+power-ports:
+  - name: PSU{module}
+    type: iec-60320-c14
+    maximum_draw: 1600
