@@ -1,4 +1,14 @@
 import os
+import re
+
+
+def slugify(text):
+    """
+    Lowercase, spell out + and & (SFP+ is sfp-plus), and turn each run of any other characters
+    that are not letters or digits into one hyphen (M.2 2280 M-key is m-2-2280-m-key).
+    """
+    text = text.casefold().replace("+", "-plus-").replace("&", "-and-")
+    return re.sub(r"[^a-z0-9]+", "-", text).strip("-")
 
 
 class DeviceType:
@@ -219,10 +229,20 @@ class ModuleBayType:
         self.manufacturer = definition.get('manufacturer')
         self.name = definition.get('name')
         self.slug = definition.get('slug')
+        self._slug_name = slugify(self.name)
         self.change_type = change_type
+        self.failureMessage = None
 
     def get_filepath(self):
         return self.file_path
+
+    def verify_slug(self):
+        # The slug is the slugified name, after the slugified manufacturer if there is one
+        expected = f'{slugify(self.manufacturer)}-{self._slug_name}' if self.manufacturer else self._slug_name
+        if self.slug != expected:
+            self.failureMessage = f'{self.file_path} has slug "{self.slug}". Must be "{expected}", made from the name "{self.name}"'
+            return False
+        return True
 
 def validate_component_names(component_names: (set or None)):
     if len(component_names) > 1:
@@ -248,8 +268,8 @@ def verify_filename(device: (DeviceType or ModuleType or RackType or ModuleBayTy
 
     # Check if file is ModuleBayType
     if "module-bay-types" in device.file_path:
-        # Generic bay types have no manufacturer and are named for their slug;
-        # all others are in their manufacturer's folder and named for their name.
+        # Generic bay types have no manufacturer; all others are in their manufacturer's folder.
+        # Either way the file is named for the slugified name, ignoring case.
         folder = os.path.basename(head)
         if os.path.basename(os.path.dirname(head)) != "module-bay-types":
             device.failureMessage = f'{device.file_path} must be directly inside a module-bay-types manufacturer folder or the Generic folder'
@@ -258,18 +278,14 @@ def verify_filename(device: (DeviceType or ModuleType or RackType or ModuleBayTy
             if device.manufacturer is not None:
                 device.failureMessage = f'{device.file_path} is in the Generic folder and must not specify a manufacturer'
                 return False
-            if not filename == device.slug.casefold():
-                device.failureMessage = f'{device.file_path} file name is invalid. Must be the slug "{device.slug}"'
-                return False
-            return True
-        if not device.manufacturer:
+        elif not device.manufacturer:
             device.failureMessage = f'{device.file_path} must specify a manufacturer matching its folder, or be in the Generic folder'
             return False
-        if folder != device.manufacturer:
+        elif folder != device.manufacturer:
             device.failureMessage = f'{device.file_path} must be in the module-bay-types/{device.manufacturer}/ folder'
             return False
-        if not filename == device.name.casefold():
-            device.failureMessage = f'{device.file_path} file name is invalid. Must be the name "{device.name}"'
+        if not filename == device._slug_name:
+            device.failureMessage = f'{device.file_path} file name is invalid. Must be the slugified name "{device._slug_name}"'
             return False
         return True
 
