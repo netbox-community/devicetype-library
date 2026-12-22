@@ -4,10 +4,9 @@ model: JNP-PWR2200-AC
 part_number: 740-110419
 profile: Power supply
 attribute_data:
-  wattage: 2200
+  power_w: 2200
   hot_swappable: true
-  input_current: AC
-  input_voltage: 230
+  input_voltage_range: [90-264 VAC]
 comments: 2200W AC PSU for MX304. 90-264V AC input, 12V output.
 module_bay_types:
   - MX304-PSU

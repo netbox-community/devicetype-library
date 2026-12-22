@@ -5,12 +5,9 @@ model: 8Gb Shortwave FC SFP+
 part_number: AJ716B
 weight: 18.0
 weight_unit: g
+module_bay_types: [SFP+]
 attribute_data:
-  phy: 8GFC
-  media: MMF
-  data_rate: 8G
-  form_factor: SFP+
-  connector_type: LC/LC
+  wavelengths_nm: [850]
 interfaces:
   - name: '{module}'
     type: 8gfc-sfpp

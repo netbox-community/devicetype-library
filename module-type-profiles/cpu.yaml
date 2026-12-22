@@ -1,0 +1,42 @@
+---
+name: CPU
+description: Field-replaceable processor modules.
+comments: >
+  Socket type is absent: the module bay type encodes it. Counts are totals;
+  core flavors (such as performance and efficiency cores) are not modeled.
+schema:
+  type: object
+  additionalProperties: false
+  required:
+    - architecture
+    - core_count
+  properties:
+    architecture:
+      type: string
+      title: Instruction set architecture
+      enum:
+        - x86-64
+        - ARM-64
+        - IA-32
+        - POWER
+        - RISC-V
+    core_count:
+      type: integer
+      title: Total cores
+      minimum: 1
+    thread_count:
+      type: integer
+      title: Threads
+      minimum: 1
+    clock_base_mhz:
+      type: integer
+      title: Base clock (MHz)
+      minimum: 0
+    clock_turbo_mhz:
+      type: integer
+      title: Maximum turbo clock (MHz)
+      minimum: 0
+    tdp_w:
+      type: integer
+      title: TDP (W)
+      minimum: 0

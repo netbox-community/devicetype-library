@@ -1,0 +1,51 @@
+---
+name: Network adapter
+description: Add-in network and fabric adapters (NIC, HBA, HCA, DPU).
+comments: >
+  Ports and speeds come from the module's interfaces; the slot comes from the
+  module bay type.
+schema:
+  type: object
+  additionalProperties: false
+  properties:
+    kind:
+      type: string
+      title: Adapter kind
+      enum:
+        - nic
+        - fc-hba
+        - hca
+        - dpu
+    offloads:
+      type: array
+      title: Hardware offloads
+      items:
+        type: string
+        enum:
+          - rdma
+          - roce
+          - sr-iov
+          - tcp-offload
+          - iscsi-offload
+          - fcoe
+          - ipsec
+          - tls
+          - ptp
+    pcie_generation:
+      type: integer
+      title: PCIe generation
+      minimum: 1
+    pcie_lanes:
+      type: integer
+      title: PCIe lane width
+      enum:
+        - 1
+        - 2
+        - 4
+        - 8
+        - 16
+        - 32
+    tdp_w:
+      type: integer
+      title: TDP (W)
+      minimum: 0
