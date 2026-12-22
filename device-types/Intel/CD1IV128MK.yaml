@@ -1,0 +1,22 @@
+---
+manufacturer: Intel
+model: CD1IV128MK
+slug: intel-cd1iv128mk
+u_height: 0
+is_full_depth: false
+subdevice_role: child
+airflow: passive
+weight: 44.5
+weight_unit: g
+comments: |
+  Intel Compute Card with an Intel Core i5-7Y57 processor, 8 GB LPDDR3 RAM, and a 128 GB SSD.
+
+  [Specifications](https://www.intel.com/content/www/us/en/products/sku/121222/intel-compute-card-cd1iv128mk/specifications.html)
+  [Technical Product Specification](https://www.mouser.com/catalog/specsheets/CD1M3128MK_CD1IV128MK-TechProdSpec01-4510412.pdf)
+
+  Power and wired I/O are supplied through the host device's Compute Card connector.
+  Dimensions: 94.5 x 55 x 5 mm.
+interfaces:
+  - name: wlan0
+    type: ieee802.11ac
+    description: Intel Dual Band Wireless-AC 8265
