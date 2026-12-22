@@ -307,7 +307,7 @@ def verify_filename(device: (DeviceType or ModuleType or RackType or ModuleBayTy
         # Only compare entries in the same manufacturer directory.
         current_directory = os.path.normpath(os.path.dirname(device.file_path)).casefold()
         current_path = os.path.normpath(device.file_path).casefold()
-        
+
         matches = {
             file_path
             for file_name, file_path in KNOWN_MODULES
