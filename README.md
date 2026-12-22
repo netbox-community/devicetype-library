@@ -42,7 +42,7 @@ Each definition **must** include at minimum the following fields:
   is_full_depth: true
   ```
 
-**Note: We are asking that all new deivces also include the following optional fields where possible: `airflow`, `weight` and `weight_unit`.**
+**Note: We are asking that all new devices also include the following optional fields where possible: `airflow`, `weight` and `weight_unit`.**
 
 The following fields may **optionally** be declared:
 
@@ -308,7 +308,7 @@ A console server is a device which provides remote access to the local consoles 
 **[Documentation](https://docs.netbox.dev/en/stable/models/dcim/powerport/)**
 
 A power port is a device component which draws power from some external source (e.g. an upstream power outlet), and generally represents a power supply internal to a device.
-**Note: Devices that have removeable Power Supplies, Like FRUs, should be modeled in the device as `module-bays` and then the PSU module should have the required `power-port`**
+**Note: Devices that have removable Power Supplies, Like FRUs, should be modeled in the device as `module-bays` and then the PSU module should have the required `power-port`**
 
 - `name`: Name
 - `label`: Label
@@ -381,14 +381,21 @@ Module bays represent a space or slot within a device in which a field-replaceab
 
 A module bay type provides a way of specifying compatibility between module bays and module types.  There are two varieties:
 
-- **Industry-standard slots ("generic")** Transceiver cages, CPU sockets, DIMM slots, drive bays, M.2, and PCIe slots have no `manufacturer`. Put them in the `module-bay-types/Generic` folder, and name the file after the slug, for example `module-bay-types/Generic/sfp-plus.yaml` with slug `sfp-plus`.  Examples:
+- **Industry-standard slots ("generic")** Transceiver cages, CPU sockets, DIMM slots, drive bays, M.2, and PCIe slots have no `manufacturer`. Put them in the `module-bay-types/Generic` folder.  Examples:
   - QSFP28
   - M.2 2280 M-key
   - LGA 4677
   - AM5
-- **Proprietary slots** that only one manufacturer's modules fit, such as a vendor's power supply or line card slot, set `manufacturer`. Put them in `module-bay-types/<Manufacturer>/` and name the file after the bay type's name.  Examples:
-  - `Juniper/mx304-psu.yaml`
-  - `Extreme Networks/5520-vim.yaml`
+- **Proprietary slots** that only one manufacturer's modules fit, such as a vendor's power supply or line card slot, set `manufacturer`. Put them in `module-bay-types/<Manufacturer>/`.
+
+The slug and the file name are both made from the bay type's name: lowercase it, spell out `+` as `plus` and `&` as `and`, and replace each run of other characters that aren't letters or digits with one hyphen. A bay type with a manufacturer puts the manufacturer, slugified the same way, in front of its slug. Case in the file name should match common usage--not necessarily lower case like the slug.
+
+| Name | Manufacturer | Slug | File |
+| --- | --- | --- | --- |
+| `SFP+` | | `sfp-plus` | `Generic/sfp-plus.yaml` |
+| `M.2 2280 M-key` | | `m-2-2280-m-key` | `Generic/m-2-2280-m-key.yaml` |
+| `MX304-PSU` | Juniper | `juniper-mx304-psu` | `Juniper/mx304-psu.yaml` |
+| `R760 Riser 1` | Dell | `dell-r760-riser-1` | `Dell/R760-Riser-1.yaml` |
 
 A bay type is matched by name, either among the device's or module's own manufacturer's bay types or among those with no manufacturer. Compatibility with more than one bay type should be designated with multiple bay types **on the module bay**: `module_bay_types: [SFP, SFP+]` or `module_bay_types: [PCIe x8, PCIe x4, PCIe x1]`.  Transceivers, SSDs, and PCIe cards should mostly only have one module bay type.
 
