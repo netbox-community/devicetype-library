@@ -303,21 +303,34 @@ def verify_filename(device: (DeviceType or ModuleType or RackType or ModuleBayTy
         device.failureMessage = f'{device.file_path} file name is invalid. Must be either the model "{device._slug_model}" or part_number "{device.part_number} / {device._slug_part_number}"'
         return False
 
-    if not device.isDevice:
-        # Only compare entries in the same manufacturer directory.
-        current_directory = os.path.normpath(os.path.dirname(device.file_path)).casefold()
-        current_path = os.path.normpath(device.file_path).casefold()
+        if isinstance(device, ModuleType):
+        current_directory = os.path.dirname(device.file_path)
+        current_path = os.path.normcase(
+            os.path.abspath(device.file_path)
+        )
+        matches = []
 
-        matches = {
-            file_path
-            for file_name, file_path in KNOWN_MODULES
-            if file_name.casefold() == filename
-            and os.path.normpath(os.path.dirname(file_path)).casefold() == current_directory
-            and os.path.normpath(file_path).casefold() != current_path
-        }
+        for file_name in os.listdir(current_directory):
+            file_path = os.path.join(current_directory, file_name)
+            if not os.path.isfile(file_path):
+                continue
+    
+            name, extension = os.path.splitext(file_name)
+            if extension.casefold() not in ('.yaml', '.yml'):
+                continue
 
+            if name.casefold() != filename:
+                continue
+
+            if os.path.normcase(os.path.abspath(file_path)) == current_path:
+                continue
+
+            matches.append(file_path)
         if matches:
-            device.failureMessage = f'{device.file_path} appears to be duplicated. Found {len(matches)} matches: {", ".join(sorted(matches))}'
+            device.failureMessage = (
+                f'{device.file_path} appears to be duplicated. '
+                f'Found {len(matches)} matches: {", ".join(sorted(matches))}'
+            )
             return False
 
     return True
