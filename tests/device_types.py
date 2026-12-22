@@ -312,7 +312,7 @@ def verify_filename(device: (DeviceType or ModuleType or RackType or ModuleBayTy
             file_path = os.path.join(current_directory, file_name)
             if not os.path.isfile(file_path):
                 continue
-    
+
             name, extension = os.path.splitext(file_name)
             if extension.casefold() not in ('.yaml', '.yml'):
                 continue
