@@ -42,7 +42,7 @@ Each definition **must** include at minimum the following fields:
   is_full_depth: true
   ```
 
-**Note: We are asking that all new deivces also include the following optional fields where possible: `airflow`, `weight` and `weight_unit`.**
+**Note: We are asking that all new devices also include the following optional fields where possible: `airflow`, `weight` and `weight_unit`.**
 
 The following fields may **optionally** be declared:
 
@@ -308,7 +308,7 @@ A console server is a device which provides remote access to the local consoles 
 **[Documentation](https://docs.netbox.dev/en/stable/models/dcim/powerport/)**
 
 A power port is a device component which draws power from some external source (e.g. an upstream power outlet), and generally represents a power supply internal to a device.
-**Note: Devices that have removeable Power Supplies, Like FRUs, should be modeled in the device as `module-bays` and then the PSU module should have the required `power-port`**
+**Note: Devices that have removable Power Supplies, Like FRUs, should be modeled in the device as `module-bays` and then the PSU module should have the required `power-port`**
 
 - `name`: Name
 - `label`: Label
