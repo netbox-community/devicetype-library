@@ -66,8 +66,8 @@ def _get_diff_from_upstream():
 
     upstream = repo.remotes.upstream
     upstream.fetch()
-    changes = upstream.refs.master.commit.diff(repo.head)
-    changes = changes + repo.index.diff("HEAD")
+    # Compare upstream to the index, which holds both committed and staged changes
+    changes = upstream.refs.master.commit.diff()
 
     for path, schema in SCHEMAS:
         # Initialize the schema
@@ -133,8 +133,8 @@ def _get_module_image_files():
     upstream = repo.remotes.upstream
     upstream.fetch()
 
-    changes = upstream.refs.master.commit.diff(repo.head)
-    changes = changes + repo.index.diff("HEAD")
+    # Compare upstream to the index, which holds both committed and staged changes
+    changes = upstream.refs.master.commit.diff()
 
     CHANGE_TYPE_LIST = ['A', 'R', 'M', 'T']
 
