@@ -303,11 +303,9 @@ def verify_filename(device: (DeviceType or ModuleType or RackType or ModuleBayTy
         device.failureMessage = f'{device.file_path} file name is invalid. Must be either the model "{device._slug_model}" or part_number "{device.part_number} / {device._slug_part_number}"'
         return False
 
-        if isinstance(device, ModuleType):
+    if isinstance(device, ModuleType):
         current_directory = os.path.dirname(device.file_path)
-        current_path = os.path.normcase(
-            os.path.abspath(device.file_path)
-        )
+        current_path = os.path.normcase(os.path.abspath(device.file_path))
         matches = []
 
         for file_name in os.listdir(current_directory):
