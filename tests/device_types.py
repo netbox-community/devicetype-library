@@ -304,9 +304,20 @@ def verify_filename(device: (DeviceType or ModuleType or RackType or ModuleBayTy
         return False
 
     if not device.isDevice:
-        matches = [file_name for file_name, file_path in KNOWN_MODULES if file_name.casefold() == filename.casefold()]
-        if len(matches) > 1:
-            device.failureMessage = f'{device.file_path} appears to be duplicated. Found {len(matches)} matches: {", ".join(matches)}'
+        # Only compare entries in the same manufacturer directory.
+        current_directory = os.path.normpath(os.path.dirname(device.file_path)).casefold()
+        current_path = os.path.normpath(device.file_path).casefold()
+        
+        matches = {
+            file_path
+            for file_name, file_path in KNOWN_MODULES
+            if file_name.casefold() == filename
+            and os.path.normpath(os.path.dirname(file_path)).casefold() == current_directory
+            and os.path.normpath(file_path).casefold() != current_path
+        }
+
+        if matches:
+            device.failureMessage = f'{device.file_path} appears to be duplicated. Found {len(matches)} matches: {", ".join(sorted(matches))}'
             return False
 
     return True
