@@ -1,0 +1,88 @@
+---
+manufacturer: Supermicro
+model: SYS-5019A-FN5T
+slug: supermicro-sys-5019a-fn5t
+u_height: 1
+is_full_depth: false
+airflow: front-to-rear
+cooling_method: air
+weight: 3.62
+weight_unit: kg
+front_image: true
+rear_image: true
+console-ports:
+  - name: COM1
+    type: rj-45
+power-ports:
+  - name: PSU
+    type: iec-60320-c14
+    maximum_draw: 200
+interfaces:
+  - name: LAN1
+    type: 1000base-t
+    mgmt_only: true
+    label: IPMI
+  - name: LAN2
+    type: 10gbase-t
+    mgmt_only: false
+  - name: LAN3
+    type: 10gbase-t
+    mgmt_only: false
+  - name: LAN4
+    type: 10gbase-t
+    mgmt_only: false
+  - name: LAN5
+    type: 10gbase-t
+    mgmt_only: false
+module-bays:
+  - name: CPU1
+    position: CPU1
+    module_bay_types:
+      - BGA 1310
+  - name: DIMMA1
+    position: DIMMA1
+    module_bay_types:
+      - DDR4 RDIMM 288-pin
+      - DDR4 UDIMM 288-pin
+  - name: DIMMA2
+    position: DIMMA2
+    module_bay_types:
+      - DDR4 RDIMM 288-pin
+      - DDR4 UDIMM 288-pin
+  - name: DIMMB1
+    position: DIMMB1
+    module_bay_types:
+      - DDR4 RDIMM 288-pin
+      - DDR4 UDIMM 288-pin
+  - name: DIMMB2
+    position: DIMMB2
+    module_bay_types:
+      - DDR4 RDIMM 288-pin
+      - DDR4 UDIMM 288-pin
+  - name: JMD1
+    position: JMD1
+    module_bay_types:
+      - M.2 2280 B-key
+      - M.2 3042 B-key
+  - name: JMD2
+    position: JMD2
+    module_bay_types:
+      - M.2 2242 M-key
+      - M.2 2280 M-key
+  - name: PCIe slot 7
+    position: SLOT7
+    description: PCIe 3.0 x8, takes the RSC-RR1U-E8 riser
+    module_bay_types:
+      - PCIe x1
+      - PCIe x4
+      - PCIe x8
+  - name: SATA bay 1
+    position: '1'
+    description: One 3.5-inch drive takes the space of both 2.5-inch bays
+    module_bay_types:
+      - 2.5-inch SATA
+      - 3.5-inch SATA
+  - name: SATA bay 2
+    position: '2'
+    module_bay_types:
+      - 2.5-inch SATA
