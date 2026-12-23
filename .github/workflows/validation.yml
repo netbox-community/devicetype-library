@@ -184,14 +184,13 @@ jobs:
         with:
           files: |
             tests/known-slugs.json
-            tests/known-modules.json
             tests/known-racks.json
       - name: Add PR Comment if cache file is modified
         uses: mshick/add-pr-comment@v3
         if: steps.cache-change.outputs.any_changed == 'true'
         with:
           message: |
-            Hello, it appears that you have modified one of the `tests/known-*.json` cache files. These files are automatically generated via a GitHub Action, which contains all currently available slugs, modules, and racks. These files should **never** be commited by a contributor in a PR.
+            Hello, it appears that you have modified one of the `tests/known-*.json` cache files. These files are automatically generated via a GitHub Action, which contains all currently available slugs and racks. These files should **never** be commited by a contributor in a PR.
 
             In order to fix this, you will need to remove the modification on the cache file(s). There are a handful of ways to do so but often it is easiest to revert the commit and force push it again without the cache files included. If you need assistance you are welcome to ping a maintainer via this PR, or via our NetDev Slack.
       - name: Add Labels if cache file is modified

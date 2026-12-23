@@ -1,4 +1,4 @@
-from tests.test_configuration import COMPONENT_TYPES, IMAGE_FILETYPES, SCHEMAS, SCHEMAS_BASEPATH, KNOWN_SLUGS, ROOT_DIR, USE_LOCAL_KNOWN_SLUGS, NETBOX_DT_LIBRARY_URL, KNOWN_MODULES, USE_UPSTREAM_DIFF, PRECOMMIT_ALL_SWITCHES
+from tests.test_configuration import COMPONENT_TYPES, IMAGE_FILETYPES, SCHEMAS, SCHEMAS_BASEPATH, KNOWN_SLUGS, ROOT_DIR, USE_LOCAL_KNOWN_SLUGS, NETBOX_DT_LIBRARY_URL, USE_UPSTREAM_DIFF, PRECOMMIT_ALL_SWITCHES
 from tests import cache_operations
 from tests.yaml_loader import DecimalSafeLoader
 from tests.device_types import DeviceType, ModuleType, RackType, ModuleBayType, slugify, verify_filename, validate_components
@@ -66,8 +66,8 @@ def _get_diff_from_upstream():
 
     upstream = repo.remotes.upstream
     upstream.fetch()
-    changes = upstream.refs.master.commit.diff(repo.head)
-    changes = changes + repo.index.diff("HEAD")
+    # Compare upstream to the index, which holds both committed and staged changes
+    changes = upstream.refs.master.commit.diff()
 
     for path, schema in SCHEMAS:
         # Initialize the schema
@@ -133,8 +133,8 @@ def _get_module_image_files():
     upstream = repo.remotes.upstream
     upstream.fetch()
 
-    changes = upstream.refs.master.commit.diff(repo.head)
-    changes = changes + repo.index.diff("HEAD")
+    # Compare upstream to the index, which holds both committed and staged changes
+    changes = upstream.refs.master.commit.diff()
 
     CHANGE_TYPE_LIST = ['A', 'R', 'M', 'T']
 
@@ -183,7 +183,6 @@ else:
 
 if USE_LOCAL_KNOWN_SLUGS:
     KNOWN_SLUGS = cache_operations.read_known_data(f'{ROOT_DIR}/tests/known-slugs.json')
-    KNOWN_MODULES = cache_operations.read_known_data(f'{ROOT_DIR}/tests/known-modules.json')
     KNOWN_RACKS = cache_operations.read_known_data(f'{ROOT_DIR}/tests/known-racks.json')
 else:
     clone_kwargs = {
@@ -198,7 +197,6 @@ else:
     :
         repo.git.checkout('HEAD', 'tests/*.json')
         KNOWN_SLUGS = cache_operations.read_known_data(f'{repo.working_dir}/tests/known-slugs.json')
-        KNOWN_MODULES = cache_operations.read_known_data(f'{repo.working_dir}/tests/known-modules.json')
         KNOWN_RACKS = cache_operations.read_known_data(f'{repo.working_dir}/tests/known-racks.json')
 
 SCHEMA_REGISTRY = _generate_schema_registry()
@@ -213,6 +211,19 @@ for bay_type_file in glob.glob('module-bay-types/**/*.y*ml', recursive=True):
     KNOWN_MODULE_BAY_TYPES.add((bay_type.get('manufacturer'), bay_type['name']))
     # NetBox scopes slugs per manufacturer; no manufacturer is its own scope
     MODULE_BAY_TYPE_SLUGS.setdefault((bay_type.get('manufacturer'), bay_type['slug']), []).append(bay_type_file)
+
+# NetBox requires a module type's model to be unique per manufacturer. A file can be named for either
+# its model or its part number, so the same module could be added twice under different file names.
+# Built from every file in the tree, so a PR that adds a duplicate fails, not only later edits.
+MODULE_TYPE_MODELS = {}
+for module_file in glob.glob('module-types/**/*.y*ml', recursive=True):
+    with open(module_file) as f:
+        try:
+            module = yaml.load(f, Loader=getattr(yaml, 'CSafeLoader', yaml.SafeLoader))
+        except yaml.YAMLError:
+            continue  # reported by test_definitions
+    if isinstance(module, dict) and isinstance(module.get('model'), str):
+        MODULE_TYPE_MODELS.setdefault((module.get('manufacturer'), module['model'].casefold()), []).append(module_file)
 
 @pytest.mark.parametrize(('text', 'expected'), [
     ('MX304-PSU', 'mx304-psu'),
@@ -265,7 +276,7 @@ BIGTWIN_M2 = {'name': 'BigTwin M.2 carrier', 'slug': 'supermicro-bigtwin-m-2-car
 ])
 def test_module_bay_type_filename(file_path, definition, expected):
     bay_type = ModuleBayType(definition, file_path, 'A')
-    assert verify_filename(bay_type, None) == expected
+    assert verify_filename(bay_type) == expected
 
 @pytest.mark.parametrize(('definition', 'expected'), [
     (SFP_PLUS, True),
@@ -475,8 +486,13 @@ def test_definitions(file_path, schema, change_type):
         duplicates = ", ".join(sorted(MODULE_BAY_TYPE_SLUGS[(this_device.manufacturer, this_device.slug)]))
         pytest.fail(f'{file_path} has a duplicate slug "{this_device.slug}": {duplicates}', False)
 
+    if isinstance(this_device, ModuleType):
+        duplicates = MODULE_TYPE_MODELS.get((this_device.manufacturer, this_device.model.casefold()), [])
+        if len(duplicates) > 1:
+            pytest.fail(f'{file_path} has a duplicate model "{this_device.model}": {", ".join(sorted(duplicates))}', False)
+
     # Verify the filename is valid. Must either be the model or part_number.
-    assert verify_filename(this_device, (KNOWN_MODULES if not this_device.isDevice else None)), pytest.fail(this_device.failureMessage, False)
+    assert verify_filename(this_device), pytest.fail(this_device.failureMessage, False)
 
     # Check for duplicate components within the definition
     assert validate_components(COMPONENT_TYPES, this_device), pytest.fail(this_device.failureMessage, False)
