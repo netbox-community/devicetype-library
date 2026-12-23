@@ -74,7 +74,10 @@ class DeviceType:
             return False
 
         # Verify the slug ends with either the model or part number
-        if not (self.slug.endswith(self._slug_model) or self.slug.endswith(self._slug_part_number)):
+        valid_model = bool(self._slug_model) and self.slug.endswith(self._slug_model)
+        valid_part_number = bool(self._slug_part_number) and self.slug.endswith(self._slug_part_number)
+
+        if not (valid_model or valid_part_number):
             self.failureMessage = f'{self.file_path} has slug "{self.slug}". Does not end with the model "{self._slug_model}" or part_number "{self._slug_part_number}"'
             return False
 
