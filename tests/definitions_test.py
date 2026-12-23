@@ -80,6 +80,9 @@ def _get_diff_from_upstream():
         # Ensure files are either added, renamed, modified or type changed (do not get deleted files)
         CHANGE_TYPE_LIST = ['A', 'R', 'M', 'T']
 
+        # Match the top-level folder only, so that paths such as docs/device-types.md are not treated as definitions
+        folder = f"{path}/"
+
         # Iterate through changed files
         for file in changes:
             # Ensure the files are modified or added, this will disclude deleted files
@@ -88,11 +91,11 @@ def _get_diff_from_upstream():
                 # index.diff (new path on a_path), so pick the side that exists on disk.
                 if 'R' in file.change_type:
                     existing = file.b_path if os.path.exists(file.b_path) else file.a_path
-                    if path in existing:
+                    if existing.startswith(folder):
                         file_list.append((existing, schema, file.change_type))
-                elif path in file.a_path:
+                elif file.a_path.startswith(folder):
                     file_list.append((file.a_path, schema, file.change_type))
-                elif path in file.b_path:
+                elif file.b_path.startswith(folder):
                     file_list.append((file.b_path, schema, file.change_type))
 
     return file_list
