@@ -265,7 +265,7 @@ def validate_component_names(component_names: (set or None)):
                 return False
     return True
 
-def verify_filename(device: (DeviceType or ModuleType or RackType or ModuleBayType), KNOWN_MODULES: (set or None)):
+def verify_filename(device: (DeviceType or ModuleType or RackType or ModuleBayType)):
     head, tail = os.path.split(device.get_filepath())
     filename = tail.rsplit(".", 1)[0].casefold()
 
@@ -302,34 +302,6 @@ def verify_filename(device: (DeviceType or ModuleType or RackType or ModuleBayTy
     if not (filename == device._slug_model or filename == device._slug_part_number or filename == device.part_number.casefold()):
         device.failureMessage = f'{device.file_path} file name is invalid. Must be either the model "{device._slug_model}" or part_number "{device.part_number} / {device._slug_part_number}"'
         return False
-
-    if isinstance(device, ModuleType):
-        current_directory = os.path.dirname(device.file_path)
-        current_path = os.path.normcase(os.path.abspath(device.file_path))
-        matches = []
-
-        for file_name in os.listdir(current_directory):
-            file_path = os.path.join(current_directory, file_name)
-            if not os.path.isfile(file_path):
-                continue
-
-            name, extension = os.path.splitext(file_name)
-            if extension.casefold() not in ('.yaml', '.yml'):
-                continue
-
-            if name.casefold() != filename:
-                continue
-
-            if os.path.normcase(os.path.abspath(file_path)) == current_path:
-                continue
-
-            matches.append(file_path)
-        if matches:
-            device.failureMessage = (
-                f'{device.file_path} appears to be duplicated. '
-                f'Found {len(matches)} matches: {", ".join(sorted(matches))}'
-            )
-            return False
 
     return True
 
