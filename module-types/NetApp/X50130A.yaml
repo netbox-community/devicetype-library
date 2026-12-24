@@ -1,0 +1,18 @@
+---
+manufacturer: NetApp
+model: X50130A
+part_number: X50130A
+description: IO Module,2PT,100GbE
+module_bay_types:
+  - X50 I/O Module
+module-bays:
+  - name: Transceiver bay e{module}a
+    position: e{module}a
+    module_bay_types:
+      - QSFP+
+      - QSFP28
+  - name: Transceiver bay e{module}b
+    position: e{module}b
+    module_bay_types:
+      - QSFP+
+      - QSFP28

@@ -1,0 +1,17 @@
+---
+manufacturer: NetApp
+model: X50135A
+part_number: X50135A
+description: IO Module,2PT,100GbE,Encrypt
+module_bay_types:
+  - X50 I/O Module
+comments: '[Supported platforms](https://docs.netapp.com/us-en/ontap/networking/ipsec-prepare.html)'
+module-bays:
+  - name: Transceiver bay e{module}a
+    position: e{module}a
+    module_bay_types:
+      - QSFP28
+  - name: Transceiver bay e{module}b
+    position: e{module}b
+    module_bay_types:
+      - QSFP28
