@@ -1,0 +1,39 @@
+---
+manufacturer: Dell
+model: PowerEdge C6600 Backplane 8xE3.S
+description: C6600 front backplane, 8 x E3.S NVMe hot-swap bays, 2 per sled
+module_bay_types:
+  - C6600 front backplane
+module-bays:
+  - name: Sled 1 Drive 0
+    position: 1-0
+    module_bay_types:
+      - E3.S
+  - name: Sled 1 Drive 1
+    position: 1-1
+    module_bay_types:
+      - E3.S
+  - name: Sled 2 Drive 0
+    position: 2-0
+    module_bay_types:
+      - E3.S
+  - name: Sled 2 Drive 1
+    position: 2-1
+    module_bay_types:
+      - E3.S
+  - name: Sled 3 Drive 0
+    position: 3-0
+    module_bay_types:
+      - E3.S
+  - name: Sled 3 Drive 1
+    position: 3-1
+    module_bay_types:
+      - E3.S
+  - name: Sled 4 Drive 0
+    position: 4-0
+    module_bay_types:
+      - E3.S
+  - name: Sled 4 Drive 1
+    position: 4-1
+    module_bay_types:
+      - E3.S
