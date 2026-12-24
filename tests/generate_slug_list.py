@@ -7,7 +7,7 @@ from tests.yaml_loader import DecimalSafeLoader
 from referencing import Registry, Resource
 from jsonschema import Draft202012Validator
 from jsonschema.exceptions import ValidationError
-from tests.test_configuration import SCHEMAS, SCHEMAS_BASEPATH, KNOWN_SLUGS, ROOT_DIR, KNOWN_MODULES, KNOWN_RACKS
+from tests.test_configuration import SCHEMAS, SCHEMAS_BASEPATH, KNOWN_SLUGS, ROOT_DIR, KNOWN_RACKS
 from urllib.request import urlopen
 from tests import cache_operations
 
@@ -101,14 +101,9 @@ def _generate_knowns(device_or_module):
             KNOWN_SLUGS.add((definition.get('slug'), file_path))
         elif device_or_module == 'rack':
             KNOWN_RACKS.add((os.path.splitext(os.path.basename(file_path))[0], os.path.dirname(file_path)))
-        else:
-            KNOWN_MODULES.add((os.path.splitext(os.path.basename(file_path))[0], os.path.dirname(file_path)))
 
 _generate_knowns('device')
 cache_operations.write_known_data(KNOWN_SLUGS, f'{ROOT_DIR}/tests/known-slugs.json')
-
-_generate_knowns('module')
-cache_operations.write_known_data(KNOWN_MODULES, f'{ROOT_DIR}/tests/known-modules.json')
 
 _generate_knowns('rack')
 cache_operations.write_known_data(KNOWN_RACKS, f'{ROOT_DIR}/tests/known-racks.json')

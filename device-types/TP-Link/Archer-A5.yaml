@@ -1,0 +1,28 @@
+---
+manufacturer: TP-Link
+model: Archer A5
+slug: tp-link-archer-a5
+u_height: 0
+is_full_depth: false
+airflow: passive
+weight: 0.3
+weight_unit: kg
+power-ports:
+  - name: PS1
+    type: dc-terminal
+    maximum_draw: 7
+interfaces:
+  - name: wan
+    type: 100base-tx
+  - name: lan1
+    type: 100base-tx
+  - name: lan2
+    type: 100base-tx
+  - name: lan3
+    type: 100base-tx
+  - name: lan4
+    type: 100base-tx
+  - name: wlan0
+    type: ieee802.11n
+  - name: wlan1
+    type: ieee802.11ac

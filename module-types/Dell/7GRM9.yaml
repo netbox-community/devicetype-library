@@ -1,0 +1,20 @@
+---
+manufacturer: Dell
+model: 7GRM9
+part_number: 7GRM9
+profile: Power supply
+attribute_data:
+  wattage: 3200
+  hot_swappable: true
+  input_current: AC
+  input_voltage: 277
+module_bay_types:
+  - PowerEdge 15G/16G 86mm PSU
+description: 3200W 80+ Titanium 277 VAC / 336 VDC 86mm power supply
+comments: |
+  Supported input: 277 VAC, 13 A, or 336 VDC, 11.5 A. Profile input_voltage records 277 VAC as a reference value.
+  Manufacturer model L3200E-S0. Only available in North America.
+power-ports:
+  - name: '{module}'
+    type: saf-d-grid
+    maximum_draw: 3200

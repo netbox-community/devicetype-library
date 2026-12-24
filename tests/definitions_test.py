@@ -1,7 +1,7 @@
-from tests.test_configuration import COMPONENT_TYPES, IMAGE_FILETYPES, SCHEMAS, SCHEMAS_BASEPATH, KNOWN_SLUGS, ROOT_DIR, USE_LOCAL_KNOWN_SLUGS, NETBOX_DT_LIBRARY_URL, KNOWN_MODULES, USE_UPSTREAM_DIFF, PRECOMMIT_ALL_SWITCHES
+from tests.test_configuration import COMPONENT_TYPES, IMAGE_FILETYPES, SCHEMAS, SCHEMAS_BASEPATH, KNOWN_SLUGS, ROOT_DIR, USE_LOCAL_KNOWN_SLUGS, NETBOX_DT_LIBRARY_URL, USE_UPSTREAM_DIFF, PRECOMMIT_ALL_SWITCHES
 from tests import cache_operations
 from tests.yaml_loader import DecimalSafeLoader
-from tests.device_types import DeviceType, ModuleType, RackType, ModuleBayType, verify_filename, validate_components
+from tests.device_types import DeviceType, ModuleType, RackType, ModuleBayType, slugify, verify_filename, validate_components
 import decimal
 import glob
 import json
@@ -66,8 +66,8 @@ def _get_diff_from_upstream():
 
     upstream = repo.remotes.upstream
     upstream.fetch()
-    changes = upstream.refs.master.commit.diff(repo.head)
-    changes = changes + repo.index.diff("HEAD")
+    # Compare upstream to the index, which holds both committed and staged changes
+    changes = upstream.refs.master.commit.diff()
 
     for path, schema in SCHEMAS:
         # Initialize the schema
@@ -133,8 +133,8 @@ def _get_module_image_files():
     upstream = repo.remotes.upstream
     upstream.fetch()
 
-    changes = upstream.refs.master.commit.diff(repo.head)
-    changes = changes + repo.index.diff("HEAD")
+    # Compare upstream to the index, which holds both committed and staged changes
+    changes = upstream.refs.master.commit.diff()
 
     CHANGE_TYPE_LIST = ['A', 'R', 'M', 'T']
 
@@ -183,7 +183,6 @@ else:
 
 if USE_LOCAL_KNOWN_SLUGS:
     KNOWN_SLUGS = cache_operations.read_known_data(f'{ROOT_DIR}/tests/known-slugs.json')
-    KNOWN_MODULES = cache_operations.read_known_data(f'{ROOT_DIR}/tests/known-modules.json')
     KNOWN_RACKS = cache_operations.read_known_data(f'{ROOT_DIR}/tests/known-racks.json')
 else:
     clone_kwargs = {
@@ -198,7 +197,6 @@ else:
     :
         repo.git.checkout('HEAD', 'tests/*.json')
         KNOWN_SLUGS = cache_operations.read_known_data(f'{repo.working_dir}/tests/known-slugs.json')
-        KNOWN_MODULES = cache_operations.read_known_data(f'{repo.working_dir}/tests/known-modules.json')
         KNOWN_RACKS = cache_operations.read_known_data(f'{repo.working_dir}/tests/known-racks.json')
 
 SCHEMA_REGISTRY = _generate_schema_registry()
@@ -214,26 +212,88 @@ for bay_type_file in glob.glob('module-bay-types/**/*.y*ml', recursive=True):
     # NetBox scopes slugs per manufacturer; no manufacturer is its own scope
     MODULE_BAY_TYPE_SLUGS.setdefault((bay_type.get('manufacturer'), bay_type['slug']), []).append(bay_type_file)
 
-@pytest.mark.parametrize(('file_path', 'manufacturer', 'expected'), [
-    ('module-bay-types/Generic/sfp-plus.yaml', None, True),
-    ('module-bay-types/Generic/SFP-PLUS.yaml', None, True),
-    ('module-bay-types/Generic/SFP+.yaml', None, False),
-    ('module-bay-types/Generic/sfp-plus.yaml', 'Generic', False),
-    ('module-bay-types/Generic/sfp-plus.yaml', 'Juniper', False),
-    ('module-bay-types/sfp-plus.yaml', None, False),
-    ('module-bay-types/Juniper/SFP+.yaml', 'Juniper', True),
-    ('module-bay-types/Juniper/sfp-plus.yaml', 'Juniper', False),
-    ('module-bay-types/Juniper/SFP+.yaml', None, False),
-    ('module-bay-types/Juniper/SFP+.yaml', 'Other', False),
-    ('module-bay-types/juniper/SFP+.yaml', 'Juniper', False),
-    ('module-bay-types/Other/Juniper/SFP+.yaml', 'Juniper', False),
+# NetBox requires a module type's model to be unique per manufacturer. A file can be named for either
+# its model or its part number, so the same module could be added twice under different file names.
+# Built from every file in the tree, so a PR that adds a duplicate fails, not only later edits.
+MODULE_TYPE_MODELS = {}
+for module_file in glob.glob('module-types/**/*.y*ml', recursive=True):
+    with open(module_file) as f:
+        try:
+            module = yaml.load(f, Loader=getattr(yaml, 'CSafeLoader', yaml.SafeLoader))
+        except yaml.YAMLError:
+            continue  # reported by test_definitions
+    if isinstance(module, dict) and isinstance(module.get('model'), str):
+        MODULE_TYPE_MODELS.setdefault((module.get('manufacturer'), module['model'].casefold()), []).append(module_file)
+
+@pytest.mark.parametrize(('text', 'expected'), [
+    ('MX304-PSU', 'mx304-psu'),
+    ('R760 Riser 1', 'r760-riser-1'),
+    ('BigTwin M.2 carrier', 'bigtwin-m-2-carrier'),
+    ('M.2 2280 M-key', 'm-2-2280-m-key'),
+    ('SFP+', 'sfp-plus'),
+    # MikroTik model names
+    ('CCR1009-7G-1C-1S+', 'ccr1009-7g-1c-1s-plus'),
+    ('CCR1016-12S-1S+-r2', 'ccr1016-12s-1s-plus-r2'),
+    ('CRS326-4C+20G+2Q+RM', 'crs326-4c-plus-20g-plus-2q-plus-rm'),
+    ('RBLHGR&R11e-LTE6', 'rblhgr-and-r11e-lte6'),
+    ('RB5009/L009 rackmount kit K-79', 'rb5009-l009-rackmount-kit-k-79'),
+    ('Card (rev 2)', 'card-rev-2'),
+    ('-Model--', 'model'),
 ])
-def test_module_bay_type_filename(file_path, manufacturer, expected):
-    definition = {'name': 'SFP+', 'slug': 'sfp-plus'}
-    if manufacturer is not None:
-        definition['manufacturer'] = manufacturer
+def test_slugify(text, expected):
+    assert slugify(text) == expected
+
+SFP_PLUS = {'name': 'SFP+', 'slug': 'sfp-plus'}
+M2_2280_M = {'name': 'M.2 2280 M-key', 'slug': 'm-2-2280-m-key'}
+MX304_PSU = {'name': 'MX304-PSU', 'slug': 'juniper-mx304-psu', 'manufacturer': 'Juniper'}
+R760_RISER_1 = {'name': 'R760 Riser 1', 'slug': 'dell-r760-riser-1', 'manufacturer': 'Dell'}
+BIGTWIN_M2 = {'name': 'BigTwin M.2 carrier', 'slug': 'supermicro-bigtwin-m-2-carrier', 'manufacturer': 'Supermicro'}
+
+@pytest.mark.parametrize(('file_path', 'definition', 'expected'), [
+    # Generic bay types: no manufacturer, in the Generic folder, file named for the slugified name
+    ('module-bay-types/Generic/sfp-plus.yaml', SFP_PLUS, True),
+    ('module-bay-types/Generic/SFP-PLUS.yaml', SFP_PLUS, True),
+    ('module-bay-types/Generic/SFP+.yaml', SFP_PLUS, False),
+    ('module-bay-types/sfp-plus.yaml', SFP_PLUS, False),
+    ('module-bay-types/Generic/sfp-plus.yaml', {**SFP_PLUS, 'manufacturer': 'Generic'}, False),
+    ('module-bay-types/Generic/mx304-psu.yaml', MX304_PSU, False),
+    ('module-bay-types/Generic/m-2-2280-m-key.yaml', M2_2280_M, True),
+    ('module-bay-types/Generic/m2-2280-m-key.yaml', M2_2280_M, False),
+    # Manufacturer bay types: in the manufacturer's folder, file named for the slugified name
+    ('module-bay-types/Juniper/MX304-PSU.yaml', MX304_PSU, True),
+    ('module-bay-types/Juniper/mx304-psu.yaml', MX304_PSU, True),
+    ('module-bay-types/Juniper/juniper-mx304-psu.yaml', MX304_PSU, False),
+    ('module-bay-types/Juniper/MX304-PSU.yaml', {**MX304_PSU, 'manufacturer': None}, False),
+    ('module-bay-types/Juniper/MX304-PSU.yaml', {**MX304_PSU, 'manufacturer': 'Other'}, False),
+    ('module-bay-types/juniper/MX304-PSU.yaml', MX304_PSU, False),
+    ('module-bay-types/Other/Juniper/MX304-PSU.yaml', MX304_PSU, False),
+    ('module-bay-types/Dell/R760-Riser-1.yaml', R760_RISER_1, True),
+    ('module-bay-types/Dell/r760-riser-1.yaml', R760_RISER_1, True),
+    ('module-bay-types/Dell/R760 Riser 1.yaml', R760_RISER_1, False),
+    ('module-bay-types/Dell/R760-Riser1.yaml', R760_RISER_1, False),
+    ('module-bay-types/Supermicro/BigTwin-M-2-carrier.yaml', BIGTWIN_M2, True),
+    ('module-bay-types/Supermicro/BigTwin-M.2-carrier.yaml', BIGTWIN_M2, False),
+])
+def test_module_bay_type_filename(file_path, definition, expected):
     bay_type = ModuleBayType(definition, file_path, 'A')
-    assert verify_filename(bay_type, None) == expected
+    assert verify_filename(bay_type) == expected
+
+@pytest.mark.parametrize(('definition', 'expected'), [
+    (SFP_PLUS, True),
+    (M2_2280_M, True),
+    ({**M2_2280_M, 'slug': 'm2-2280-m-key'}, False),
+    ({**SFP_PLUS, 'slug': 'sfpp'}, False),
+    (MX304_PSU, True),
+    (R760_RISER_1, True),
+    (BIGTWIN_M2, True),
+    ({**MX304_PSU, 'slug': 'mx304-psu'}, False),
+    ({**MX304_PSU, 'slug': 'juniper-mx304-power'}, False),
+    ({**MX304_PSU, 'manufacturer': 'Palo Alto Networks', 'slug': 'palo-alto-networks-mx304-psu'}, True),
+    ({**MX304_PSU, 'manufacturer': 'Palo Alto Networks'}, False),
+])
+def test_module_bay_type_slug(definition, expected):
+    bay_type = ModuleBayType(definition, 'module-bay-types/Generic/x.yaml', 'A')
+    assert bay_type.verify_slug() == expected
 
 @pytest.mark.parametrize(('file_path', 'schema', 'change_type'), definition_files)
 def test_definitions(file_path, schema, change_type):
@@ -419,12 +479,20 @@ def test_definitions(file_path, schema, change_type):
     if this_device.isDevice:
         assert this_device.verify_slug(KNOWN_SLUGS), pytest.fail(this_device.failureMessage, False)
 
+    if isinstance(this_device, ModuleBayType):
+        assert this_device.verify_slug(), pytest.fail(this_device.failureMessage, False)
+
     if isinstance(this_device, ModuleBayType) and len(MODULE_BAY_TYPE_SLUGS[(this_device.manufacturer, this_device.slug)]) > 1:
         duplicates = ", ".join(sorted(MODULE_BAY_TYPE_SLUGS[(this_device.manufacturer, this_device.slug)]))
         pytest.fail(f'{file_path} has a duplicate slug "{this_device.slug}": {duplicates}', False)
 
+    if isinstance(this_device, ModuleType):
+        duplicates = MODULE_TYPE_MODELS.get((this_device.manufacturer, this_device.model.casefold()), [])
+        if len(duplicates) > 1:
+            pytest.fail(f'{file_path} has a duplicate model "{this_device.model}": {", ".join(sorted(duplicates))}', False)
+
     # Verify the filename is valid. Must either be the model or part_number.
-    assert verify_filename(this_device, (KNOWN_MODULES if not this_device.isDevice else None)), pytest.fail(this_device.failureMessage, False)
+    assert verify_filename(this_device), pytest.fail(this_device.failureMessage, False)
 
     # Check for duplicate components within the definition
     assert validate_components(COMPONENT_TYPES, this_device), pytest.fail(this_device.failureMessage, False)

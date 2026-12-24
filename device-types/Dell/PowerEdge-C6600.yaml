@@ -1,0 +1,45 @@
+---
+manufacturer: Dell
+model: PowerEdge C6600
+slug: dell-poweredge-c6600
+u_height: 2
+is_full_depth: true
+subdevice_role: parent
+front_image: true
+rear_image: true
+airflow: front-to-rear
+weight: 16
+weight_unit: kg
+comments: |
+  [Dell C6620 Spec Sheet](https://i.dell.com/sites/csdocuments/Merchandizing_Documents/en/us/poweredge-c6620-spec-sheet.pdf)
+
+  The front image shows the 16 x 2.5-inch drive configuration. The rear image shows air-cooled C6620 sleds and
+  2800 W power supplies.
+
+  Weight is an estimate for the empty chassis.
+
+  Drive bays come from the backplane module. They are named for the sled they connect to, using the numbering in the
+  C6600 manual.
+device-bays:
+  - name: '1'
+    label: Sled 1
+  - name: '2'
+    label: Sled 2
+  - name: '3'
+    label: Sled 3
+  - name: '4'
+    label: Sled 4
+module-bays:
+  - name: PSU 1
+    position: '1'
+    module_bay_types:
+      - PowerEdge 15G/16G 86mm PSU
+  - name: PSU 2
+    position: '2'
+    module_bay_types:
+      - PowerEdge 15G/16G 86mm PSU
+  - name: Front backplane
+    position: BP
+    description: Empty in the diskless configuration
+    module_bay_types:
+      - C6600 front backplane
