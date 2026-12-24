@@ -1,0 +1,19 @@
+---
+manufacturer: Anpviz
+model: IPC-D3B83W-AISP
+slug: anpviz-ipc-d3b83w-aisp
+part_number: IPC-D3B83W-AISP
+u_height: 0
+is_full_depth: false
+airflow: passive
+interfaces:
+  - name: eth0
+    type: 100base-tx
+    poe_mode: pd
+    poe_type: type1-ieee802.3af
+power-ports:
+  - name: DC IN
+    type: dc-terminal
+    description: 12V DC
+comments: >
+  [Anpviz IPC-D3B83W-AISP product page](https://anpviz.com/pages/catalog-download)

@@ -1,0 +1,217 @@
+---
+manufacturer: NetApp
+model: AFF C80 Chassis
+slug: netapp-aff-c80-chassis
+description: AFF C80 HA System Chassis
+u_height: 4
+is_full_depth: true
+subdevice_role: parent
+front_image: true
+rear_image: true
+airflow: front-to-rear
+weight: 73.5
+weight_unit: kg
+comments: |
+  NetApp AFF C80 4U chassis with two hot-swappable controllers and 48 internal NVMe SSD slots.
+  The power supplies install in the controllers, so the chassis has no power inlet nor PSU module bay. See AFF C80 Controller.
+  The I/O cards in the rear image are an example configuration.
+  Specifications: https://docs.netapp.com/us-en/ontap-systems/c80/overview.html
+is_powered: false
+device-bays:
+  - name: controller-a
+    description: Controller A
+  - name: controller-b
+    description: Controller B
+module-bays:
+  - name: Drive 0
+    position: '0'
+    module_bay_types:
+      - U.2
+  - name: Drive 1
+    position: '1'
+    module_bay_types:
+      - U.2
+  - name: Drive 2
+    position: '2'
+    module_bay_types:
+      - U.2
+  - name: Drive 3
+    position: '3'
+    module_bay_types:
+      - U.2
+  - name: Drive 4
+    position: '4'
+    module_bay_types:
+      - U.2
+  - name: Drive 5
+    position: '5'
+    module_bay_types:
+      - U.2
+  - name: Drive 6
+    position: '6'
+    module_bay_types:
+      - U.2
+  - name: Drive 7
+    position: '7'
+    module_bay_types:
+      - U.2
+  - name: Drive 8
+    position: '8'
+    module_bay_types:
+      - U.2
+  - name: Drive 9
+    position: '9'
+    module_bay_types:
+      - U.2
+  - name: Drive 10
+    position: '10'
+    module_bay_types:
+      - U.2
+  - name: Drive 11
+    position: '11'
+    module_bay_types:
+      - U.2
+  - name: Drive 12
+    position: '12'
+    module_bay_types:
+      - U.2
+  - name: Drive 13
+    position: '13'
+    module_bay_types:
+      - U.2
+  - name: Drive 14
+    position: '14'
+    module_bay_types:
+      - U.2
+  - name: Drive 15
+    position: '15'
+    module_bay_types:
+      - U.2
+  - name: Drive 16
+    position: '16'
+    module_bay_types:
+      - U.2
+  - name: Drive 17
+    position: '17'
+    module_bay_types:
+      - U.2
+  - name: Drive 18
+    position: '18'
+    module_bay_types:
+      - U.2
+  - name: Drive 19
+    position: '19'
+    module_bay_types:
+      - U.2
+  - name: Drive 20
+    position: '20'
+    module_bay_types:
+      - U.2
+  - name: Drive 21
+    position: '21'
+    module_bay_types:
+      - U.2
+  - name: Drive 22
+    position: '22'
+    module_bay_types:
+      - U.2
+  - name: Drive 23
+    position: '23'
+    module_bay_types:
+      - U.2
+  - name: Drive 24
+    position: '24'
+    module_bay_types:
+      - U.2
+  - name: Drive 25
+    position: '25'
+    module_bay_types:
+      - U.2
+  - name: Drive 26
+    position: '26'
+    module_bay_types:
+      - U.2
+  - name: Drive 27
+    position: '27'
+    module_bay_types:
+      - U.2
+  - name: Drive 28
+    position: '28'
+    module_bay_types:
+      - U.2
+  - name: Drive 29
+    position: '29'
+    module_bay_types:
+      - U.2
+  - name: Drive 30
+    position: '30'
+    module_bay_types:
+      - U.2
+  - name: Drive 31
+    position: '31'
+    module_bay_types:
+      - U.2
+  - name: Drive 32
+    position: '32'
+    module_bay_types:
+      - U.2
+  - name: Drive 33
+    position: '33'
+    module_bay_types:
+      - U.2
+  - name: Drive 34
+    position: '34'
+    module_bay_types:
+      - U.2
+  - name: Drive 35
+    position: '35'
+    module_bay_types:
+      - U.2
+  - name: Drive 36
+    position: '36'
+    module_bay_types:
+      - U.2
+  - name: Drive 37
+    position: '37'
+    module_bay_types:
+      - U.2
+  - name: Drive 38
+    position: '38'
+    module_bay_types:
+      - U.2
+  - name: Drive 39
+    position: '39'
+    module_bay_types:
+      - U.2
+  - name: Drive 40
+    position: '40'
+    module_bay_types:
+      - U.2
+  - name: Drive 41
+    position: '41'
+    module_bay_types:
+      - U.2
+  - name: Drive 42
+    position: '42'
+    module_bay_types:
+      - U.2
+  - name: Drive 43
+    position: '43'
+    module_bay_types:
+      - U.2
+  - name: Drive 44
+    position: '44'
+    module_bay_types:
+      - U.2
+  - name: Drive 45
+    position: '45'
+    module_bay_types:
+      - U.2
+  - name: Drive 46
+    position: '46'
+    module_bay_types:
+      - U.2
+  - name: Drive 47
+    position: '47'
+    module_bay_types:
+      - U.2
