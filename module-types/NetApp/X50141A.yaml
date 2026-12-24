@@ -1,0 +1,28 @@
+---
+manufacturer: NetApp
+model: X50141A
+part_number: X50141A
+description: IO Module,4PT,64Gb FC,Target
+module_bay_types:
+  - X50 I/O Module
+module-bays:
+  - name: Transceiver bay {module}a
+    position: '{module}a'
+    module_bay_types:
+      - SFP28
+      - SFP56
+  - name: Transceiver bay {module}b
+    position: '{module}b'
+    module_bay_types:
+      - SFP28
+      - SFP56
+  - name: Transceiver bay {module}c
+    position: '{module}c'
+    module_bay_types:
+      - SFP28
+      - SFP56
+  - name: Transceiver bay {module}d
+    position: '{module}d'
+    module_bay_types:
+      - SFP28
+      - SFP56
