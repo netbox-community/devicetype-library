@@ -2,7 +2,15 @@
 manufacturer: Dell
 model: M63JN
 part_number: M63JN
-comments: Dell PowerEdge 15G (R650 R6525 R750 R7525) 2400W 80+ Platinum 86mm AC Power Supply
+profile: Power supply
+attribute_data:
+  wattage: 2400
+  hot_swappable: true
+  input_current: AC
+  input_voltage: 240
+module_bay_types:
+  - PowerEdge 15G/16G 86mm PSU
+comments: Dell PowerEdge 15G (R650 R6525 R750 R7525) and 16G (C6600) 2400W 80+ Platinum 86mm AC Power Supply
 power-ports:
   - name: '{module}-pwr0'
     type: iec-60320-c20

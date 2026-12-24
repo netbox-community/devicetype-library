@@ -1,0 +1,29 @@
+---
+manufacturer: Xerox
+model: C303a
+slug: xerox-c303a
+u_height: 0
+is_full_depth: false
+weight: 19.8
+weight_unit: kg
+comments: |
+  [Product specifications](https://www.xerox.com/en-us/office/multifunction-printers/xerox-c303a-multifunction-printer/specifications)
+  [Detailed specifications](https://www.office.xerox.com/latest/C30SS-01U.PDF)
+  [Printer ports and socket](https://www.xerox.com/technical_product_documentation/Xerox_C245_C255_C303/User_Guide/en_US/GUID-1be06017-6dbb-45cf-b05f-544d2be36bad-en.html)
+
+  Desktop color multifunction printer with a front USB 2.0 Type-A host port.
+  Allocated power draw is the average simplex printing consumption.
+power-ports:
+  - name: PSU
+    type: iec-60320-c14
+    allocated_draw: 436
+interfaces:
+  - name: eth
+    type: 1000base-t
+  - name: wifi
+    type: ieee802.11ac
+rear-ports:
+  - name: USB
+    type: usb-b
+    positions: 1
+    description: Rear Hi-Speed USB 2.0 printer port

@@ -1,0 +1,23 @@
+---
+manufacturer: Cisco
+model: C9350-NM-8M
+part_number: C9350-NM-8M
+description: Cisco C9350 8-port multigigabit copper network module
+comments: '[Cisco C9350 Hardware Installation Guide](https://www.cisco.com/c/en/us/td/docs/switches/lan/cisco9350/hig/c9350-smart-hig/install-a-switch/installing-a-network-module-on-the-switch.html)'
+interfaces:
+  - name: TenGigabitEthernet{vc_position:1}/{module}/1
+    type: 10gbase-t
+  - name: TenGigabitEthernet{vc_position:1}/{module}/2
+    type: 10gbase-t
+  - name: TenGigabitEthernet{vc_position:1}/{module}/3
+    type: 10gbase-t
+  - name: TenGigabitEthernet{vc_position:1}/{module}/4
+    type: 10gbase-t
+  - name: TenGigabitEthernet{vc_position:1}/{module}/5
+    type: 10gbase-t
+  - name: TenGigabitEthernet{vc_position:1}/{module}/6
+    type: 10gbase-t
+  - name: TenGigabitEthernet{vc_position:1}/{module}/7
+    type: 10gbase-t
+  - name: TenGigabitEthernet{vc_position:1}/{module}/8
+    type: 10gbase-t

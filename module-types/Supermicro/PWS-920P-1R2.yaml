@@ -1,0 +1,17 @@
+---
+profile: Power supply
+manufacturer: Supermicro
+model: PWS-920P-1R2
+description: 'Voltage / Current: 100-127Vac / 11A - 8.5A 200-240Vac / 5.5A - 4.5A 200-240Vdc 5.5A - 4.5A (CCC only)'
+airflow: front-to-rear
+attribute_data:
+  wattage: 920
+  hot_swappable: true
+  input_current: AC
+  input_voltage: 230
+comments: See [Detailed Specification](https://store.supermicro.com/920w-1u-pws-920p-1r2.html).
+module_bay_types: []
+power-ports:
+  - name: PSU{module}
+    type: iec-60320-c14
+    maximum_draw: 920

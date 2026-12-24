@@ -1,0 +1,19 @@
+---
+manufacturer: Anpviz
+model: PTZIP2A80WD-SU
+slug: anpviz-ptzip2a80wd-su
+part_number: PTZIP2A80WD-SU
+u_height: 0
+is_full_depth: false
+airflow: passive
+interfaces:
+  - name: eth0
+    type: 100base-tx
+    poe_mode: pd
+    poe_type: type1-ieee802.3af
+power-ports:
+  - name: DC IN
+    type: dc-terminal
+    description: 12V DC
+comments: >
+  [Anpviz PTZIP2A80WD-SU product page](https://anpviz.com/pages/catalog-download)

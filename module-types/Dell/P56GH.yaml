@@ -1,0 +1,19 @@
+---
+manufacturer: Dell
+model: P56GH
+part_number: P56GH
+profile: Power supply
+attribute_data:
+  wattage: 2800
+  hot_swappable: true
+  input_current: AC
+  input_voltage: 240
+module_bay_types:
+  - PowerEdge 15G/16G 86mm PSU
+description: 2800W 80+ Titanium mixed-mode 86mm power supply
+comments: |
+  Supported input: 200-240 VAC, 15.6 A, or 240 VDC, 13.6 A. Profile input_voltage records 240 VAC as a reference value.
+power-ports:
+  - name: '{module}'
+    type: iec-60320-c22
+    maximum_draw: 2800
