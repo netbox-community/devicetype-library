@@ -1,0 +1,29 @@
+---
+manufacturer: NetApp
+model: X50144A
+part_number: X50144A
+description: IO Module,4PT,64Gb Secure FC,Target
+module_bay_types:
+  - X50 I/O Module
+comments: '[Supported platforms and ONTAP versions](https://kb.netapp.com/on-prem/ontap/OHW/OHW-KBs/Minimum_ONTAP_version_to_support_secure_FC_HBA)'
+module-bays:
+  - name: Transceiver bay {module}a
+    position: '{module}a'
+    module_bay_types:
+      - SFP28
+      - SFP56
+  - name: Transceiver bay {module}b
+    position: '{module}b'
+    module_bay_types:
+      - SFP28
+      - SFP56
+  - name: Transceiver bay {module}c
+    position: '{module}c'
+    module_bay_types:
+      - SFP28
+      - SFP56
+  - name: Transceiver bay {module}d
+    position: '{module}d'
+    module_bay_types:
+      - SFP28
+      - SFP56

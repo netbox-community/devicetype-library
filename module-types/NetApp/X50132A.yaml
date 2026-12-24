@@ -1,0 +1,17 @@
+---
+manufacturer: NetApp
+model: X50132A
+part_number: X50132A
+description: IO Module,2PT,100GbE,iWARP
+module_bay_types:
+  - X50 I/O Module
+comments: Used for MetroCluster IP. [Supported platforms and slots](https://docs.netapp.com/us-en/ontap-metrocluster/install-ip/concept_required_mcc_ip_components_and_naming_guidelines_mcc_ip.html)
+module-bays:
+  - name: Transceiver bay e{module}a
+    position: e{module}a
+    module_bay_types:
+      - QSFP28
+  - name: Transceiver bay e{module}b
+    position: e{module}b
+    module_bay_types:
+      - QSFP28
