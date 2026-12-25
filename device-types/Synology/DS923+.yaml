@@ -1,0 +1,24 @@
+---
+manufacturer: Synology
+model: DS923+
+slug: synology-ds923-plus
+part_number: DS923+
+u_height: 0
+comments: '[Synology DS923+ DataSheet](https://global.synologydownload.com/download/Document/Hardware/DataSheet/DiskStation/23-year/DS923%2B/enu/Synology_DS923%2B_Data_Sheet_enu.pdf)'
+is_full_depth: false
+airflow: front-to-rear
+weight: 2.24
+weight_unit: kg
+power-ports:
+  - name: PSU
+    type: dc-terminal
+    maximum_draw: 100
+    allocated_draw: 36
+interfaces:
+  - name: LAN 1
+    type: 1000base-t
+  - name: LAN 2
+    type: 1000base-t
+  - name: Lan 3
+    type: 10Gbase-t
+    description: 'One 10GbE Rj-45 port can be added to the DS923+ with Synology E10G22-T1-Mini Network Upgrade Module.'
