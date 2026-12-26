@@ -1,0 +1,23 @@
+---
+manufacturer: Cisco
+model: IEM-3500-4MU
+part_number: IEM-3500-4MU
+description: Cisco IE3500 4-port 2.5 Gigabit 4PPoE expansion module
+comments: '[Cisco IE3500 data sheet](https://www.cisco.com/c/en/us/products/collateral/networking/industrial-switches/ie3500-rugged-series/ie3500-rugged-series-ds.html); [Interface characteristics](https://www.cisco.com/c/en/us/td/docs/IIOT/switches/ie35xx/sw-config-guide/26-1-1/ie3500-262x-cg/configuring_interface_characteristics.pdf#page=8)'
+interfaces:
+  - name: TwoGigabitEthernet{module}/1
+    type: 2.5gbase-t
+    poe_mode: pse
+    poe_type: type4-ieee802.3bt
+  - name: TwoGigabitEthernet{module}/2
+    type: 2.5gbase-t
+    poe_mode: pse
+    poe_type: type4-ieee802.3bt
+  - name: TwoGigabitEthernet{module}/3
+    type: 2.5gbase-t
+    poe_mode: pse
+    poe_type: type4-ieee802.3bt
+  - name: TwoGigabitEthernet{module}/4
+    type: 2.5gbase-t
+    poe_mode: pse
+    poe_type: type4-ieee802.3bt
