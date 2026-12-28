@@ -1,0 +1,36 @@
+---
+manufacturer: Dell
+model: OptiPlex 7070 Micro
+slug: dell-optiplex-7070-micro
+u_height: 0
+is_full_depth: false
+airflow: front-to-rear
+weight: 1.18
+weight_unit: kg
+comments: |-
+  [Dell service manual](https://www.dell.com/support/manuals/en-us/optiplex-7070-micro/opti7070_micro_service_manual/)
+  and [chassis weight](https://www.dell.com/support/manuals/en-us/optiplex-7070-micro/opti7070_micro_setup_specs/physical-specifications?guid=guid-365a9ea8-743a-4829-8b36-8c6a6242ee3a&lang=en-us).
+  [Chassis and cooling assembly photographs](https://www.servethehome.com/dell-optiplex-7070-micro-project-tinyminimicro-guide-and-review/)
+  show the vented front bezel and the blower duct leading through the heatsink to the rear grille.
+interfaces:
+  - name: LAN
+    type: 1000base-t
+module-bays:
+  - name: CPU
+    position: CPU
+    description: LGA1151 socket
+  - name: DIMM1
+    position: DIMM1
+    description: DDR4 SO-DIMM
+  - name: DIMM2
+    position: DIMM2
+    description: DDR4 SO-DIMM
+  - name: M.2 SSD
+    position: M.2 SSD
+    description: PCIe storage, 2230 or 2280
+  - name: M.2 WLAN
+    position: M.2 WLAN
+    description: 2230 wireless card
+  - name: HDD
+    position: HDD
+    description: 2.5-inch SATA drive carrier

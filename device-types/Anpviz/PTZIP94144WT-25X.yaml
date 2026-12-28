@@ -1,0 +1,23 @@
+---
+manufacturer: Anpviz
+model: PTZIP94144WT-25X
+slug: anpviz-ptzip94144wt-25x
+part_number: PTZIP94144WT-25X
+u_height: 0
+is_full_depth: false
+airflow: passive
+interfaces:
+  - name: eth0
+    type: 100base-tx
+    poe_mode: pd
+    poe_type: type2-ieee802.3at
+power-ports:
+  - name: DC IN
+    type: dc-terminal
+    description: 12V DC
+module-bays:
+  - name: microSD
+    position: microSD
+    description: up to 512 GB
+comments: >
+  [Anpviz PTZIP94144WT-25X product page](https://anpviz.com/pages/catalog-download)

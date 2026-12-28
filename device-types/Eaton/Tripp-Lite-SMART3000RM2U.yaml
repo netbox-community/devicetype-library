@@ -1,0 +1,51 @@
+---
+manufacturer: Eaton
+model: Tripp Lite SMART3000RM2U
+slug: eaton-tripp-lite-smart3000rm2u
+part_number: SMART3000RM2U
+u_height: 2
+is_full_depth: true
+front_image: true
+rear_image: true
+weight: 33.79
+weight_unit: kg
+comments: |
+  [Datasheet](https://assets.tripplite.com/product-pdfs/en/smart3000rm2u.pdf)
+
+  Refreshed model, 120 V, 3000 VA / 3000 W, internal battery only.
+  The rear RJ45 is for battery detection, not Ethernet. Network management needs the optional WEBCARDLXE card.
+console-ports:
+  - name: RS232
+    type: de-9
+  - name: USB
+    type: usb-b
+power-ports:
+  - name: AC Input
+    type: nema-l5-30p
+    maximum_draw: 2880
+power-outlets:
+  - name: Outlet 1
+    type: nema-5-20r
+    power_port: AC Input
+  - name: Outlet 2
+    type: nema-5-20r
+    power_port: AC Input
+  - name: Outlet 3
+    type: nema-5-20r
+    power_port: AC Input
+  - name: Outlet 4
+    type: nema-5-20r
+    power_port: AC Input
+  - name: Outlet 5
+    type: nema-5-20r
+    power_port: AC Input
+  - name: Outlet 6
+    type: nema-5-20r
+    power_port: AC Input
+  - name: Outlet 7
+    type: nema-l5-30r
+    power_port: AC Input
+module-bays:
+  - name: Network Card Slot
+    position: '1'
+    description: Optional WEBCARDLXE

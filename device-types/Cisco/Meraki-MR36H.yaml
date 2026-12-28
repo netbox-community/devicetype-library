@@ -1,0 +1,53 @@
+---
+manufacturer: Cisco
+model: Meraki MR36H
+slug: cisco-meraki-mr36h
+part_number: MR36H-HW
+u_height: 0.0
+is_full_depth: false
+airflow: passive
+weight: 492
+weight_unit: g
+comments: "- Datasheet: [https://documentation.meraki.com/MR/MR_Overview_and_Specifications/MR36H_Datasheet](https://documentation.meraki.com/MR/MR_Overview_and_Specifications/MR36H_Datasheet)\r\
+  \n- Installation Guide: [https://documentation.meraki.com/Wireless/Install_and_Get_Started/Installation_Guides/MR36H_Installation_Guide](https://documentation.meraki.com/Wireless/Install_and_Get_Started/Installation_Guides/MR36H_Installation_Guide)"
+interfaces:
+  - name: main
+    type: 1000base-t
+    poe_mode: pd
+    poe_type: type2-ieee802.3at
+  - name: lan1
+    label: '1'
+    type: 1000base-t
+    poe_mode: pse
+    poe_type: type1-ieee802.3af
+  - name: lan2
+    label: '2'
+    type: 1000base-t
+  - name: lan3
+    label: '3'
+    type: 1000base-t
+  - name: wlan0
+    type: ieee802.11ax
+  - name: wlan1
+    type: ieee802.11ax
+  - name: wlan2
+    type: other-wireless
+    description: WIDS/WIPS
+  - name: wlan3
+    type: ieee802.15.1
+    description: Bluetooth Scanning and Beaconing
+rear-ports:
+  - name: Passthrough (rear)
+    type: 8p8c
+    positions: 1
+    description: Non-managed passthrough, wired 1 to 1 to the front jack
+front-ports:
+  - name: Passthrough
+    type: 8p8c
+    positions: 1
+    description: Non-managed passthrough, wired 1 to 1 to the rear jack
+port-mappings:
+  - front_port: Passthrough
+    front_port_position: 1
+    rear_port: Passthrough (rear)
+    rear_port_position: 1
