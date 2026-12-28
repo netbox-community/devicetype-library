@@ -1,0 +1,28 @@
+---
+manufacturer: Genexis
+model: Pulse EX400
+slug: genexis-pulse-ex400
+part_number: Pulse EX400
+u_height: 0
+weight: 190
+weight_unit: g
+is_full_depth: false
+airflow: passive
+comments: '[Genexis Pulse EX400 Datasheet](https://genexis.eu/wp-content/uploads/2024/11/Pulse-EX400-Datasheet-v2.5-EN.pdf)'
+power-ports:
+  - name: Power
+    type: dc-terminal
+    maximum_draw: 24
+interfaces:
+  - name: WAN
+    label: WAN
+    type: 1000base-t
+  - name: LAN
+    label: LAN
+    type: 1000base-t
+  - name: WiFi 5GHz
+    type: ieee802.11ac
+    description: 5ghz
+  - name: WiFi 2.4GHz
+    type: ieee802.11n
+    description: 2.4ghz
