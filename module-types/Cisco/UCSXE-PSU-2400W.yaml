@@ -1,0 +1,11 @@
+---
+manufacturer: Cisco
+model: UCS XE9305 2400W AC Power Supply
+part_number: UCSXE-PSU-2400W
+comments: >-
+  2400 W Titanium AC PSU for UCS XE9305. 2400 W output at 200-240 VAC,
+  1300 W at 100-127 VAC. Max input 2700 VA at 230 VAC. IEC 60320 C20 inlet.
+power-ports:
+  - name: PSU{module}
+    type: iec-60320-c20
+    maximum_draw: 2700

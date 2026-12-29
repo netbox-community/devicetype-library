@@ -8,7 +8,7 @@ is_full_depth: false
 airflow: passive
 interfaces:
   - name: eth0
-    type: 100base-tx
+    type: 1000base-t
     description: max 36 W
 power-ports:
   - name: AC

@@ -12,9 +12,12 @@ comments: |
   G6 Monitored Input (MI) PDU, label model PP11032-0016
   1-Phase, 32A, 230V, IEC 60309 2P+E 6h 32A (IP44) inlet, 7.4 kVA
   36x C13 + 6x C19 outlets in 2 color-coded banks of 21 outlets, one circuit breaker per bank (B1 L-N, B2 L-N).
-  B1 is the lower bank (inlet end), B2 the upper bank. Each bank has 18x C13 with 3x C19 at its top end.
+  B1 is the lower bank (inlet end, black), B2 the upper bank (grey). Each bank has three blocks of 6x C13
+  (staggered in two columns) with 3x C19 at its top end. The controller sits between B1 and B2.
   Outlets carry no printed numbers. Numbering used here: bank by bank from B1, bottom to top,
   outlets 1-21 = B1 (C19: 19-21), outlets 22-42 = B2 (C19: 40-42).
+  Labels B<bank>.<block>-<position>: blocks 1-3 = C13 blocks, block 4 = C19 block, each counted
+  from the bottom, e.g. Outlet 35 = B2.3-2.
   Aggregate input monitoring only. Hot-swappable controller with ETH0 (Ethernet/PDU In, primary),
   ETH1 (PDU Out, daisy chain), RJ45 serial console, USB and two sensor ports (Sensor-1, Sensor-2).
   Sources: Panduit G6 iPDU specification sheet, Panduit G6 PDU user manual v1.5 (FW 5.x), on-site photos
@@ -42,128 +45,170 @@ power-ports:
 
 power-outlets:
   - name: Outlet 1
+    label: B1.1-1
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
   - name: Outlet 2
+    label: B1.1-2
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
   - name: Outlet 3
+    label: B1.1-3
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
   - name: Outlet 4
+    label: B1.1-4
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
   - name: Outlet 5
+    label: B1.1-5
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
   - name: Outlet 6
+    label: B1.1-6
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
   - name: Outlet 7
+    label: B1.2-1
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
   - name: Outlet 8
+    label: B1.2-2
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
   - name: Outlet 9
+    label: B1.2-3
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
   - name: Outlet 10
+    label: B1.2-4
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
   - name: Outlet 11
+    label: B1.2-5
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
   - name: Outlet 12
+    label: B1.2-6
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
   - name: Outlet 13
+    label: B1.3-1
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
   - name: Outlet 14
+    label: B1.3-2
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
   - name: Outlet 15
+    label: B1.3-3
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
   - name: Outlet 16
+    label: B1.3-4
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
   - name: Outlet 17
+    label: B1.3-5
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
   - name: Outlet 18
+    label: B1.3-6
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
   - name: Outlet 19
+    label: B1.4-1
     type: iec-60320-c19
     power_port: IEC 60309 Inlet
   - name: Outlet 20
+    label: B1.4-2
     type: iec-60320-c19
     power_port: IEC 60309 Inlet
   - name: Outlet 21
+    label: B1.4-3
     type: iec-60320-c19
     power_port: IEC 60309 Inlet
   - name: Outlet 22
+    label: B2.1-1
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
   - name: Outlet 23
+    label: B2.1-2
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
   - name: Outlet 24
+    label: B2.1-3
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
   - name: Outlet 25
+    label: B2.1-4
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
   - name: Outlet 26
+    label: B2.1-5
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
   - name: Outlet 27
+    label: B2.1-6
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
   - name: Outlet 28
+    label: B2.2-1
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
   - name: Outlet 29
+    label: B2.2-2
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
   - name: Outlet 30
+    label: B2.2-3
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
   - name: Outlet 31
+    label: B2.2-4
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
   - name: Outlet 32
+    label: B2.2-5
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
   - name: Outlet 33
+    label: B2.2-6
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
   - name: Outlet 34
+    label: B2.3-1
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
   - name: Outlet 35
+    label: B2.3-2
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
   - name: Outlet 36
+    label: B2.3-3
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
   - name: Outlet 37
+    label: B2.3-4
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
   - name: Outlet 38
+    label: B2.3-5
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
   - name: Outlet 39
+    label: B2.3-6
     type: iec-60320-c13
     power_port: IEC 60309 Inlet
   - name: Outlet 40
+    label: B2.4-1
     type: iec-60320-c19
     power_port: IEC 60309 Inlet
   - name: Outlet 41
+    label: B2.4-2
     type: iec-60320-c19
     power_port: IEC 60309 Inlet
   - name: Outlet 42
+    label: B2.4-3
     type: iec-60320-c19
     power_port: IEC 60309 Inlet

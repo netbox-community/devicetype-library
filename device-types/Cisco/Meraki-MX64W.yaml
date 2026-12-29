@@ -1,0 +1,27 @@
+---
+manufacturer: Cisco
+model: Meraki MX64W
+slug: cisco-meraki-mx64w
+u_height: 0
+is_full_depth: false
+weight: 0.7
+weight_unit: kg
+comments: '[MX64 and MX65 Datasheet](https://documentation.meraki.com/SASE_and_SD-WAN/MX/Product_Information/Overviews_and_Datasheets/MX64_and_MX65_Datasheet)'
+power-ports:
+  - name: DC
+    type: dc-terminal
+    maximum_draw: 13
+    allocated_draw: 6
+interfaces:
+  - name: Internet 1
+    type: 1000base-t
+  - name: Port 2
+    type: 1000base-t
+  - name: Port 3
+    type: 1000base-t
+  - name: Port 4
+    type: 1000base-t
+  - name: Port 5
+    type: 1000base-t
+  - name: wlan0
+    type: ieee802.11ac

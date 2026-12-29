@@ -1,0 +1,19 @@
+---
+manufacturer: Anpviz
+model: IPC-B8A83BD-S
+slug: anpviz-ipc-b8a83bd-s
+part_number: IPC-B8A83BD-S
+u_height: 0
+is_full_depth: false
+airflow: passive
+interfaces:
+  - name: eth0
+    type: 100base-tx
+    poe_mode: pd
+    poe_type: type1-ieee802.3af
+power-ports:
+  - name: DC IN
+    type: dc-terminal
+    description: 12V DC
+comments: >
+  [Anpviz IPC-B8A83BD-S product page](https://anpviz.com/pages/catalog-download)

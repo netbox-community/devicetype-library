@@ -1,0 +1,22 @@
+---
+manufacturer: Geutebrueck
+model: G-Cam/ESD-4630
+slug: geutebrueck-g-cam-esd-4630
+part_number: G-Cam/ESD-4630
+u_height: 0
+is_full_depth: false
+airflow: passive
+weight: 3800
+weight_unit: g
+interfaces:
+  - name: eth0
+    type: 100base-tx
+    poe_mode: pd
+    poe_type: type3-ieee802.3bt
+    description: max 39 W
+module-bays:
+  - name: microSD
+    position: microSD
+    description: up to 128 GB
+comments: >
+  [Geutebrueck G-Cam/ESD-4630 product page](https://shop.geutebrueck.com/us_en/pdfdatasheet/1704/g-cam-esd-4630)

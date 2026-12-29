@@ -1,0 +1,27 @@
+---
+manufacturer: Geutebrueck
+model: G-Cam/EFD-3131
+slug: geutebrueck-g-cam-efd-3131
+part_number: G-Cam/EFD-3131
+u_height: 0
+is_full_depth: false
+airflow: passive
+weight: 405
+weight_unit: g
+interfaces:
+  - name: eth0
+    type: 1000base-t
+    poe_mode: pd
+    poe_type: type1-ieee802.3af
+    description: max 3.64 W
+power-ports:
+  - name: DC IN
+    type: dc-terminal
+    maximum_draw: 4
+    description: 12V DC
+module-bays:
+  - name: microSD
+    position: microSD
+    description: up to 64 GB
+comments: >
+  [Geutebrueck G-Cam/EFD-3131 product page](https://shop.geutebrueck.com/us_en/pdfdatasheet/684/g-cam-efd-3131)
