@@ -1,0 +1,99 @@
+---
+manufacturer: Supermicro
+model: AS-2115GT-HNTR-CHASSIS
+slug: supermicro-as-2115gt-hntr-chassis
+part_number: CSE-GT214BC-R2K21BP
+u_height: 2
+is_full_depth: true
+airflow: front-to-rear
+comments: 2U GrandTwin chassis with four hot-pluggable AS-2115GT-HNTR nodes (https://www.supermicro.com/en/products/system/grandtwin/2u/as-2115gt-hntr)
+subdevice_role: parent
+weight: 30.8
+weight_unit: kg
+
+device-bays:
+  - name: Node A
+  - name: Node B
+  - name: Node C
+  - name: Node D
+
+module-bays:
+  - name: PSU1
+    position: PSU1
+    description: 2200W Titanium Level redundant power supply
+  - name: PSU2
+    position: PSU2
+    description: 2200W Titanium Level redundant power supply
+
+  - name: Storage bay A1
+    description: Front hot-swap 2.5" NVMe/SATA bay for node A
+    position: '1'
+  - name: Storage bay A2
+    description: Front hot-swap 2.5" NVMe/SATA bay for node A
+    position: '2'
+  - name: Storage bay A3
+    description: Front hot-swap 2.5" NVMe/SATA bay for node A
+    position: '3'
+  - name: Storage bay A4
+    description: Front hot-swap 2.5" NVMe/SATA bay for node A
+    position: '4'
+  - name: Storage bay A5
+    description: Front hot-swap 2.5" NVMe/SATA bay for node A
+    position: '5'
+  - name: Storage bay A6
+    description: Front hot-swap 2.5" NVMe/SATA bay for node A
+    position: '6'
+  - name: Storage bay B1
+    description: Front hot-swap 2.5" NVMe/SATA bay for node B
+    position: '7'
+  - name: Storage bay B2
+    description: Front hot-swap 2.5" NVMe/SATA bay for node B
+    position: '8'
+  - name: Storage bay B3
+    description: Front hot-swap 2.5" NVMe/SATA bay for node B
+    position: '9'
+  - name: Storage bay B4
+    description: Front hot-swap 2.5" NVMe/SATA bay for node B
+    position: '10'
+  - name: Storage bay B5
+    description: Front hot-swap 2.5" NVMe/SATA bay for node B
+    position: '11'
+  - name: Storage bay B6
+    description: Front hot-swap 2.5" NVMe/SATA bay for node B
+    position: '12'
+  - name: Storage bay C1
+    description: Front hot-swap 2.5" NVMe/SATA bay for node C
+    position: '13'
+  - name: Storage bay C2
+    description: Front hot-swap 2.5" NVMe/SATA bay for node C
+    position: '14'
+  - name: Storage bay C3
+    description: Front hot-swap 2.5" NVMe/SATA bay for node C
+    position: '15'
+  - name: Storage bay C4
+    description: Front hot-swap 2.5" NVMe/SATA bay for node C
+    position: '16'
+  - name: Storage bay C5
+    description: Front hot-swap 2.5" NVMe/SATA bay for node C
+    position: '17'
+  - name: Storage bay C6
+    description: Front hot-swap 2.5" NVMe/SATA bay for node C
+    position: '18'
+  - name: Storage bay D1
+    description: Front hot-swap 2.5" NVMe/SATA bay for node D
+    position: '19'
+  - name: Storage bay D2
+    description: Front hot-swap 2.5" NVMe/SATA bay for node D
+    position: '20'
+  - name: Storage bay D3
+    description: Front hot-swap 2.5" NVMe/SATA bay for node D
+    position: '21'
+  - name: Storage bay D4
+    description: Front hot-swap 2.5" NVMe/SATA bay for node D
+    position: '22'
+  - name: Storage bay D5
+    description: Front hot-swap 2.5" NVMe/SATA bay for node D
+    position: '23'
+  - name: Storage bay D6
+    description: Front hot-swap 2.5" NVMe/SATA bay for node D
+    position: '24'

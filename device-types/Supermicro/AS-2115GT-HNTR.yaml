@@ -1,0 +1,58 @@
+---
+manufacturer: Supermicro
+model: AS-2115GT-HNTR
+slug: supermicro-as-2115gt-hntr
+part_number: AS-2115GT-HNTR
+u_height: 0
+is_full_depth: true
+airflow: front-to-rear
+comments: A node with A+ H13SST-G motherboard which gets installed in an AS-2115GT-HNTR-CHASSIS (https://www.supermicro.com/en/products/system/grandtwin/2u/as-2115gt-hntr)
+subdevice_role: child
+interfaces:
+  - name: IPMI
+    type: 1000base-t
+    mgmt_only: true
+    description: Dedicated BMC LAN port
+
+module-bays:
+  - name: CPU 1
+    position: CPU 1
+    description: SP5, AMD EPYC 9004/9005 Series
+
+  - name: CPU1 DIMM A1
+    position: CPU1 DIMM A1
+  - name: CPU1 DIMM B1
+    position: CPU1 DIMM B1
+  - name: CPU1 DIMM C1
+    position: CPU1 DIMM C1
+  - name: CPU1 DIMM D1
+    position: CPU1 DIMM D1
+  - name: CPU1 DIMM E1
+    position: CPU1 DIMM E1
+  - name: CPU1 DIMM F1
+    position: CPU1 DIMM F1
+  - name: CPU1 DIMM G1
+    position: CPU1 DIMM G1
+  - name: CPU1 DIMM H1
+    position: CPU1 DIMM H1
+  - name: CPU1 DIMM I1
+    position: CPU1 DIMM I1
+  - name: CPU1 DIMM J1
+    position: CPU1 DIMM J1
+  - name: CPU1 DIMM K1
+    position: CPU1 DIMM K1
+  - name: CPU1 DIMM L1
+    position: CPU1 DIMM L1
+
+  - name: AIOM 1
+    position: AIOM 1
+    description: PCIe 5.0 x16 AIOM slot (OCP 3.0 compatible)
+  - name: AIOM 2
+    position: AIOM 2
+    description: PCIe 5.0 x16 AIOM slot (OCP 3.0 compatible)
+  - name: M.2 1
+    position: M.2 1
+    description: M.2 NVMe/SATA slot (M-key)
+  - name: M.2 2
+    position: M.2 2
+    description: M.2 NVMe/SATA slot (M-key)
