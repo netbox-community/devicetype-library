@@ -1,0 +1,17 @@
+---
+manufacturer: NetApp
+model: X50200A
+part_number: X50200A
+profile: Power supply
+attribute_data:
+  wattage: 2000
+  hot_swappable: true
+  input_current: AC
+  input_voltage: 240
+module_bay_types:
+  - X50 PSU
+description: 2000W Titanium AC power supply
+power-ports:
+  - name: PSU {module}
+    type: iec-60320-c14
+    maximum_draw: 2000
