@@ -1,0 +1,23 @@
+---
+manufacturer: Geutebrueck
+model: G-Cam/ESD-3280
+slug: geutebrueck-g-cam-esd-3280
+part_number: G-Cam/ESD-3280
+u_height: 0
+is_full_depth: false
+airflow: passive
+weight: 2300
+weight_unit: g
+interfaces:
+  - name: eth0
+    type: 100base-tx
+    poe_mode: pd
+    poe_type: type3-ieee802.3bt
+    description: max 57 W
+power-ports:
+  - name: DC IN
+    type: dc-terminal
+    maximum_draw: 57
+    description: 48V DC
+comments: >
+  [Geutebrueck G-Cam/ESD-3280 product page](https://shop.geutebrueck.com/us_en/pdfdatasheet/122/g-cam-esd-3280)

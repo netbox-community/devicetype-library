@@ -4,6 +4,8 @@ model: PowerEdge R350
 slug: dell-poweredge-r350
 u_height: 1
 is_full_depth: true
+comments: |
+  [Dell R350 Spec Sheet](https://i.dell.com/sites/csdocuments/product_docs/en/dell-emc-poweredge-r350-spec-sheet.pdf)
 weight: 13
 weight_unit: kg
 airflow: front-to-rear
@@ -19,6 +21,15 @@ module-bays:
   - name: PSU-2
     label: '2'
     position: '2'
+  - name: PCIe slot 1
+    position: PCIe-1
+    description: Half Length, LP 16x
+  - name: PCIe slot 2
+    position: PCIe-2
+    description: Half Length, LP 8x
+  - name: PCIe slot 3
+    position: PCIe-4
+    description: Half Length, for dedicated PERC only 8x
 interfaces:
   - name: Gig-E 1
     type: 1000base-t

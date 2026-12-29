@@ -1,0 +1,22 @@
+---
+manufacturer: Tapo
+model: C550WS
+slug: tapo-c550ws
+part_number: Tapo C550WS
+u_height: 0
+is_full_depth: false
+airflow: passive
+weight: 345.8
+weight_unit: g
+interfaces:
+  - name: eth0
+    type: 100base-tx
+power-ports:
+  - name: DC IN
+    type: dc-terminal
+    maximum_draw: 10
+    description: 12V DC
+module-bays:
+  - name: microSD
+    position: microSD
+    description: up to 512 GB

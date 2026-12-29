@@ -1,0 +1,43 @@
+---
+manufacturer: Cisco
+model: UCS XE9305
+slug: cisco-ucs-xe9305
+part_number: UCSXE-9305-U
+u_height: 3
+is_full_depth: false
+airflow: front-to-rear
+weight: 17.21
+weight_unit: kg
+subdevice_role: parent
+comments: >-
+  Cisco Unified Edge chassis. 3RU, 17.32 in wide, 18 in deep (23 in with bezel).
+  Five front-facing half-width node slots (XE130c M8 = 1 slot, XE150c M8 = 2 slots,
+  C8255-G2-UCSXE Secure Router Node = 1 slot, max 2 per chassis).
+  Two eCMC (UCSXE-ECMC-G1), two PSUs (N+N), five 80 mm rear fans (4+1).
+  Weight is chassis with 5 fans, 2 PSUs and 2 eCMCs; fully populated is approx. 37.3 kg.
+  Spec sheet: https://www.cisco.com/c/dam/en/us/products/collateral/servers-unified-computing/ucs-c-series-rack-servers/ucs-xe9305-m8-chassis-spec-sheet.pdf
+device-bays:
+  - name: Slot 1
+  - name: Slot 2
+  - name: Slot 3
+  - name: Slot 4
+  - name: Slot 5
+module-bays:
+  - name: eCMC 1
+    position: '1'
+  - name: eCMC 2
+    position: '2'
+  - name: PSU 1
+    position: '1'
+  - name: PSU 2
+    position: '2'
+  - name: Fan 1
+    position: '1'
+  - name: Fan 2
+    position: '2'
+  - name: Fan 3
+    position: '3'
+  - name: Fan 4
+    position: '4'
+  - name: Fan 5
+    position: '5'

@@ -1,0 +1,38 @@
+---
+manufacturer: Zyxel
+model: XMG1915-10E
+slug: zyxel-xmg1915-10e
+u_height: 0
+is_full_depth: false
+airflow: passive
+weight: 760
+weight_unit: g
+comments: |
+  [XMG1915-10E official datasheet](https://download.zyxel.com/XMG1915-10EP/datasheet/XMG1915-10EP_2.pdf) (pp. 5).
+  Documented maximum consumption: 14.49 W; maximum_draw rounded up to whole watts.
+  [Hardware guide](https://download.zyxel.com/XMG1915-18EP/user_guide/XMG1915-18EP_V4.80_Ed2.pdf) (pp. 28, 36-41) confirms port numbering, PoE placement and chassis power inlet.
+power-ports:
+  - name: DC-in
+    type: dc-terminal
+    maximum_draw: 15
+interfaces:
+  - name: '1'
+    type: 2.5gbase-t
+  - name: '2'
+    type: 2.5gbase-t
+  - name: '3'
+    type: 2.5gbase-t
+  - name: '4'
+    type: 2.5gbase-t
+  - name: '5'
+    type: 2.5gbase-t
+  - name: '6'
+    type: 2.5gbase-t
+  - name: '7'
+    type: 2.5gbase-t
+  - name: '8'
+    type: 2.5gbase-t
+  - name: '9'
+    type: 10gbase-x-sfpp
+  - name: '10'
+    type: 10gbase-x-sfpp

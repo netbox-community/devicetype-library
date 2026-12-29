@@ -1,0 +1,24 @@
+---
+manufacturer: EZVIZ
+model: H90f Triple
+slug: ezviz-h90f-triple
+part_number: H90f Triple
+u_height: 0
+is_full_depth: false
+airflow: passive
+weight: 751
+weight_unit: g
+interfaces:
+  - name: eth0
+    type: 100base-tx
+power-ports:
+  - name: DC IN
+    type: dc-terminal
+    maximum_draw: 18
+    description: 12V DC
+module-bays:
+  - name: microSD
+    position: microSD
+    description: up to 512 GB
+comments: >
+  [EZVIZ H90f Triple product page](https://www.ezviz.com/product/h90f-triple/295889)

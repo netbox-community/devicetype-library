@@ -1,0 +1,24 @@
+---
+manufacturer: Milesight
+model: SP111/41
+slug: milesight-sp111-41
+part_number: SP111/41
+u_height: 0
+is_full_depth: false
+airflow: passive
+weight: 2200
+weight_unit: g
+interfaces:
+  - name: eth0
+    type: 100base-tx
+power-ports:
+  - name: DC IN
+    type: dc-terminal
+    maximum_draw: 4
+    description: 12V DC
+module-bays:
+  - name: microSD
+    position: microSD
+    description: up to 1024 GB
+comments: >
+  [Milesight SP111/41 product page](https://www.milesight.com/security/product/solar-powered-security-camera)

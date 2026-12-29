@@ -1,0 +1,34 @@
+---
+manufacturer: Supermicro
+model: Motherboard X9DBL-3F
+slug: supermicro-mbd-x9dbl-3f
+part_number: MBD-X9DBL-3F
+u_height: 0
+is_full_depth: true
+airflow: front-to-rear
+comments: '[Supermicro motherboard X9DBL-3F](https://www.supermicro.com/products/archive/motherboard/x9dbl-3f)'
+subdevice_role: child
+console-ports:
+  - name: COM1
+    type: de-9
+interfaces:
+  - name: BMC
+    type: 1000base-t
+    mgmt_only: true
+  - name: Gig-E 1
+    type: 1000base-t
+  - name: Gig-E 2
+    type: 1000base-t
+module-bays:
+  - name: PCI-E 1
+    position: '1'
+    description: PCIe 3.0 x16
+  - name: PCI-E 2
+    position: '2'
+    description: PCIe 3.0 x8
+  - name: PCI-E 3
+    position: '3'
+    description: PCIe 3.0 x8
+  - name: PCI-E 4
+    position: '4'
+    description: PCIe 3.0 x8

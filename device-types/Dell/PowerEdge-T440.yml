@@ -4,16 +4,34 @@ model: PowerEdge T440
 slug: dell-poweredge-t440
 u_height: 5
 is_full_depth: true
+front_image: true
+rear_image: true
+airflow: front-to-rear
+weight: 61.1
+weight_unit: lb
 console-ports:
   - name: Serial
     type: de-9
-power-ports:
-  - name: Power 1
-    type: iec-60320-c14
-    maximum_draw: 750
-  - name: Power 2
-    type: iec-60320-c14
-    maximum_draw: 750
+module-bays:
+  - name: PS1
+    position: PS1
+  - name: PS2
+    position: PS2
+  - name: PCIe Slot 1
+    position: PCIe-1
+    description: PCIe 3.0 x4 Half Length
+  - name: PCIe Slot 2
+    position: PCIe-2
+    description: PCIe 3.0 x4 Half Length
+  - name: PCIe Slot 3
+    position: PCIe-3
+    description: PCIe 3.0 x16 Full Length
+  - name: PCIe Slot 4
+    position: PCIe-4
+    description: PCIe 3.0 x8 Half Length
+  - name: PCIe Slot 5
+    position: PCIe-5
+    description: PCIe 3.0 x8 Half Length
 interfaces:
   - name: Gig-E 1
     type: 1000base-t

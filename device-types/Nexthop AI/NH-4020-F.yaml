@@ -1,0 +1,169 @@
+---
+manufacturer: Nexthop AI
+model: NH-4020-F
+slug: nexthop-ai-nh-4020-f
+part_number: NH-4020-F
+u_height: 2
+is_full_depth: true
+airflow: front-to-rear
+weight: 21.3
+weight_unit: kg
+comments: >
+  The Nexthop AI NH-4020-F is a 2RU, 51.2 Tbps (Broadcom Tomahawk 5) switch with 64 x 800GbE OSFP-IHS and 2 x 10/25GbE SFP28 ports.
+  Power supplies: PSU-AC-2K412B-C20-F (2400 W, IEC C20), 1+1 redundant. Fans: FAN-8121-F, 3+1 redundant.
+  [NH-4020 Datasheet](https://nexthop.ai/downloads/hardware/2605/NH-4020-Product-Datasheet-D010.pdf)
+
+console-ports:
+  - name: Console
+    type: rj-45
+
+module-bays:
+  - name: PSU1
+    position: '1'
+  - name: PSU2
+    position: '2'
+  - name: Fan1
+    position: '1'
+  - name: Fan2
+    position: '2'
+  - name: Fan3
+    position: '3'
+  - name: Fan4
+    position: '4'
+
+interfaces:
+  - name: eth0
+    type: 1000base-t
+    mgmt_only: true
+  - name: Ethernet0
+    type: 800gbase-x-osfp
+  - name: Ethernet8
+    type: 800gbase-x-osfp
+  - name: Ethernet16
+    type: 800gbase-x-osfp
+  - name: Ethernet24
+    type: 800gbase-x-osfp
+  - name: Ethernet32
+    type: 800gbase-x-osfp
+  - name: Ethernet40
+    type: 800gbase-x-osfp
+  - name: Ethernet48
+    type: 800gbase-x-osfp
+  - name: Ethernet56
+    type: 800gbase-x-osfp
+  - name: Ethernet64
+    type: 800gbase-x-osfp
+  - name: Ethernet72
+    type: 800gbase-x-osfp
+  - name: Ethernet80
+    type: 800gbase-x-osfp
+  - name: Ethernet88
+    type: 800gbase-x-osfp
+  - name: Ethernet96
+    type: 800gbase-x-osfp
+  - name: Ethernet104
+    type: 800gbase-x-osfp
+  - name: Ethernet112
+    type: 800gbase-x-osfp
+  - name: Ethernet120
+    type: 800gbase-x-osfp
+  - name: Ethernet128
+    type: 800gbase-x-osfp
+  - name: Ethernet136
+    type: 800gbase-x-osfp
+  - name: Ethernet144
+    type: 800gbase-x-osfp
+  - name: Ethernet152
+    type: 800gbase-x-osfp
+  - name: Ethernet160
+    type: 800gbase-x-osfp
+  - name: Ethernet168
+    type: 800gbase-x-osfp
+  - name: Ethernet176
+    type: 800gbase-x-osfp
+  - name: Ethernet184
+    type: 800gbase-x-osfp
+  - name: Ethernet192
+    type: 800gbase-x-osfp
+  - name: Ethernet200
+    type: 800gbase-x-osfp
+  - name: Ethernet208
+    type: 800gbase-x-osfp
+  - name: Ethernet216
+    type: 800gbase-x-osfp
+  - name: Ethernet224
+    type: 800gbase-x-osfp
+  - name: Ethernet232
+    type: 800gbase-x-osfp
+  - name: Ethernet240
+    type: 800gbase-x-osfp
+  - name: Ethernet248
+    type: 800gbase-x-osfp
+  - name: Ethernet256
+    type: 800gbase-x-osfp
+  - name: Ethernet264
+    type: 800gbase-x-osfp
+  - name: Ethernet272
+    type: 800gbase-x-osfp
+  - name: Ethernet280
+    type: 800gbase-x-osfp
+  - name: Ethernet288
+    type: 800gbase-x-osfp
+  - name: Ethernet296
+    type: 800gbase-x-osfp
+  - name: Ethernet304
+    type: 800gbase-x-osfp
+  - name: Ethernet312
+    type: 800gbase-x-osfp
+  - name: Ethernet320
+    type: 800gbase-x-osfp
+  - name: Ethernet328
+    type: 800gbase-x-osfp
+  - name: Ethernet336
+    type: 800gbase-x-osfp
+  - name: Ethernet344
+    type: 800gbase-x-osfp
+  - name: Ethernet352
+    type: 800gbase-x-osfp
+  - name: Ethernet360
+    type: 800gbase-x-osfp
+  - name: Ethernet368
+    type: 800gbase-x-osfp
+  - name: Ethernet376
+    type: 800gbase-x-osfp
+  - name: Ethernet384
+    type: 800gbase-x-osfp
+  - name: Ethernet392
+    type: 800gbase-x-osfp
+  - name: Ethernet400
+    type: 800gbase-x-osfp
+  - name: Ethernet408
+    type: 800gbase-x-osfp
+  - name: Ethernet416
+    type: 800gbase-x-osfp
+  - name: Ethernet424
+    type: 800gbase-x-osfp
+  - name: Ethernet432
+    type: 800gbase-x-osfp
+  - name: Ethernet440
+    type: 800gbase-x-osfp
+  - name: Ethernet448
+    type: 800gbase-x-osfp
+  - name: Ethernet456
+    type: 800gbase-x-osfp
+  - name: Ethernet464
+    type: 800gbase-x-osfp
+  - name: Ethernet472
+    type: 800gbase-x-osfp
+  - name: Ethernet480
+    type: 800gbase-x-osfp
+  - name: Ethernet488
+    type: 800gbase-x-osfp
+  - name: Ethernet496
+    type: 800gbase-x-osfp
+  - name: Ethernet504
+    type: 800gbase-x-osfp
+  - name: Ethernet512
+    type: 25gbase-x-sfp28
+  - name: Ethernet513
+    type: 25gbase-x-sfp28

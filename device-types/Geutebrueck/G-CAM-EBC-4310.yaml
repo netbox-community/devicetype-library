@@ -1,0 +1,27 @@
+---
+manufacturer: Geutebrueck
+model: G-Cam/EBC-4310
+slug: geutebrueck-g-cam-ebc-4310
+part_number: G-Cam/EBC-4310
+u_height: 0
+is_full_depth: false
+airflow: passive
+weight: 395
+weight_unit: g
+interfaces:
+  - name: eth0
+    type: 100base-tx
+    poe_mode: pd
+    poe_type: type1-ieee802.3af
+    description: PoE Class 0, max 13.7 W
+power-ports:
+  - name: DC IN
+    type: dc-terminal
+    maximum_draw: 14
+    description: 12V DC
+module-bays:
+  - name: microSD
+    position: microSD
+    description: up to 128 GB
+comments: >
+  [Geutebrueck G-Cam/EBC-4310 product page](https://shop.geutebrueck.com/us_en/pdfdatasheet/1773/g-cam-ebc-4310)

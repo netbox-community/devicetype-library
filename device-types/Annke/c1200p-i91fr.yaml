@@ -1,0 +1,27 @@
+---
+manufacturer: Annke
+model: C1200P I91FR
+slug: annke-c1200p-i91fr
+part_number: C1200P I91FR
+u_height: 0
+is_full_depth: false
+airflow: passive
+weight: 515
+weight_unit: g
+interfaces:
+  - name: eth0
+    type: 100base-tx
+    poe_mode: pd
+    poe_type: type2-ieee802.3at
+    description: max 18 W
+power-ports:
+  - name: DC IN
+    type: dc-terminal
+    maximum_draw: 18
+    description: 12V DC
+module-bays:
+  - name: microSD
+    position: microSD
+    description: up to 512 GB
+comments: >
+  [Annke C1200P I91FR product page](https://www.annke.com/products/c1200p)

@@ -1,0 +1,24 @@
+---
+manufacturer: Milesight
+model: TS5510-GVH
+slug: milesight-ts5510-gvh
+part_number: TS5510-GVH
+u_height: 0
+is_full_depth: false
+airflow: passive
+weight: 5600
+weight_unit: g
+interfaces:
+  - name: eth0
+    type: 1000base-t
+power-ports:
+  - name: DC IN
+    type: dc-terminal
+    maximum_draw: 21
+    description: 24V DC
+module-bays:
+  - name: microSD
+    position: microSD
+    description: up to 1024 GB
+comments: >
+  [Milesight TS5510-GVH product page](https://www.milesight.com/security/product/trafficx-radar-camera)

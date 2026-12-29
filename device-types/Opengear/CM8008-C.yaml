@@ -1,0 +1,51 @@
+---
+manufacturer: Opengear
+model: CM8008-C
+slug: opengear-cm8008-c
+part_number: CM8008-C
+u_height: 1
+is_full_depth: false
+weight: 1.55
+weight_unit: kg
+airflow: passive
+comments: '[Console Manager CM8000 Data Sheet](https://resources.opengear.com/cm/datasheets/cm8000/)'
+console-ports:
+  - name: Console
+    type: usb-c
+console-server-ports:
+  - name: Port 1
+    type: rj-45
+  - name: Port 2
+    type: rj-45
+  - name: Port 3
+    type: rj-45
+  - name: Port 4
+    type: rj-45
+  - name: Port 5
+    type: rj-45
+  - name: Port 6
+    type: rj-45
+  - name: Port 7
+    type: rj-45
+  - name: Port 8
+    type: rj-45
+  - name: USB A
+    type: usb-a
+  - name: USB B
+    type: usb-a
+interfaces:
+  - name: net1
+    type: 1000base-t
+    mgmt_only: true
+  - name: net2
+    type: 1000base-t
+    mgmt_only: true
+  - name: wwan0
+    type: 5g
+power-ports:
+  - name: PS1
+    type: dc-terminal
+    maximum_draw: 30
+  - name: PS2
+    type: dc-terminal
+    maximum_draw: 30

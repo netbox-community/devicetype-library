@@ -1,0 +1,78 @@
+---
+manufacturer: Supermicro
+model: MBD-X9DRT-HF+
+slug: supermicro-mbd-x9drt-hf-plus
+u_height: 0
+is_full_depth: false
+comments: '[Manual MNL-1334, rev. 1.1](https://www.supermicro.com/manuals/motherboard/C606_602/MNL-1334.pdf) and [FAQ 19878](https://www.supermicro.com/en/support/faqs/faq.php?faq=19878)'
+subdevice_role: child
+part_number: MBD-X9DRT-HF+
+interfaces:
+  - name: LAN1
+    type: 1000base-t
+  - name: LAN2
+    type: 1000base-t
+  - name: IPMI
+    type: 100base-tx
+    mgmt_only: true
+module-bays:
+  - name: CPU1
+    position: CPU1
+    description: LGA2011 (Socket R)
+  - name: CPU2
+    position: CPU2
+    description: LGA2011 (Socket R)
+  - name: P1-DIMMA1
+    position: P1-DIMMA1
+    description: DDR3 DIMM, CPU1 channel A
+  - name: P1-DIMMA2
+    position: P1-DIMMA2
+    description: DDR3 DIMM, CPU1 channel A
+  - name: P1-DIMMB1
+    position: P1-DIMMB1
+    description: DDR3 DIMM, CPU1 channel B
+  - name: P1-DIMMB2
+    position: P1-DIMMB2
+    description: DDR3 DIMM, CPU1 channel B
+  - name: P1-DIMMC1
+    position: P1-DIMMC1
+    description: DDR3 DIMM, CPU1 channel C
+  - name: P1-DIMMC2
+    position: P1-DIMMC2
+    description: DDR3 DIMM, CPU1 channel C
+  - name: P1-DIMMD1
+    position: P1-DIMMD1
+    description: DDR3 DIMM, CPU1 channel D
+  - name: P1-DIMMD2
+    position: P1-DIMMD2
+    description: DDR3 DIMM, CPU1 channel D
+  - name: P2-DIMME1
+    position: P2-DIMME1
+    description: DDR3 DIMM, CPU2 channel E
+  - name: P2-DIMME2
+    position: P2-DIMME2
+    description: DDR3 DIMM, CPU2 channel E
+  - name: P2-DIMMF1
+    position: P2-DIMMF1
+    description: DDR3 DIMM, CPU2 channel F
+  - name: P2-DIMMF2
+    position: P2-DIMMF2
+    description: DDR3 DIMM, CPU2 channel F
+  - name: P2-DIMMG1
+    position: P2-DIMMG1
+    description: DDR3 DIMM, CPU2 channel G
+  - name: P2-DIMMG2
+    position: P2-DIMMG2
+    description: DDR3 DIMM, CPU2 channel G
+  - name: P2-DIMMH1
+    position: P2-DIMMH1
+    description: DDR3 DIMM, CPU2 channel H
+  - name: P2-DIMMH2
+    position: P2-DIMMH2
+    description: DDR3 DIMM, CPU2 channel H
+  - name: SLOT1
+    position: SLOT1
+    description: CPU1 PCIe 3.0 x8 proprietary backplane daughter card (BPN-ADP-E16-L)
+  - name: SLOT2
+    position: SLOT2
+    description: CPU1 PCIe 3.0 x8 proprietary Supermicro MicroLP connector

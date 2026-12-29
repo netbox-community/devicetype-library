@@ -1,0 +1,26 @@
+---
+manufacturer: i-PRO
+model: WV-SC11300-F3-1
+slug: i-pro-wv-sc11300-f3-1
+part_number: WV-SC11300-F3-1
+u_height: 0
+is_full_depth: false
+airflow: passive
+weight: 32
+weight_unit: g
+interfaces:
+  - name: eth0
+    type: 100base-tx
+    poe_mode: pd
+    poe_type: type1-ieee802.3af
+    description: PoE Class 0
+power-ports:
+  - name: DC IN
+    type: dc-terminal
+    description: 12V DC
+module-bays:
+  - name: microSD
+    position: microSD
+    description: up to 1536 GB
+comments: >
+  [i-PRO WV-SC11300-F3-1 product page](https://i-pro.com/products_and_solutions/en/surveillance/products/wv-sc11300-f3-1)

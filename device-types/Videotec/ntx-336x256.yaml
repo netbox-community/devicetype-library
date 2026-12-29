@@ -1,0 +1,21 @@
+---
+manufacturer: Videotec
+model: NTX 336x256
+slug: videotec-ntx-336x256
+part_number: NTX 336x256
+u_height: 0
+is_full_depth: false
+airflow: passive
+weight: 4900
+weight_unit: g
+interfaces:
+  - name: eth0
+    type: 100base-tx
+    poe_mode: pd
+    poe_type: type2-ieee802.3at
+    description: max 21 W
+power-ports:
+  - name: DC IN
+    type: dc-terminal
+    maximum_draw: 21
+    description: 24V DC

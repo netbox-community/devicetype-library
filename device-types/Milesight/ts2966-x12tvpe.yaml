@@ -1,0 +1,27 @@
+---
+manufacturer: Milesight
+model: TS2966-X12TVPE
+slug: milesight-ts2966-x12tvpe
+part_number: TS2966-X12TVPE
+u_height: 0
+is_full_depth: false
+airflow: passive
+weight: 1623
+weight_unit: g
+interfaces:
+  - name: eth0
+    type: 100base-tx
+    poe_mode: pd
+    poe_type: type2-ieee802.3at
+    description: max 17 W
+power-ports:
+  - name: DC IN
+    type: dc-terminal
+    maximum_draw: 17
+    description: 12V DC
+module-bays:
+  - name: microSD
+    position: microSD
+    description: up to 1024 GB
+comments: >
+  [Milesight TS2966-X12TVPE product page](https://resource.milesight.com/milesight/security/document/datasheet/ipc/traffic/road-traffic-management/milesight-ai-road-traffic-radar-pro-bullet-plus-camera-ndaa-e-datasheet-en.pdf)
