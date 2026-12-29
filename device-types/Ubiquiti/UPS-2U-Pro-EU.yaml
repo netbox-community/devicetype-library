@@ -5,6 +5,8 @@ slug: ubiquiti-ups-2u-pro-eu
 part_number: UPS-2U-Pro-EU
 u_height: 2
 is_full_depth: true
+front_image: true
+rear_image: true
 comments: |
   [UPS 2U Pro](https://eu.store.ui.com/eu/en/products/ups-2u-pro-eu)
 
@@ -13,6 +15,7 @@ comments: |
   European version with IEC C20 inlet, 8x C13 and 1x C19 outlets, 170-280V AC input, 10.2A max.
 
   Dimensions: 442.4 x 630 x 87.4 mm (17.4 x 24.8 x 3.4")
+airflow: front-to-rear
 weight: 32
 weight_unit: kg
 
@@ -21,11 +24,11 @@ interfaces:
     label: MGMT 100/10 MbE
     type: 100base-tx
     mgmt_only: true
-  - name: Surge In/Out 1
-    label: GbE Surge In/Out 1
+  - name: Surge In
+    label: GbE Surge In
     type: 1000base-t
-  - name: Surge In/Out 2
-    label: GbE Surge In/Out 2
+  - name: Surge Out
+    label: GbE Surge Out
     type: 1000base-t
 
 power-ports:
@@ -36,8 +39,8 @@ power-ports:
 
 power-outlets:
   - name: Battery Backup/Surge 1
-    label: Battery Backup/Surge (IEC C13)
-    type: iec-60320-c13
+    label: Battery Backup/Surge (IEC C19)
+    type: iec-60320-c19
     power_port: AC Input
   - name: Battery Backup/Surge 2
     label: Battery Backup/Surge (IEC C13)
@@ -68,6 +71,6 @@ power-outlets:
     type: iec-60320-c13
     power_port: AC Input
   - name: Battery Backup/Surge 9
-    label: Battery Backup/Surge (IEC C19)
-    type: iec-60320-c19
+    label: Battery Backup/Surge (IEC C13)
+    type: iec-60320-c13
     power_port: AC Input
