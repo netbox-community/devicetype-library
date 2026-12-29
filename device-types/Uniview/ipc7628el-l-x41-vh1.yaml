@@ -1,0 +1,24 @@
+---
+manufacturer: Uniview
+model: IPC7628EL-L-X41-VH1
+slug: uniview-ipc7628el-l-x41-vh1
+part_number: IPC7628EL-L-X41-VH1
+u_height: 0
+is_full_depth: false
+airflow: passive
+weight: 15420
+weight_unit: g
+interfaces:
+  - name: eth0
+    type: 1000base-t
+power-ports:
+  - name: DC IN
+    type: dc-terminal
+    maximum_draw: 114
+    description: 24V DC
+module-bays:
+  - name: microSD
+    position: microSD
+    description: up to 512 GB
+comments: >
+  [Uniview IPC7628EL-L-X41-VH1 product page](https://global.uniview.com/us/Products/PTZ_Cameras/Positioning_System/Positioning_System/IPC7628EL-L-X41-VH1)

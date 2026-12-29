@@ -1,0 +1,43 @@
+---
+manufacturer: AVM
+model: FRITZ!Box 7170
+slug: avm-fritzbox-7170
+part_number: '200022365'
+u_height: 0
+is_full_depth: false
+airflow: passive
+weight: 300
+weight_unit: g
+comments: '[AVM FRITZ!Box 7170 Datasheet](https://www.router-faq.de/index.php?id=fbinfo&hwf=fbfonwlan7170#fbfonwlan7170)'
+power-ports:
+  - name: Power
+    type: dc-terminal
+    maximum_draw: 10
+interfaces:
+  - name: DSL
+    label: DSL
+    type: xdsl
+  - name: FON1
+    label: FON 1
+    type: other
+  - name: FON2
+    label: FON 2
+    type: other
+
+  - name: FONS0
+    label: FON S0
+    type: other
+  - name: LAN_WAN
+    label: LAN 1
+    type: 100base-tx
+  - name: LAN2
+    label: LAN 2
+    type: 100base-tx
+  - name: LAN3
+    label: LAN 3
+    type: 100base-tx
+  - name: LAN4
+    label: LAN 4
+    type: 100base-tx
+  - name: WiFi
+    type: ieee802.11g
