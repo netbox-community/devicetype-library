@@ -1,0 +1,80 @@
+---
+manufacturer: Dell
+model: PowerEdge C6615
+slug: dell-poweredge-c6615
+u_height: 0
+is_full_depth: true
+subdevice_role: child
+airflow: front-to-rear
+weight: 3.7
+weight_unit: kg
+comments: |
+  [Dell C6615 Spec Sheet](https://www.delltechnologies.com/asset/en-au/products/servers/technical-support/poweredge-c6615-spec-sheet.pdf)
+
+  Single-socket AMD EPYC sled for the PowerEdge C6600 chassis.
+  Weight is Dell's maximum for the sled.
+
+  Drive bays are on the backplane module in the C6600 chassis.
+console-ports:
+  - name: iDRAC Direct
+    type: usb-micro-b
+interfaces:
+  - name: iDRAC
+    type: 1000base-t
+    mgmt_only: true
+    description: Shared by the iDRAC and the embedded NIC
+module-bays:
+  - name: CPU1
+    position: CPU1
+    module_bay_types:
+      - SP6
+  - name: DIMM A1
+    position: A1
+    module_bay_types:
+      - DDR5 RDIMM 288-pin
+  - name: DIMM A2
+    position: A2
+    module_bay_types:
+      - DDR5 RDIMM 288-pin
+  - name: DIMM A3
+    position: A3
+    module_bay_types:
+      - DDR5 RDIMM 288-pin
+  - name: DIMM A4
+    position: A4
+    module_bay_types:
+      - DDR5 RDIMM 288-pin
+  - name: DIMM A5
+    position: A5
+    module_bay_types:
+      - DDR5 RDIMM 288-pin
+  - name: DIMM A6
+    position: A6
+    module_bay_types:
+      - DDR5 RDIMM 288-pin
+  - name: PCIe slot 1
+    position: '1'
+    description: PCIe 5.0 x16, needs riser 1A
+    module_bay_types:
+      - PCIe x1 LP
+      - PCIe x4 LP
+      - PCIe x8 LP
+      - PCIe x16 LP
+  - name: PCIe slot 2
+    position: '2'
+    description: PCIe 5.0 x16, needs riser 2C
+    module_bay_types:
+      - PCIe x1 LP
+      - PCIe x4 LP
+      - PCIe x8 LP
+      - PCIe x16 LP
+  - name: OCP 3.0 slot
+    position: OCP
+    description: PCIe 5.0 x16
+    module_bay_types:
+      - OCP NIC 3.0
+  - name: BOSS-N1
+    position: BOSS
+    description: Internal boot card with 2 x M.2 NVMe SSDs
+    module_bay_types:
+      - BOSS-N1

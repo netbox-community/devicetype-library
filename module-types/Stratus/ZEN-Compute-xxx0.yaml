@@ -1,0 +1,28 @@
+---
+manufacturer: Stratus
+model: ZEN Compute xxx0
+interfaces:
+  - name: Standby {module}/eno1
+    description: Child of Management IO/A
+    label: embedded-A
+    type: virtual
+    mgmt_only: true
+  - name: Standby {module}/eno2
+    description: Child of Management IO/B
+    label: embedded-B
+    type: virtual
+    mgmt_only: true
+
+  - name: BMC {module}/eth0
+    description: Child of Management IO/A
+    type: virtual
+    mgmt_only: true
+  - name: BMC {module}/eth1
+    description: Child of Management IO/B
+    type: virtual
+    mgmt_only: true
+
+  - name: Zen {module}
+    description: Child of Management IO
+    type: virtual
+    mgmt_only: true
