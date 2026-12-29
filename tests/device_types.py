@@ -1,4 +1,14 @@
 import os
+import re
+
+
+def slugify(text):
+    """
+    Lowercase, spell out + and & (SFP+ is sfp-plus), and turn each run of any other characters
+    that are not letters or digits into one hyphen (M.2 2280 M-key is m-2-2280-m-key).
+    """
+    text = text.casefold().replace("+", "-plus-").replace("&", "-and-")
+    return re.sub(r"[^a-z0-9]+", "-", text).strip("-")
 
 
 class DeviceType:
@@ -64,7 +74,10 @@ class DeviceType:
             return False
 
         # Verify the slug ends with either the model or part number
-        if not (self.slug.endswith(self._slug_model) or self.slug.endswith(self._slug_part_number)):
+        valid_model = bool(self._slug_model) and self.slug.endswith(self._slug_model)
+        valid_part_number = bool(self._slug_part_number) and self.slug.endswith(self._slug_part_number)
+
+        if not (valid_model or valid_part_number):
             self.failureMessage = f'{self.file_path} has slug "{self.slug}". Does not end with the model "{self._slug_model}" or part_number "{self._slug_part_number}"'
             return False
 
@@ -219,10 +232,20 @@ class ModuleBayType:
         self.manufacturer = definition.get('manufacturer')
         self.name = definition.get('name')
         self.slug = definition.get('slug')
+        self._slug_name = slugify(self.name)
         self.change_type = change_type
+        self.failureMessage = None
 
     def get_filepath(self):
         return self.file_path
+
+    def verify_slug(self):
+        # The slug is the slugified name, after the slugified manufacturer if there is one
+        expected = f'{slugify(self.manufacturer)}-{self._slug_name}' if self.manufacturer else self._slug_name
+        if self.slug != expected:
+            self.failureMessage = f'{self.file_path} has slug "{self.slug}". Must be "{expected}", made from the name "{self.name}"'
+            return False
+        return True
 
 def validate_component_names(component_names: (set or None)):
     if len(component_names) > 1:
@@ -242,14 +265,30 @@ def validate_component_names(component_names: (set or None)):
                 return False
     return True
 
-def verify_filename(device: (DeviceType or ModuleType or RackType or ModuleBayType), KNOWN_MODULES: (set or None)):
+def verify_filename(device: (DeviceType or ModuleType or RackType or ModuleBayType)):
     head, tail = os.path.split(device.get_filepath())
     filename = tail.rsplit(".", 1)[0].casefold()
 
     # Check if file is ModuleBayType
     if "module-bay-types" in device.file_path:
-        if not filename == device.name.casefold():
-            device.failureMessage = f'{device.file_path} file name is invalid. Must be the name "{device.name}"'
+        # Generic bay types have no manufacturer; all others are in their manufacturer's folder.
+        # Either way the file is named for the slugified name, ignoring case.
+        folder = os.path.basename(head)
+        if os.path.basename(os.path.dirname(head)) != "module-bay-types":
+            device.failureMessage = f'{device.file_path} must be directly inside a module-bay-types manufacturer folder or the Generic folder'
+            return False
+        if folder == "Generic":
+            if device.manufacturer is not None:
+                device.failureMessage = f'{device.file_path} is in the Generic folder and must not specify a manufacturer'
+                return False
+        elif not device.manufacturer:
+            device.failureMessage = f'{device.file_path} must specify a manufacturer matching its folder, or be in the Generic folder'
+            return False
+        elif folder != device.manufacturer:
+            device.failureMessage = f'{device.file_path} must be in the module-bay-types/{device.manufacturer}/ folder'
+            return False
+        if not filename == device._slug_name:
+            device.failureMessage = f'{device.file_path} file name is invalid. Must be the slugified name "{device._slug_name}"'
             return False
         return True
 
@@ -263,12 +302,6 @@ def verify_filename(device: (DeviceType or ModuleType or RackType or ModuleBayTy
     if not (filename == device._slug_model or filename == device._slug_part_number or filename == device.part_number.casefold()):
         device.failureMessage = f'{device.file_path} file name is invalid. Must be either the model "{device._slug_model}" or part_number "{device.part_number} / {device._slug_part_number}"'
         return False
-
-    if not device.isDevice:
-        matches = [file_name for file_name, file_path in KNOWN_MODULES if file_name.casefold() == filename.casefold()]
-        if len(matches) > 1:
-            device.failureMessage = f'{device.file_path} appears to be duplicated. Found {len(matches)} matches: {", ".join(matches)}'
-            return False
 
     return True
 
@@ -305,6 +338,13 @@ def validate_components(component_types, device_or_module):
                     return False
                 if poe_type_present and not poe_mode_present:
                     device_or_module.failureMessage = f'{device_or_module.file_path} has "poe_type" defined in an interface without a matching "poe_mode".'
+                    return False
+            # check for flipped power values
+            if component_type == "power-ports":
+                maximum_draw = component.get("maximum_draw", 0)
+                allocated_draw = component.get("allocated_draw", 0)
+                if maximum_draw and allocated_draw and maximum_draw < allocated_draw:
+                    device_or_module.failureMessage = f'{device_or_module.file_path} has a bigger "allocated_draw" defined in a power-port than its "maximum_draw".'
                     return False
 
         # Adding check for duplicate positions within a component type

@@ -1,0 +1,24 @@
+---
+manufacturer: Dahua
+model: HERO-H8JE
+slug: dahua-hero-h8je
+part_number: HERO-H8JE
+u_height: 0
+is_full_depth: false
+airflow: passive
+weight: 200
+weight_unit: g
+interfaces:
+  - name: eth0
+    type: 100base-tx
+power-ports:
+  - name: DC IN
+    type: dc-terminal
+    maximum_draw: 7
+    description: 5V DC
+module-bays:
+  - name: microSD
+    position: microSD
+    description: up to 512 GB
+comments: >
+  [Dahua HERO-H8JE product page](https://www.dahuasecurity.com/products/wireless-products/indoor-cameras/hero-series/hero-h8je)

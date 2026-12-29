@@ -1,0 +1,48 @@
+---
+manufacturer: ASUS
+model: PRIME Z590-P WIFI
+slug: asus-prime-z590-p-wifi
+u_height: 0
+is_full_depth: false
+comments: '[ASUS specifications](https://www.asus.com/motherboards-components/motherboards/all-series/prime-z590-p-wifi/techspec/)'
+subdevice_role: child
+interfaces:
+  - name: LAN
+    type: 2.5gbase-t
+module-bays:
+  - name: LGA1200
+    position: LGA1200
+    description: Intel LGA1200 socket
+  - name: DIMM_A1
+    position: DIMM_A1
+    description: DDR4 DIMM, channel A
+  - name: DIMM_A2
+    position: DIMM_A2
+    description: DDR4 DIMM, channel A
+  - name: DIMM_B1
+    position: DIMM_B1
+    description: DDR4 DIMM, channel B
+  - name: DIMM_B2
+    position: DIMM_B2
+    description: DDR4 DIMM, channel B
+  - name: PCIEX16_1
+    position: PCIEX16_1
+    description: CPU x16, PCIe 4.0 with 11th generation or 3.0 with 10th generation
+  - name: PCIEX16_2
+    position: PCIEX16_2
+    description: PCIe 3.0 x16 connector, x4 electrical
+  - name: PCIEX1_1
+    position: PCIEX1_1
+    description: PCIe 3.0 x1
+  - name: PCIEX1_2
+    position: PCIEX1_2
+    description: PCIe 3.0 x1
+  - name: M.2_1
+    position: M.2_1
+    description: Key M, PCIe 4.0 x4 with an 11th generation CPU only
+  - name: M.2_2
+    position: M.2_2
+    description: Key M, PCIe 3.0 x4 or SATA. SATA mode disables SATA6G_2.
+  - name: M.2_3
+    position: M.2_3
+    description: Key M, PCIe 3.0 x4 or SATA

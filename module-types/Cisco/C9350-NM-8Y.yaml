@@ -5,19 +5,19 @@ model: C9350-NM-8Y
 description: Cisco Catalyst 9350 Series Uplink 8-Port 25 Gigabit Ethernet (SFP28)
 comments: '[Cisco Catalyst 9350 Series Switches Data Sheet](https://www.cisco.com/site/us/en/products/collateral/networking/switches/c9350-series-smart-switches/c9350-series-smart-switches-ds.html)'
 interfaces:
-  - name: TwentyFiveGigE{module}/0/1
+  - name: TwentyFiveGigE{vc_position:1}/{module}/1
     type: 25gbase-x-sfp28
-  - name: TwentyFiveGigE{module}/0/2
+  - name: TwentyFiveGigE{vc_position:1}/{module}/2
     type: 25gbase-x-sfp28
-  - name: TwentyFiveGigE{module}/0/3
+  - name: TwentyFiveGigE{vc_position:1}/{module}/3
     type: 25gbase-x-sfp28
-  - name: TwentyFiveGigE{module}/0/4
+  - name: TwentyFiveGigE{vc_position:1}/{module}/4
     type: 25gbase-x-sfp28
-  - name: TwentyFiveGigE{module}/0/5
+  - name: TwentyFiveGigE{vc_position:1}/{module}/5
     type: 25gbase-x-sfp28
-  - name: TwentyFiveGigE{module}/0/6
+  - name: TwentyFiveGigE{vc_position:1}/{module}/6
     type: 25gbase-x-sfp28
-  - name: TwentyFiveGigE{module}/0/7
+  - name: TwentyFiveGigE{vc_position:1}/{module}/7
     type: 25gbase-x-sfp28
-  - name: TwentyFiveGigE{module}/0/8
+  - name: TwentyFiveGigE{vc_position:1}/{module}/8
     type: 25gbase-x-sfp28

@@ -1,0 +1,89 @@
+---
+manufacturer: Eaton
+model: Tripp Lite PDUMH30HV19NET
+slug: eaton-tripp-lite-pdumh30hv19net
+part_number: PDUMH30HV19NET
+u_height: 2
+is_full_depth: false
+front_image: true
+rear_image: true
+airflow: passive
+weight: 6.26
+weight_unit: kg
+comments: |
+  [Datasheet](https://assets.tripplite.com/product-pdfs/en/pdumh30hv19net.pdf)
+
+  Single-phase switched PDU, 208/230 V, 24 A continuous, with a pre-installed WEBCARDLX network card.
+  The housing is reversible. Eaton's drawings treat the outlet side as the front.
+console-ports:
+  - name: Console
+    type: usb-micro-b
+    description: WEBCARDLX console
+  - name: Config. Port
+    type: de-9
+power-ports:
+  - name: Input
+    type: nema-l6-30p
+    maximum_draw: 5500
+power-outlets:
+  - name: Outlet 1
+    type: iec-60320-c13
+    power_port: Input
+    description: Bank 1, breaker 1
+  - name: Outlet 2
+    type: iec-60320-c13
+    power_port: Input
+    description: Bank 1, breaker 1
+  - name: Outlet 3
+    type: iec-60320-c13
+    power_port: Input
+    description: Bank 1, breaker 1
+  - name: Outlet 4
+    type: iec-60320-c13
+    power_port: Input
+    description: Bank 1, breaker 1
+  - name: Outlet 5
+    type: iec-60320-c13
+    power_port: Input
+    description: Bank 1, breaker 1
+  - name: Outlet 6
+    type: iec-60320-c13
+    power_port: Input
+    description: Bank 1, breaker 1
+  - name: Outlet 7
+    type: iec-60320-c13
+    power_port: Input
+    description: Bank 1, breaker 1
+  - name: Outlet 8
+    type: iec-60320-c13
+    power_port: Input
+    description: Bank 1, breaker 1
+  - name: Outlet 9
+    type: iec-60320-c19
+    power_port: Input
+    description: Bank 2, breaker 2
+  - name: Outlet 10
+    type: iec-60320-c19
+    power_port: Input
+    description: Bank 2, breaker 2
+  - name: Outlet 11
+    type: iec-60320-c19
+    power_port: Input
+    description: Bank 2, breaker 2
+  - name: Outlet 12
+    type: iec-60320-c19
+    power_port: Input
+    description: Bank 2, breaker 3
+  - name: Outlet 13
+    type: iec-60320-c19
+    power_port: Input
+    description: Bank 2, breaker 3
+  - name: Outlet 14
+    type: iec-60320-c19
+    power_port: Input
+    description: Bank 2, breaker 3
+interfaces:
+  - name: Network
+    type: 100base-tx
+    mgmt_only: true
+    description: WEBCARDLX

@@ -1,0 +1,49 @@
+---
+manufacturer: A-Neutronics
+model: MLSL-11510
+slug: a-neutronics-mlsl-11510
+u_height: 1
+is_full_depth: false
+airflow: passive
+weight: 7.9
+weight_unit: lb
+comments: |-
+  19-inch rack-mount power strip rated for 15A at 120V, 60Hz, with ten individually
+  switched rear outlets, a 15-foot captive power cord, and a 15A circuit breaker.
+
+  [Product page](https://www.a-neutronics.com/shop/product_info.php?products_id=58)
+  [Spec sheet](https://www.a-neutronics.com/PDF/MLSL-11510-SPEC_SHEET.pdf)
+power-ports:
+  - name: Power Input
+    type: nema-5-15p
+power-outlets:
+  - name: '1'
+    type: nema-5-15r
+    power_port: Power Input
+  - name: '2'
+    type: nema-5-15r
+    power_port: Power Input
+  - name: '3'
+    type: nema-5-15r
+    power_port: Power Input
+  - name: '4'
+    type: nema-5-15r
+    power_port: Power Input
+  - name: '5'
+    type: nema-5-15r
+    power_port: Power Input
+  - name: '6'
+    type: nema-5-15r
+    power_port: Power Input
+  - name: '7'
+    type: nema-5-15r
+    power_port: Power Input
+  - name: '8'
+    type: nema-5-15r
+    power_port: Power Input
+  - name: '9'
+    type: nema-5-15r
+    power_port: Power Input
+  - name: '10'
+    type: nema-5-15r
+    power_port: Power Input
