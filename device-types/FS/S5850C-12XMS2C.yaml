@@ -15,6 +15,13 @@ console-ports:
     type: rj-45
     label: CON
     description: Console port for serial management
+power-ports:
+  - name: PSU
+    type: iec-60320-c14
+    description: Built-in power supply
+  - name: RPS
+    type: other
+    description: Redundant power link to a second switch, over the supplied RPS power cord
 interfaces:
   - name: ETH
     type: 1000base-t
@@ -99,10 +106,3 @@ interfaces:
   - name: eth-0-26
     type: 100gbase-x-qsfp28
     label: '26'
-module-bays:
-  - name: PSU Slot 1
-    position: '1'
-    description: Power supply slot
-  - name: PSU Slot 2
-    position: '2'
-    description: Power supply slot
