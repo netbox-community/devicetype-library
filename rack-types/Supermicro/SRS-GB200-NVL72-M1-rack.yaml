@@ -12,13 +12,3 @@ outer_unit: mm
 starting_unit: 1
 desc_units: false
 description: 48U enclosure used by the M1 GB200 NVL72 system
-comments: |
-  Reference: Supermicro GB200 NVL72 datasheet, February 2025, p. 2:
-  https://www.supermicro.com/datasheet/datasheet_SuperCluster_GB200_NVL72.pdf#page=2
-  Rail width and enclosure capacity: https://www.supermicro.com/en/products/rack/srs-gb200-nvl72
-  Dimensions are external. Four-post cabinet and bottom-up U numbering are
-  provisional modeling conventions, pending an enclosure drawing/rail map.
-  Cabinet-specific SKU, empty mass, load rating and rail spacing are not verified.
-  Model is a descriptive rack-type identifier, not a verified cabinet SKU.
-  Integrated system BOM: 18 compute trays, 9 NVLink switch trays, and
-  8 power shelves. Optional cooling equipment is not part of the enclosure.

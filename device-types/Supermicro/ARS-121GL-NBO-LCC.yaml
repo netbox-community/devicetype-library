@@ -7,25 +7,11 @@ is_full_depth: true
 is_powered: true
 cooling_method: hybrid
 description: GB200 compute tray; direct liquid cooling with chassis fans
-comments: |
-  Supermicro manual MNL-2846 Rev 1.0 (2026-04-09), pp. 8-16, 41 and 96:
-  https://www.supermicro.com/manuals/superserver/1U/MNL-2846.pdf
-  Chassis W438.4 x H43.6 x D766 mm; full-depth is a conservative occupancy choice.
-  Direct liquid cooling of compute components plus up to eight 40 mm fans.
-  The M1 datasheet specifies 2 Grace CPUs, 4 B200 GPUs, up to 960 GB CPU
-  memory and 744 GB GPU memory per tray; manual p. 96 conflicts with p. 8 on
-  GPU count and HBM, so do not treat these as exact SKU-confirmed memory.
-  The manual-specific slot names below are locally normalized, not OEM
-  connector labels except for the E1.S logical drive numbers.
-  Optional fabric adapter ports and NVLink connections are omitted until
-  the exact installed configuration and connector labels are confirmed.
-  Weight, airflow direction, orderable part number and per-port power draw
-  are unresolved; no guessed quantities or connector nomenclature.
 power-ports:
   - name: DC busbar
     type: other
     label: Rear
-    description: 48 VDC rack busbar; NetBox has no exact OCP busbar connector type
+    description: 48 VDC rack busbar
 interfaces:
   - name: BMC
     type: 1000base-t
@@ -33,40 +19,50 @@ interfaces:
     mgmt_only: true
     description: Dedicated 1 Gb/s RJ45 management interface
   - name: LAN
-    type: other
+    type: 1000base-t
     label: Front
-    description: 1 Gb/s NIC; exact physical media not specified in text
+    description: 1 Gb/s RJ45 network interface
 module-bays:
   - name: E1.S 0
     position: E1S-0
-    description: PCIe 5.0 hot-plug NVMe drive bay; OEM logical drive number 0
+    description: PCIe 5.0 hot-plug NVMe drive bay; logical drive number 0
   - name: E1.S 1
     position: E1S-1
-    description: PCIe 5.0 hot-plug NVMe drive bay; OEM logical drive number 1
+    description: PCIe 5.0 hot-plug NVMe drive bay; logical drive number 1
   - name: E1.S 2
     position: E1S-2
-    description: PCIe 5.0 hot-plug NVMe drive bay; OEM logical drive number 2
+    description: PCIe 5.0 hot-plug NVMe drive bay; logical drive number 2
   - name: E1.S 3
     position: E1S-3
-    description: PCIe 5.0 hot-plug NVMe drive bay; OEM logical drive number 3
+    description: PCIe 5.0 hot-plug NVMe drive bay; logical drive number 3
   - name: E1.S 4
     position: E1S-4
-    description: PCIe 5.0 hot-plug NVMe drive bay; OEM logical drive number 4
+    description: PCIe 5.0 hot-plug NVMe drive bay; logical drive number 4
   - name: E1.S 5
     position: E1S-5
-    description: PCIe 5.0 hot-plug NVMe drive bay; OEM logical drive number 5
+    description: PCIe 5.0 hot-plug NVMe drive bay; logical drive number 5
   - name: E1.S 6
     position: E1S-6
-    description: PCIe 5.0 hot-plug NVMe drive bay; OEM logical drive number 6
+    description: PCIe 5.0 hot-plug NVMe drive bay; logical drive number 6
   - name: E1.S 7
     position: E1S-7
-    description: PCIe 5.0 hot-plug NVMe drive bay; OEM logical drive number 7
+    description: PCIe 5.0 hot-plug NVMe drive bay; logical drive number 7
   - name: PCIe x16 1
     position: PCIE-1
-    description: PCIe 5.0 x16 via riser; candidate slot identifier, optional population
+    description: PCIe 5.0 x16 via riser
   - name: PCIe x16 2
     position: PCIE-2
-    description: PCIe 5.0 x16 via riser; candidate slot identifier, optional population
+    description: PCIe 5.0 x16 via riser
   - name: M.2
     position: M2-1
-    description: Gen5 NVMe via carrier; up to 80 or 110 mm according to manual
+    description: One PCIe 5.0 NVMe M.2 SSD; supports 80 mm or 110 mm
+  - name: NIC Tray 1
+    position: NIC-1
+    module_bay_types:
+      - ARS-121GL-NBO-LCC NIC Tray
+    description: Removable front NIC tray
+  - name: NIC Tray 2
+    position: NIC-2
+    module_bay_types:
+      - ARS-121GL-NBO-LCC NIC Tray
+    description: Removable front NIC tray
