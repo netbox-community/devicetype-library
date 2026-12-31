@@ -1,0 +1,23 @@
+---
+manufacturer: Cisco
+model: IEM-3500-8T
+part_number: IEM-3500-8T
+description: Cisco IE3500 8-port Gigabit copper expansion module
+comments: '[Cisco IE3500 data sheet](https://www.cisco.com/c/en/us/products/collateral/networking/industrial-switches/ie3500-rugged-series/ie3500-rugged-series-ds.html); [Interface characteristics](https://www.cisco.com/c/en/us/td/docs/IIOT/switches/ie35xx/sw-config-guide/26-1-1/ie3500-262x-cg/configuring_interface_characteristics.pdf#page=8)'
+interfaces:
+  - name: GigabitEthernet{module}/1
+    type: 1000base-t
+  - name: GigabitEthernet{module}/2
+    type: 1000base-t
+  - name: GigabitEthernet{module}/3
+    type: 1000base-t
+  - name: GigabitEthernet{module}/4
+    type: 1000base-t
+  - name: GigabitEthernet{module}/5
+    type: 1000base-t
+  - name: GigabitEthernet{module}/6
+    type: 1000base-t
+  - name: GigabitEthernet{module}/7
+    type: 1000base-t
+  - name: GigabitEthernet{module}/8
+    type: 1000base-t
