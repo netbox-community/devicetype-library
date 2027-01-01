@@ -1,0 +1,108 @@
+---
+manufacturer: FS
+model: S5850C-12XMS2C
+slug: fs-s5850c-12xms2c
+description: S5850C-12XMS2C, L3 Switch, 12 x 10GBASE-T RJ45, 12 x 10Gb SFP+, with 2 x 100Gb QSFP28
+part_number: S5850C-12XMS2C
+u_height: 1
+is_full_depth: false
+airflow: front-to-rear
+weight: 3.5
+weight_unit: kg
+comments: See [Product Page](https://www.fs.com/products/240827.html).
+console-ports:
+  - name: Console
+    type: rj-45
+    label: CON
+    description: Console port for serial management
+power-ports:
+  - name: PSU
+    type: iec-60320-c14
+    description: Built-in power supply
+  - name: RPS
+    type: other
+    description: Redundant power link to a second switch, over the supplied RPS power cord
+interfaces:
+  - name: ETH
+    type: 1000base-t
+    mgmt_only: true
+    label: ETH
+    description: Management port
+  - name: eth-0-1
+    type: 10gbase-t
+    label: '1'
+  - name: eth-0-2
+    type: 10gbase-t
+    label: '2'
+  - name: eth-0-3
+    type: 10gbase-t
+    label: '3'
+  - name: eth-0-4
+    type: 10gbase-t
+    label: '4'
+  - name: eth-0-5
+    type: 10gbase-t
+    label: '5'
+  - name: eth-0-6
+    type: 10gbase-t
+    label: '6'
+  - name: eth-0-7
+    type: 10gbase-t
+    label: '7'
+  - name: eth-0-8
+    type: 10gbase-t
+    label: '8'
+  - name: eth-0-9
+    type: 10gbase-t
+    label: '9'
+  - name: eth-0-10
+    type: 10gbase-t
+    label: '10'
+  - name: eth-0-11
+    type: 10gbase-t
+    label: '11'
+  - name: eth-0-12
+    type: 10gbase-t
+    label: '12'
+  - name: eth-0-13
+    type: 10gbase-x-sfpp
+    label: '13'
+  - name: eth-0-14
+    type: 10gbase-x-sfpp
+    label: '14'
+  - name: eth-0-15
+    type: 10gbase-x-sfpp
+    label: '15'
+  - name: eth-0-16
+    type: 10gbase-x-sfpp
+    label: '16'
+  - name: eth-0-17
+    type: 10gbase-x-sfpp
+    label: '17'
+  - name: eth-0-18
+    type: 10gbase-x-sfpp
+    label: '18'
+  - name: eth-0-19
+    type: 10gbase-x-sfpp
+    label: '19'
+  - name: eth-0-20
+    type: 10gbase-x-sfpp
+    label: '20'
+  - name: eth-0-21
+    type: 10gbase-x-sfpp
+    label: '21'
+  - name: eth-0-22
+    type: 10gbase-x-sfpp
+    label: '22'
+  - name: eth-0-23
+    type: 10gbase-x-sfpp
+    label: '23'
+  - name: eth-0-24
+    type: 10gbase-x-sfpp
+    label: '24'
+  - name: eth-0-25
+    type: 100gbase-x-qsfp28
+    label: '25'
+  - name: eth-0-26
+    type: 100gbase-x-qsfp28
+    label: '26'
