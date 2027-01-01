@@ -1,0 +1,25 @@
+---
+manufacturer: Draytek
+model: Vigor167
+slug: draytek-vigor167
+part_number: V167-K
+description: VDSL2 35b / ADSL2+ modem router
+u_height: 0.0
+is_full_depth: false
+airflow: passive
+weight: 270
+weight_unit: g
+comments: '[DrayTek Vigor 167 datasheet](https://draytek.nl/storage/Vigor-167_1.pdf)'
+power-ports:
+  - name: PWR
+    type: dc-terminal
+    maximum_draw: 5
+    allocated_draw: 5
+    description: 12 V DC, 0.4 A
+interfaces:
+  - name: wan1
+    type: xdsl
+  - name: lan1
+    type: 1000base-t
+  - name: lan2
+    type: 1000base-t
