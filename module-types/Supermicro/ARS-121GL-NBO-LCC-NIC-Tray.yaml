@@ -1,0 +1,18 @@
+---
+manufacturer: Supermicro
+model: ARS-121GL-NBO-LCC NIC Tray
+description: Removable NIC tray with one BlueField-3 DPU and one ConnectX-7 OSFP card
+module_bay_types:
+  - ARS-121GL-NBO-LCC NIC Tray
+interfaces:
+  - name: OSFP/{module}/1
+    type: 400gbase-x-osfp
+  - name: OSFP/{module}/2
+    type: 400gbase-x-osfp
+  - name: QSFP112/{module}/1
+    type: 400gbase-x-qsfp112
+  - name: QSFP112/{module}/2
+    type: 400gbase-x-qsfp112
+  - name: DPU-LAN/{module}
+    type: 1000base-t
+    description: BlueField-3 1 Gb/s RJ45 LAN

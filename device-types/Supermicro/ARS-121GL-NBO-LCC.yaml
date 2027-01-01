@@ -1,0 +1,68 @@
+---
+manufacturer: Supermicro
+model: ARS-121GL-NBO-LCC
+slug: supermicro-ars-121gl-nbo-lcc
+u_height: 1
+is_full_depth: true
+is_powered: true
+cooling_method: hybrid
+description: GB200 compute tray; direct liquid cooling with chassis fans
+power-ports:
+  - name: DC busbar
+    type: other
+    label: Rear
+    description: 48 VDC rack busbar
+interfaces:
+  - name: BMC
+    type: 1000base-t
+    label: Front
+    mgmt_only: true
+    description: Dedicated 1 Gb/s RJ45 management interface
+  - name: LAN
+    type: 1000base-t
+    label: Front
+    description: 1 Gb/s RJ45 network interface
+module-bays:
+  - name: E1.S 0
+    position: E1S-0
+    description: PCIe 5.0 hot-plug NVMe drive bay; logical drive number 0
+  - name: E1.S 1
+    position: E1S-1
+    description: PCIe 5.0 hot-plug NVMe drive bay; logical drive number 1
+  - name: E1.S 2
+    position: E1S-2
+    description: PCIe 5.0 hot-plug NVMe drive bay; logical drive number 2
+  - name: E1.S 3
+    position: E1S-3
+    description: PCIe 5.0 hot-plug NVMe drive bay; logical drive number 3
+  - name: E1.S 4
+    position: E1S-4
+    description: PCIe 5.0 hot-plug NVMe drive bay; logical drive number 4
+  - name: E1.S 5
+    position: E1S-5
+    description: PCIe 5.0 hot-plug NVMe drive bay; logical drive number 5
+  - name: E1.S 6
+    position: E1S-6
+    description: PCIe 5.0 hot-plug NVMe drive bay; logical drive number 6
+  - name: E1.S 7
+    position: E1S-7
+    description: PCIe 5.0 hot-plug NVMe drive bay; logical drive number 7
+  - name: PCIe x16 1
+    position: PCIE-1
+    description: PCIe 5.0 x16 via riser
+  - name: PCIe x16 2
+    position: PCIE-2
+    description: PCIe 5.0 x16 via riser
+  - name: M.2
+    position: M2-1
+    description: One PCIe 5.0 NVMe M.2 SSD; supports 80 mm or 110 mm
+  - name: NIC Tray 1
+    position: NIC-1
+    module_bay_types:
+      - ARS-121GL-NBO-LCC NIC Tray
+    description: Removable front NIC tray
+  - name: NIC Tray 2
+    position: NIC-2
+    module_bay_types:
+      - ARS-121GL-NBO-LCC NIC Tray
+    description: Removable front NIC tray
